@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
 import { href, getResources } from '../lib/resources';
 import { VERDICTS } from '../lib/verdicts';
+import { suggestionHref } from '../lib/site';
 
 const resources = await getResources();
 const count = (v: string) => resources.filter((r) => r.entry.data.verdict === v).length;
@@ -16,6 +17,21 @@ const count = (v: string) => resources.filter((r) => r.entry.data.verdict === v)
       which parts to leave to openEHR. This site works through <strong>every FHIR R4 resource</strong> and gives a
       verdict on each one.
     </p>
+
+    <aside class="callout disclaimer" aria-label="Disclaimer">
+      <p>
+        <strong>This is the author's opinion.</strong> It is not the position of openEHR or of FHIR (HL7). The right
+        split between openEHR and FHIR can vary with the context in which they are being used.
+      </p>
+      <p>
+        When using both openEHR and FHIR, the ability to reference between the two standards adds to the completeness
+        of the data being stored. The linkage mechanisms described in this site are a suggestion.
+      </p>
+      <p>
+        Constructive comments and suggestions are very welcome:
+        <a href={suggestionHref()} target="_blank" rel="noopener noreferrer">make a suggestion or comment<span class="visually-hidden"> (opens in a new window)</span></a>.
+      </p>
+    </aside>
 
     <h2>The premise</h2>
     <div class="callout">

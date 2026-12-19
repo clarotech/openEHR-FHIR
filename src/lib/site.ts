@@ -6,6 +6,10 @@ import pkg from '../../package.json';
 
 export const REPO_URL = 'https://github.com/clarotech/openEHR-FHIR';
 
+/** New-issue link for the "Suggestion or comment" form; pass a page URL to fill in its Page field. */
+export const suggestionHref = (page?: string | URL) =>
+  `${REPO_URL}/issues/new?template=suggestion-or-comment.yml` + (page ? `&page=${encodeURIComponent(String(page))}` : '');
+
 /** Site version, shown on the right of the title band. Set it in package.json. */
 export const SITE_VERSION = pkg.version;
 
@@ -72,6 +76,7 @@ export function menu(): MenuItem[] {
       match: [],
       items: [
         { label: 'GitHub repository', href: REPO_URL, external: true },
+        { label: 'Make a suggestion or comment', href: suggestionHref(), external: true },
         { label: 'Challenge a verdict', href: `${REPO_URL}/issues/new?template=challenge-verdict.yml`, external: true },
         { label: 'Licence (CC BY 4.0)', href: 'https://creativecommons.org/licenses/by/4.0/', external: true },
       ],

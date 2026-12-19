@@ -1,0 +1,34 @@
+name: Suggestion or comment
+description: Make a suggestion or a general comment about the site or its guidance.
+title: "[Suggestion] "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to comment. Constructive comments and suggestions are very welcome.
+        To argue that a particular resource's verdict is wrong, use **Challenge a verdict** instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - Suggestion
+        - General comment
+        - Correction (a factual or spelling error)
+        - Question
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page your feedback is about, if any. Leave blank for the site as a whole.
+      placeholder: https://clarotech.github.io/openEHR-FHIR/...
+  - type: textarea
+    id: comment
+    attributes:
+      label: Your suggestion or comment
+      description: Real implementation experience with openEHR and FHIR is especially helpful.
+    validations:
+      required: true

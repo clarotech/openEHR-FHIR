@@ -102,6 +102,12 @@ and pull-request builds, no analytics script is added.
 
 Open a **Challenge a verdict** issue. It asks which resource, which criteria are misjudged, and why.
 
+## Suggestions and comments
+
+Open a **Suggestion or comment** issue (`.github/ISSUE_TEMPLATE/suggestion-or-comment.yml`, label `suggestion`).
+The site links to it from the **Project** menu, the home page disclaimer, and a **Comment on this page** link in
+every page's footer, which fills in the page's address.
+
 ## Licence
 
 [CC BY 4.0](LICENSE). The treeview icons in `public/fhir-tree/` and the data in `data/` come from the FHIR

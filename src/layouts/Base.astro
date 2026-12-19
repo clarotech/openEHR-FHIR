@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import { href } from '../lib/resources';
-import { GOATCOUNTER_URL } from '../lib/site';
+import { GOATCOUNTER_URL, suggestionHref } from '../lib/site';
 
 interface Props {
   title: string;
@@ -42,6 +42,9 @@ const { title, description = 'Which FHIR R4 resources to persist in FHIR, and wh
         <a href="https://www.hl7.org/" target="_blank" rel="noopener noreferrer">HL7<span class="visually-hidden"> (opens in a new window)</span></a>.
         <a href="https://openehr.org/" target="_blank" rel="noopener noreferrer">openEHR<span class="visually-hidden"> (opens in a new window)</span></a>®
         is a trademark of the openEHR Foundation.
+        <p class="feedback">
+          <a href={suggestionHref(new URL(Astro.url.pathname, Astro.site))} target="_blank" rel="noopener noreferrer">Comment on this page<span class="visually-hidden"> (opens in a new window)</span></a>
+        </p>
       </div>
     </footer>
   </body>

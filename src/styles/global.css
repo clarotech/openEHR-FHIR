@@ -65,6 +65,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 main.container { padding-block: 1.5rem 3rem; }
 
 footer.site { border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.875rem; padding-block: 1rem; }
+footer.site .feedback { margin: 0.5rem 0 0; }
 
 table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-border); }
@@ -113,6 +114,14 @@ a.ref-openehr:hover, a.ref-any:hover, a.ref-other:hover { text-decoration: under
   margin-block: 1rem;
 }
 .callout.draft { border-left-color: var(--draft-fg); }
+/* Disclaimer: pale red box */
+.callout.disclaimer {
+  background: #fdecec;
+  border: 1px solid #f3c2c2;
+  border-left: 4px solid #c53030;
+}
+.callout.disclaimer > :first-child { margin-top: 0; }
+.callout.disclaimer > :last-child { margin-bottom: 0; }
 
 .muted { color: var(--color-muted); }
 [hidden] { display: none !important; }
