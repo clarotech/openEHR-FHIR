@@ -1,0 +1,84 @@
+# openEHR and FHIR: who persists what
+
+A documentation site that works through every FHIR R4 resource and says whether its data should be
+**persisted in openEHR** or **persisted as FHIR**.
+
+- **openEHR** persists patient-centric health data: the clinical record.
+- **FHIR** persists operational data: identity, scheduling and workflow, the organisation, finance, terminology and infrastructure.
+- **Exchange is always FHIR.** Verdicts are about persistence only.
+
+Each verdict is judged against a published three-part decision test, plus a definition rule for definition
+resources. See `src/pages/decision-test.astro`.
+
+## Working on the site
+
+```sh
+npm install
+npm run dev              # local preview at http://localhost:4321
+npm run check:resources  # completeness and consistency check
+npm run build            # runs the check, then builds to dist/
+```
+
+## How the content is organised
+
+| Path | What it is |
+|---|---|
+| `data/fhir-r4-resources.json` | Frozen copy of the [R4 v4.0.1 resource list](https://hl7.org/fhir/R4/resourcelist.html): name, group, category, description, spec link. Do not edit by hand. |
+| `src/content/r4/resources/<name>.md` | One page per resource. This is where verdicts live. |
+| `scripts/check-resources.mjs` | Build check. Fails if any resource is missing, a page names a non-R4 resource, or fields are invalid or inconsistent. |
+| `src/pages/` | Premise, decision test, verdicts explained, the index and the resource page template. |
+| `src/styles/global.css` | All styling, driven by CSS custom properties at the top of the file. |
+
+The list was built from the page's *Categorized* tab (146 resources). The page's *Alphabetical* tab leaves out
+`SubstanceNucleicAcid`, but it is a real R4 resource and is included here.
+
+### Resource page front-matter
+
+```yaml
+---
+name: Encounter              # must match the R4 resource name
+verdict: split               # openehr | fhir | split | not-applicable
+status: draft                # draft | reviewed
+basis: test                  # test | definition-rule | not-applicable
+test:                        # yes | no | partial for each criterion
+  patient: yes               # 1. about one identified patient's health or care
+  record: partial            # 2. belongs in the long-term medico-legal record
+  meaning: partial           # 3. clinically meaningful on its own, years later
+split: element               # element | use (Split only)
+summary: "One line shown in the index."
+last_reviewed: null          # required (YYYY-MM-DD) once status is reviewed
+---
+```
+
+The body needs these sections:
+
+- `## Rationale`: always.
+- `## openEHR equivalent`: for openEHR and Split verdicts.
+- `## Split by element` or `## Split by use`: for Split verdicts.
+- `## Edge cases`: optional.
+
+The page template adds the "What it is" description, the test-result table and the exchange note automatically.
+
+The check also enforces consistency:
+
+- An openEHR verdict reached by the test needs all three criteria to be `yes`.
+- A FHIR verdict reached by the test needs at least one `no`.
+- Not applicable always goes with `basis: not-applicable`.
+
+### Reviewing a verdict
+
+Every page starts as `status: draft`, with a proposed verdict. To confirm it, edit the page and set
+`status: reviewed` and `last_reviewed: YYYY-MM-DD`. The build reports how many pages are still draft.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds on every pull request, which runs the resource check. It also deploys to
+GitHub Pages on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+## Challenging a verdict
+
+Open a **Challenge a verdict** issue. It asks which resource, which criteria are misjudged, and why.
+
+## Licence
+
+[CC BY 4.0](LICENSE). FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.

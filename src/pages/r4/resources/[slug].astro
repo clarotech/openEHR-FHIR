@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import VerdictBadge from '../../../components/VerdictBadge.astro';
+import { getResources, slugFor, href, type Resource } from '../../../lib/resources';
+import {
+  VERDICT_MEANING,
+  BASIS_LABEL,
+  TEST_CRITERIA,
+  ANSWER_SYMBOL,
+} from '../../../lib/verdicts';
+
+export async function getStaticPaths() {
+  const resources = await getResources();
+  return resources.map((r) => ({ params: { slug: slugFor(r.info.name) }, props: { resource: r } }));
+}
+
+const { resource } = Astro.props as { resource: Resource };
+const { info, entry } = resource;
+const d = entry.data;
+const { Content } = await render(entry);
+const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
+---
+
+<Base title={d.name} description={d.summary}>
+  <article class="prose">
+    <p class="muted"><a href={href('r4/')}>R4 resource index</a> › {info.group} › {info.category}</p>
+    <h1>{d.name}</h1>
+
+    <div class="callout" class:list={[{ draft: d.status === 'draft' }]}>
+      <p style="margin-top:0">
+        <VerdictBadge verdict={d.verdict} status={d.status} />
+        <span class="muted"> · {BASIS_LABEL[d.basis]}</span>
+      </p>
+      <p><strong>{d.summary}</strong></p>
+      <p class="muted" style="margin-bottom:0">{VERDICT_MEANING[d.verdict]}</p>
+      {d.status === 'draft' && (
+        <p class="muted" style="margin-bottom:0"><em>This is a proposed verdict that has not yet been reviewed.</em></p>
+      )}
+    </div>
+
+    {d.basis !== 'not-applicable' && (
+      <table aria-label="Decision test results">
+        <thead><tr><th>Decision test criterion</th><th>Result</th></tr></thead>
+        <tbody>
+          {TEST_CRITERIA.map((c) => (
+            <tr>
+              <td>{c.label}</td>
+              <td>{ANSWER_SYMBOL[d.test[c.key]]} {answerText[d.test[c.key]]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    {d.basis === 'definition-rule' && (
+      <p class="muted">
+        This is a definition resource, so the <a href={href('decision-test/#definition-rule')}>definition rule</a> decides
+        the verdict: it takes the verdict of the data it defines.
+      </p>
+    )}
+
+    <h2>What it is</h2>
+    <p>{info.description}</p>
+    <p><a href={info.url}>{d.name} in the FHIR R4 specification</a></p>
+
+    <Content />
+
+    {d.verdict !== 'not-applicable' && d.verdict !== 'fhir' && (
+      <>
+        <h2>Exchange</h2>
+        <p>
+          Exchange is always FHIR. When this data needs to be exchanged or exposed through an API, present it as a FHIR
+          {` ${d.name} `}resource derived from the {d.verdict === 'split' ? 'parts persisted in openEHR' : 'openEHR data'}.
+          Do not persist that FHIR copy as a second source of truth.
+        </p>
+      </>
+    )}
+
+    {d.last_reviewed && <p class="muted">Last reviewed {d.last_reviewed.toISOString().slice(0, 10)}.</p>}
+  </article>
+</Base>

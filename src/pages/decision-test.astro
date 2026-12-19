@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, resourceHref } from '../lib/resources';
+---
+
+<Base title="The decision test">
+  <article class="prose">
+    <h1>The decision test</h1>
+    <p>Every verdict on this site is reached by the same test, applied to the data a FHIR resource holds.</p>
+
+    <h2 id="test">The test</h2>
+    <div class="callout">
+      <p style="margin-top:0">Data is persisted in <strong>openEHR</strong> when <strong>all three</strong> are true:</p>
+      <ol>
+        <li>
+          <strong>It is about one identified patient's health or care.</strong> That covers what was observed, assessed,
+          decided, ordered, or done to or for them.
+        </li>
+        <li>
+          <strong>It belongs in the long-term medico-legal record.</strong> It must be kept, versioned and attributable
+          for years, not just until a process finishes.
+        </li>
+        <li>
+          <strong>It is clinically meaningful on its own.</strong> A clinician reading it years later, outside the system
+          that created it, would understand it.
+        </li>
+      </ol>
+      <p style="margin-bottom:0">Otherwise it is <strong>operational data</strong> and is persisted in <strong>FHIR</strong>.</p>
+    </div>
+
+    <h2 id="operational-data">What "operational data" means</h2>
+    <p>
+      Operational data is data that fails at least one of the three criteria. In practice it falls into a few families:
+    </p>
+    <ul>
+      <li><strong>Coordination of care delivery:</strong> scheduling, appointments, tasks, routing and worklists. It is about a patient, but it loses its meaning once the process completes.</li>
+      <li><strong>Running the organisation:</strong> practitioners, organisations, locations, services, devices as assets, supply and inventory.</li>
+      <li><strong>Identity and demographics:</strong> patient and person identity, contact details and record linkage.</li>
+      <li><strong>Finance:</strong> coverage, claims, billing and payment.</li>
+      <li><strong>Infrastructure:</strong> terminology, conformance, security and access logs.</li>
+    </ul>
+
+    <h2 id="definition-rule">The definition rule</h2>
+    <p>
+      Some resources don't record data about a patient. Instead, they <em>define</em> what can be recorded: for example,
+      Questionnaire, ObservationDefinition, PlanDefinition, StructureDefinition and ValueSet. Read literally, the test
+      would send all of them to FHIR, because none is about a patient. That would leave an openEHR system with two
+      sources of truth for one definition: the openEHR template, and a FHIR definition of the same form.
+    </p>
+    <div class="callout">
+      <p style="margin-top:0"><strong>A definition resource takes the verdict of the data it defines.</strong></p>
+      <ul style="margin-bottom:0">
+        <li>It defines clinical content persisted in openEHR → <strong>openEHR</strong>. The openEHR template is the definition. Examples: <a href={resourceHref('Questionnaire')}>Questionnaire</a>, <a href={resourceHref('ObservationDefinition')}>ObservationDefinition</a>.</li>
+        <li>It defines operational or infrastructure content → <strong>FHIR</strong>. Examples: <a href={resourceHref('StructureDefinition')}>StructureDefinition</a>, <a href={resourceHref('CapabilityStatement')}>CapabilityStatement</a>.</li>
+        <li>Terminology → <strong>FHIR</strong>. openEHR systems rely on external terminology services, which commonly expose FHIR terminology APIs.</li>
+      </ul>
+    </div>
+
+    <h2 id="openehr-templates">How openEHR verdicts are expressed</h2>
+    <p>
+      Where data goes to openEHR, the verdict says it is persisted using <strong>an openEHR template</strong>. openEHR
+      compositions are built from templates, and a template may combine several archetypes. This site doesn't name
+      specific archetypes, because the right choice depends on each implementation's templates.
+    </p>
+
+    <h2 id="hard-cases">Some hard cases</h2>
+    <ul>
+      <li><strong>Orders go to openEHR.</strong> An order is a clinical decision that belongs in the record (<a href={resourceHref('MedicationRequest')}>MedicationRequest</a>, <a href={resourceHref('ServiceRequest')}>ServiceRequest</a>). The <em>workflow</em> of fulfilling it is a FHIR <a href={resourceHref('Task')}>Task</a>.</li>
+      <li><strong>Encounter is split.</strong> Administrative encounter management stays in FHIR. The clinical context of each record is part of the openEHR composition (<a href={resourceHref('Encounter')}>Encounter</a>).</li>
+      <li><strong>Consent is split by use.</strong> Consent to treatment, advance directives and research consent go to openEHR. Consent to record sharing goes to FHIR (<a href={resourceHref('Consent')}>Consent</a>).</li>
+    </ul>
+    <p><a href={href('verdicts/')}>Next: what the verdicts mean →</a></p>
+  </article>
+</Base>

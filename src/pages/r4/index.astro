@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import VerdictBadge from '../../components/VerdictBadge.astro';
+import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
+import { VERDICTS, VERDICT_LABEL } from '../../lib/verdicts';
+
+const resources = await getResources();
+const groups = groupResources(resources);
+const alphabetical = [...resources].sort((a, b) => a.info.name.localeCompare(b.info.name));
+
+const count = (pred: (r: Resource) => boolean) => resources.filter(pred).length;
+const drafts = count((r) => r.entry.data.status === 'draft');
+const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toLowerCase();
+---
+
+<Base title="FHIR R4 resource index">
+  <h1>FHIR R4 resource index</h1>
+  <p class="prose">
+    Every resource in <a href={fhirList.source}>FHIR R4 (v{fhirList.fhirVersion})</a>, with a verdict on where its data
+    should be persisted. Read the <a href={href('decision-test/')}>decision test</a> and
+    <a href={href('verdicts/')}>what the verdicts mean</a> first.
+  </p>
+
+  <section class="summary" aria-label="Summary">
+    <span class="total"><strong>{resources.length}</strong> resources</span>
+    {VERDICTS.map((v) => (
+      <span><VerdictBadge verdict={v} /> {count((r) => r.entry.data.verdict === v)}</span>
+    ))}
+    <span><span class="badge draft">draft</span> {drafts} still draft</span>
+  </section>
+
+  <form class="filters" id="filters" hidden aria-label="Filter resources" onsubmit="return false">
+    <label>Verdict
+      <select name="verdict">
+        <option value="">All</option>
+        {VERDICTS.map((v) => <option value={v}>{VERDICT_LABEL[v]}</option>)}
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">All</option>
+        <option value="draft">Draft</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+    </label>
+    <label class="grow">Search
+      <input type="search" name="q" placeholder="Resource name or summary" autocomplete="off" />
+    </label>
+    <fieldset class="view">
+      <legend>View</legend>
+      <label><input type="radio" name="view" value="grouped" checked /> By category</label>
+      <label><input type="radio" name="view" value="alphabetical" /> A–Z</label>
+    </fieldset>
+    <output name="shown" aria-live="polite" class="muted"></output>
+  </form>
+
+  <div id="view-grouped" data-view>
+    {groups.map((g) => (
+      <section class="group" data-group>
+        <h2>{g.group}</h2>
+        {g.categories.map((c) => (
+          <div class="category" data-group>
+            <h3>{c.category}</h3>
+            <table>
+              <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Summary</th></tr></thead>
+              <tbody>
+                {c.resources.map((r) => (
+                  <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-search={searchText(r)}>
+                    <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
+                    <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
+                    <td>{r.entry.data.summary}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+
+  <div id="view-alphabetical" data-view hidden>
+    <h2>A–Z</h2>
+    <table>
+      <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Category</th><th>Summary</th></tr></thead>
+      <tbody>
+        {alphabetical.map((r) => (
+          <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-search={searchText(r)}>
+            <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
+            <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
+            <td class="muted">{r.info.group} › {r.info.category}</td>
+            <td>{r.entry.data.summary}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: end;
+    margin-block: 1rem;
+  }
+  .filters label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 0.2rem; }
+  .filters .grow { flex: 1 1 14rem; }
+  .filters select, .filters input[type='search'] { font: inherit; padding: 0.3rem 0.4rem; }
+  .filters fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 0.75rem; }
+  .filters fieldset label { flex-direction: row; align-items: center; gap: 0.3rem; font-size: 0.9rem; }
+  .filters legend { font-size: 0.85rem; padding: 0; margin-bottom: 0.2rem; float: left; width: 100%; }
+  .col-name { width: 16rem; }
+  .col-verdict { width: 11rem; }
+  h3 { margin-bottom: 0; font-size: 1.05rem; }
+</style>
+
+<script>
+  // Progressive enhancement: without JavaScript every resource is listed in the grouped view.
+  const form = document.getElementById('filters') as HTMLFormElement | null;
+  if (form) {
+    form.hidden = false;
+    const grouped = document.getElementById('view-grouped')!;
+    const alpha = document.getElementById('view-alphabetical')!;
+    const shown = form.elements.namedItem('shown') as HTMLOutputElement;
+
+    const apply = () => {
+      const data = new FormData(form);
+      const verdict = String(data.get('verdict') ?? '');
+      const status = String(data.get('status') ?? '');
+      const q = String(data.get('q') ?? '').trim().toLowerCase();
+      const view = String(data.get('view') ?? 'grouped');
+
+      grouped.hidden = view !== 'grouped';
+      alpha.hidden = view !== 'alphabetical';
+      const active = view === 'grouped' ? grouped : alpha;
+
+      let visible = 0;
+      active.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
+        const match =
+          (!verdict || row.dataset.verdict === verdict) &&
+          (!status || row.dataset.status === status) &&
+          (!q || (row.dataset.search ?? '').includes(q));
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      // Hide categories and groups with no visible rows.
+      active.querySelectorAll<HTMLElement>('.category').forEach((el) => {
+        el.hidden = !el.querySelector('[data-row]:not([hidden])');
+      });
+      active.querySelectorAll<HTMLElement>('.group').forEach((el) => {
+        el.hidden = !el.querySelector('.category:not([hidden])');
+      });
+      const total = active.querySelectorAll('[data-row]').length;
+      shown.value = visible === total ? `Showing all ${total}` : `Showing ${visible} of ${total}`;
+    };
+
+    form.addEventListener('input', apply);
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>

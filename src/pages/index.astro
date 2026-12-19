@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import VerdictBadge from '../components/VerdictBadge.astro';
+import { href, getResources } from '../lib/resources';
+import { VERDICTS } from '../lib/verdicts';
+
+const resources = await getResources();
+const count = (v: string) => resources.filter((r) => r.entry.data.verdict === v).length;
+---
+
+<Base title="Premise">
+  <article class="prose">
+    <h1>openEHR and FHIR: who persists what</h1>
+    <p>
+      Many health systems use both openEHR and FHIR. There is very little guidance on which parts of FHIR to use and
+      which parts to leave to openEHR. This site works through <strong>every FHIR R4 resource</strong> and gives a
+      verdict on each one.
+    </p>
+
+    <h2>The premise</h2>
+    <div class="callout">
+      <p style="margin-top:0">
+        <strong>openEHR persists patient-centric health data.</strong> This is the clinical record: what was observed,
+        assessed, decided, ordered or done for a patient, kept for the long term.
+      </p>
+      <p>
+        <strong>FHIR persists operational data.</strong> This covers identity and demographics, scheduling and
+        workflow, the organisation and its people, places and devices, finance, terminology and infrastructure.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Exchange is always FHIR.</strong> Every verdict on this site is about <em>persistence</em>: where the
+        source of truth lives. When any data, including openEHR data, is exchanged or exposed through an API, FHIR is
+        the format.
+      </p>
+    </div>
+
+    <h2>Why it matters</h2>
+    <p>
+      Implementers often say FHIR is used to persist "operational data", but that term is rarely defined. Without a
+      definition, the same clinical facts end up stored twice, as an openEHR composition and as a FHIR resource. The two
+      copies then drift apart, and nobody is sure which one is the source of truth.
+    </p>
+    <p>
+      This site defines the boundary with a short <a href={href('decision-test/')}>decision test</a> and applies it
+      consistently, one resource at a time.
+    </p>
+
+    <h2>At a glance</h2>
+    <p>
+      {VERDICTS.map((v) => (
+        <span style="margin-right:1rem"><VerdictBadge verdict={v} /> {count(v)}</span>
+      ))}
+    </p>
+    <p><a href={href('r4/')}>Browse the FHIR R4 resource index →</a></p>
+
+    <h2>How to read the site</h2>
+    <ol>
+      <li><a href={href('decision-test/')}>The decision test</a>: the rule every verdict is judged against.</li>
+      <li><a href={href('verdicts/')}>Verdicts explained</a>: what openEHR, FHIR, Split and Not applicable mean.</li>
+      <li><a href={href('r4/')}>The R4 resource index</a>: every resource, with its verdict and reasoning.</li>
+    </ol>
+    <p class="muted">
+      Verdicts marked <span class="badge draft">draft</span> are proposed and not yet reviewed. Disagree with a verdict?
+      Raise a "Challenge a verdict" issue on the project's GitHub repository.
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { VERDICT_LABEL, type Verdict, type Status } from '../lib/verdicts';
+
+interface Props {
+  verdict: Verdict;
+  status?: Status;
+}
+const { verdict, status } = Astro.props;
+---
+
+<span class={`badge v-${verdict}`}>{VERDICT_LABEL[verdict]}</span>
+{status === 'draft' && <span class="badge draft" title="Proposed verdict, not yet reviewed">draft</span>}

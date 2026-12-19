@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import VerdictBadge from '../components/VerdictBadge.astro';
+import { href, resourceHref } from '../lib/resources';
+import { VERDICT_MEANING, ANSWER_SYMBOL } from '../lib/verdicts';
+---
+
+<Base title="Verdicts explained">
+  <article class="prose">
+    <h1>Verdicts explained</h1>
+    <p>Every FHIR R4 resource gets one of four verdicts, plus a status.</p>
+
+    <table>
+      <thead><tr><th>Verdict</th><th>Meaning</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><VerdictBadge verdict="openehr" /></td>
+          <td>{VERDICT_MEANING.openehr} The data passes all three criteria of the <a href={href('decision-test/')}>decision test</a>, or the definition rule sends it to openEHR.</td>
+          <td><a href={resourceHref('Observation')}>Observation</a>, <a href={resourceHref('Condition')}>Condition</a>, <a href={resourceHref('MedicationRequest')}>MedicationRequest</a></td>
+        </tr>
+        <tr>
+          <td><VerdictBadge verdict="fhir" /></td>
+          <td>{VERDICT_MEANING.fhir} The data fails at least one criterion.</td>
+          <td><a href={resourceHref('Appointment')}>Appointment</a>, <a href={resourceHref('Practitioner')}>Practitioner</a>, <a href={resourceHref('Claim')}>Claim</a></td>
+        </tr>
+        <tr>
+          <td><VerdictBadge verdict="split" /></td>
+          <td>{VERDICT_MEANING.split} The page includes a table showing which part goes where.</td>
+          <td><a href={resourceHref('Encounter')}>Encounter</a> (by element), <a href={resourceHref('Consent')}>Consent</a> (by use)</td>
+        </tr>
+        <tr>
+          <td><VerdictBadge verdict="not-applicable" /></td>
+          <td>{VERDICT_MEANING['not-applicable']} Listed so that every resource is accounted for.</td>
+          <td><a href={resourceHref('Bundle')}>Bundle</a>, <a href={resourceHref('Parameters')}>Parameters</a>, <a href={resourceHref('OperationOutcome')}>OperationOutcome</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="split">Two kinds of Split</h2>
+    <ul>
+      <li>
+        <strong>By element:</strong> a single resource instance mixes operational and clinical data, so its elements go to
+        different places. Example: <a href={resourceHref('Encounter')}>Encounter</a>, where admission and location
+        tracking stay in FHIR and the clinical context lives in openEHR.
+      </li>
+      <li>
+        <strong>By use:</strong> each instance goes entirely to one side, depending on what it is used for. Example:
+        <a href={resourceHref('Consent')}>Consent</a>, where consent to treatment goes to openEHR and consent to record
+        sharing goes to FHIR.
+      </li>
+    </ul>
+
+    <h2 id="status">Status: draft and reviewed</h2>
+    <p>
+      <span class="badge draft">draft</span> marks a proposed verdict that has not yet been reviewed. Reviewed verdicts
+      have no badge and show the date they were last reviewed. The verdict and the status are separate, so a draft page
+      still shows its proposed verdict.
+    </p>
+
+    <h2 id="test-results">Test results on each page</h2>
+    <p>
+      Each resource page shows how its data scores against the three criteria: {ANSWER_SYMBOL.yes} yes,
+      {ANSWER_SYMBOL.no} no, or {ANSWER_SYMBOL.partial} partly. "Partly" means some of the resource's data passes that
+      criterion and some does not. It is common on Split resources.
+    </p>
+
+    <p><a href={href('r4/')}>Browse the FHIR R4 resource index →</a></p>
+  </article>
+</Base>

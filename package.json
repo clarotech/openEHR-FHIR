@@ -1,0 +1,21 @@
+{
+  "name": "openehr-fhir",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Which FHIR R4 resources to persist in FHIR, and which to defer to openEHR.",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "check:resources": "node scripts/check-resources.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/check-resources.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

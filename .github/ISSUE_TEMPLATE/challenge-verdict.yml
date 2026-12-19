@@ -1,0 +1,40 @@
+name: Challenge a verdict
+description: Argue that a FHIR resource's verdict, or its reasoning, is wrong.
+title: "[Challenge] <Resource>: "
+labels: ["verdict-challenge"]
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: FHIR resource
+      description: The R4 resource name, for example Encounter.
+    validations:
+      required: true
+  - type: dropdown
+    id: proposed
+    attributes:
+      label: What should the verdict be?
+      options:
+        - openEHR
+        - FHIR
+        - Split
+        - Not applicable
+        - The verdict is right, but the reasoning or split table is wrong
+    validations:
+      required: true
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Which decision test criteria are misjudged?
+      options:
+        - label: "1. About one identified patient's health or care"
+        - label: "2. Belongs in the long-term medico-legal record"
+        - label: "3. Clinically meaningful on its own, years later"
+        - label: The definition rule
+  - type: textarea
+    id: argument
+    attributes:
+      label: Argument
+      description: Why is the current verdict wrong under the decision test? Real implementation examples help.
+    validations:
+      required: true

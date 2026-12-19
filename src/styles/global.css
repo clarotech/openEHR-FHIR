@@ -1,0 +1,91 @@
+/*
+ * Deliberately plain styling. Restyle by changing the custom properties below;
+ * components only use these variables for colour, type and spacing.
+ */
+:root {
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --color-text: #1d2433;
+  --color-muted: #5b6478;
+  --color-bg: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-border: #d9dee7;
+  --color-link: #1f5fbf;
+
+  /* Verdict colours: fill + text */
+  --verdict-openehr-bg: #d8f2df;
+  --verdict-openehr-fg: #135c2a;
+  --verdict-fhir-bg: #dbe8fb;
+  --verdict-fhir-fg: #1a4a8f;
+  --verdict-split-bg: #fcefc7;
+  --verdict-split-fg: #7a5200;
+  --verdict-na-bg: #e9ebef;
+  --verdict-na-fg: #474f5e;
+  --draft-fg: #6b3fa0;
+
+  --radius: 6px;
+  --space: 1rem;
+  --content-width: 72rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.55;
+}
+
+a { color: var(--color-link); }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-surface); padding: 0.05em 0.3em; border-radius: 3px; }
+
+.container { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--space); }
+.prose { max-width: 48rem; }
+
+header.site {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+header.site .container { display: flex; flex-wrap: wrap; gap: var(--space); align-items: baseline; justify-content: space-between; padding-block: 0.75rem; }
+header.site .brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+header.site nav a { text-decoration: none; }
+header.site nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; }
+
+main { padding-block: 1.5rem 3rem; }
+
+footer.site { border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.875rem; padding-block: 1rem; }
+
+table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-border); }
+th { background: var(--color-surface); font-weight: 600; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.v-openehr { background: var(--verdict-openehr-bg); color: var(--verdict-openehr-fg); }
+.badge.v-fhir { background: var(--verdict-fhir-bg); color: var(--verdict-fhir-fg); }
+.badge.v-split { background: var(--verdict-split-bg); color: var(--verdict-split-fg); }
+.badge.v-not-applicable { background: var(--verdict-na-bg); color: var(--verdict-na-fg); }
+.badge.draft { background: transparent; color: var(--draft-fg); border: 1px dashed currentColor; font-weight: 500; }
+
+.callout {
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-border);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-block: 1rem;
+}
+.callout.draft { border-left-color: var(--draft-fg); }
+
+.muted { color: var(--color-muted); }
+[hidden] { display: none !important; }
