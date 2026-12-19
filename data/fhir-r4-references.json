@@ -1,0 +1,6727 @@
+{
+ "fhirVersion": "4.0.1-9346c8cc45",
+ "source": "https://hl7.org/fhir/R4/definitions.json.zip (profiles-resources.json)",
+ "retrieved": "2026-12-19",
+ "note": "Reference and canonical elements of each R4 resource, from the base StructureDefinition snapshots. Elements inherited from Resource/DomainResource are excluded. A target of 'Resource' means any resource type.",
+ "resources": {
+  "CapabilityStatement": [
+   {
+    "path": "CapabilityStatement.instantiates",
+    "kind": "canonical",
+    "targets": [
+     "CapabilityStatement"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.imports",
+    "kind": "canonical",
+    "targets": [
+     "CapabilityStatement"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.implementation.custodian",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.implementationGuide",
+    "kind": "canonical",
+    "targets": [
+     "ImplementationGuide"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.rest.resource.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.rest.resource.supportedProfile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.rest.resource.searchParam.definition",
+    "kind": "canonical",
+    "targets": [
+     "SearchParameter"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.rest.resource.operation.definition",
+    "kind": "canonical",
+    "targets": [
+     "OperationDefinition"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.rest.compartment",
+    "kind": "canonical",
+    "targets": [
+     "CompartmentDefinition"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.messaging.supportedMessage.definition",
+    "kind": "canonical",
+    "targets": [
+     "MessageDefinition"
+    ]
+   },
+   {
+    "path": "CapabilityStatement.document.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   }
+  ],
+  "StructureDefinition": [
+   {
+    "path": "StructureDefinition.baseDefinition",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   }
+  ],
+  "ImplementationGuide": [
+   {
+    "path": "ImplementationGuide.dependsOn.uri",
+    "kind": "canonical",
+    "targets": [
+     "ImplementationGuide"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.global.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.definition.resource.reference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.definition.resource.example[x]",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.definition.page.name[x]",
+    "kind": "Reference",
+    "targets": [
+     "Binary"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.manifest.resource.reference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "ImplementationGuide.manifest.resource.example[x]",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   }
+  ],
+  "SearchParameter": [
+   {
+    "path": "SearchParameter.derivedFrom",
+    "kind": "canonical",
+    "targets": [
+     "SearchParameter"
+    ]
+   },
+   {
+    "path": "SearchParameter.component.definition",
+    "kind": "canonical",
+    "targets": [
+     "SearchParameter"
+    ]
+   }
+  ],
+  "MessageDefinition": [
+   {
+    "path": "MessageDefinition.replaces",
+    "kind": "canonical",
+    "targets": [
+     "MessageDefinition"
+    ]
+   },
+   {
+    "path": "MessageDefinition.base",
+    "kind": "canonical",
+    "targets": [
+     "MessageDefinition"
+    ]
+   },
+   {
+    "path": "MessageDefinition.parent",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition",
+     "PlanDefinition"
+    ]
+   },
+   {
+    "path": "MessageDefinition.focus.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "MessageDefinition.allowedResponse.message",
+    "kind": "canonical",
+    "targets": [
+     "MessageDefinition"
+    ]
+   },
+   {
+    "path": "MessageDefinition.graph",
+    "kind": "canonical",
+    "targets": [
+     "GraphDefinition"
+    ]
+   }
+  ],
+  "OperationDefinition": [
+   {
+    "path": "OperationDefinition.base",
+    "kind": "canonical",
+    "targets": [
+     "OperationDefinition"
+    ]
+   },
+   {
+    "path": "OperationDefinition.inputProfile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "OperationDefinition.outputProfile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "OperationDefinition.parameter.targetProfile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "OperationDefinition.parameter.binding.valueSet",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   }
+  ],
+  "CompartmentDefinition": [],
+  "StructureMap": [
+   {
+    "path": "StructureMap.structure.url",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "StructureMap.import",
+    "kind": "canonical",
+    "targets": [
+     "StructureMap"
+    ]
+   },
+   {
+    "path": "StructureMap.group.rule.source.defaultValue[x]",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "StructureMap.group.rule.source.defaultValue[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "GraphDefinition": [
+   {
+    "path": "GraphDefinition.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "GraphDefinition.link.target.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   }
+  ],
+  "ExampleScenario": [
+   {
+    "path": "ExampleScenario.workflow",
+    "kind": "canonical",
+    "targets": [
+     "ExampleScenario"
+    ]
+   }
+  ],
+  "CodeSystem": [
+   {
+    "path": "CodeSystem.valueSet",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "CodeSystem.supplements",
+    "kind": "canonical",
+    "targets": [
+     "CodeSystem"
+    ]
+   }
+  ],
+  "ValueSet": [
+   {
+    "path": "ValueSet.compose.include.valueSet",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   }
+  ],
+  "ConceptMap": [
+   {
+    "path": "ConceptMap.source[x]",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "ConceptMap.target[x]",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "ConceptMap.group.element.target.dependsOn.system",
+    "kind": "canonical",
+    "targets": [
+     "CodeSystem"
+    ]
+   },
+   {
+    "path": "ConceptMap.group.unmapped.url",
+    "kind": "canonical",
+    "targets": [
+     "ConceptMap"
+    ]
+   }
+  ],
+  "NamingSystem": [],
+  "TerminologyCapabilities": [
+   {
+    "path": "TerminologyCapabilities.codeSystem.uri",
+    "kind": "canonical",
+    "targets": [
+     "CodeSystem"
+    ]
+   }
+  ],
+  "Provenance": [
+   {
+    "path": "Provenance.target",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Provenance.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Provenance.agent.who",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Patient",
+     "Device",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Provenance.agent.onBehalfOf",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Patient",
+     "Device",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Provenance.entity.what",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "AuditEvent": [
+   {
+    "path": "AuditEvent.agent.who",
+    "kind": "Reference",
+    "targets": [
+     "PractitionerRole",
+     "Practitioner",
+     "Organization",
+     "Device",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "AuditEvent.agent.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "AuditEvent.source.observer",
+    "kind": "Reference",
+    "targets": [
+     "PractitionerRole",
+     "Practitioner",
+     "Organization",
+     "Device",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "AuditEvent.entity.what",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Consent": [
+   {
+    "path": "Consent.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "Consent.performer",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "RelatedPerson",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Consent.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Consent.source[x]",
+    "kind": "Reference",
+    "targets": [
+     "Consent",
+     "DocumentReference",
+     "Contract",
+     "QuestionnaireResponse"
+    ]
+   },
+   {
+    "path": "Consent.verification.verifiedWith",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Consent.provision.actor.reference",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Group",
+     "CareTeam",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "RelatedPerson",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Consent.provision.data.reference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Composition": [
+   {
+    "path": "Composition.subject",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Composition.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Composition.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Composition.attester.party",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Composition.custodian",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Composition.relatesTo.target[x]",
+    "kind": "Reference",
+    "targets": [
+     "Composition"
+    ]
+   },
+   {
+    "path": "Composition.event.detail",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Composition.section.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Composition.section.focus",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Composition.section.entry",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "DocumentManifest": [
+   {
+    "path": "DocumentManifest.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "Group",
+     "Device"
+    ]
+   },
+   {
+    "path": "DocumentManifest.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Device",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "DocumentManifest.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "DocumentManifest.content",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DocumentManifest.related.ref",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "DocumentReference": [
+   {
+    "path": "DocumentReference.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "Group",
+     "Device"
+    ]
+   },
+   {
+    "path": "DocumentReference.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Device",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "DocumentReference.authenticator",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "DocumentReference.custodian",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "DocumentReference.relatesTo.target",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "DocumentReference.context.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "DocumentReference.context.sourcePatientInfo",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "DocumentReference.context.related",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "CatalogEntry": [
+   {
+    "path": "CatalogEntry.referencedItem",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Device",
+     "Organization",
+     "Practitioner",
+     "PractitionerRole",
+     "HealthcareService",
+     "ActivityDefinition",
+     "PlanDefinition",
+     "SpecimenDefinition",
+     "ObservationDefinition",
+     "Binary"
+    ]
+   },
+   {
+    "path": "CatalogEntry.relatedEntry.item",
+    "kind": "Reference",
+    "targets": [
+     "CatalogEntry"
+    ]
+   }
+  ],
+  "Basic": [
+   {
+    "path": "Basic.subject",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Basic.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   }
+  ],
+  "Binary": [
+   {
+    "path": "Binary.securityContext",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Bundle": [],
+  "Linkage": [
+   {
+    "path": "Linkage.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Linkage.item.resource",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "MessageHeader": [
+   {
+    "path": "MessageHeader.destination.target",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "MessageHeader.destination.receiver",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MessageHeader.sender",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MessageHeader.enterer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "MessageHeader.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "MessageHeader.responsible",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MessageHeader.response.details",
+    "kind": "Reference",
+    "targets": [
+     "OperationOutcome"
+    ]
+   },
+   {
+    "path": "MessageHeader.focus",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MessageHeader.definition",
+    "kind": "canonical",
+    "targets": [
+     "MessageDefinition"
+    ]
+   }
+  ],
+  "OperationOutcome": [],
+  "Parameters": [
+   {
+    "path": "Parameters.parameter.value[x]",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Parameters.parameter.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Subscription": [],
+  "Patient": [
+   {
+    "path": "Patient.contact.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Patient.generalPractitioner",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Patient.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Patient.link.other",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson"
+    ]
+   }
+  ],
+  "Practitioner": [
+   {
+    "path": "Practitioner.qualification.issuer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "PractitionerRole": [
+   {
+    "path": "PractitionerRole.practitioner",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner"
+    ]
+   },
+   {
+    "path": "PractitionerRole.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "PractitionerRole.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "PractitionerRole.healthcareService",
+    "kind": "Reference",
+    "targets": [
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "PractitionerRole.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   }
+  ],
+  "RelatedPerson": [
+   {
+    "path": "RelatedPerson.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   }
+  ],
+  "Person": [
+   {
+    "path": "Person.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Person.link.target",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "RelatedPerson",
+     "Person"
+    ]
+   }
+  ],
+  "Group": [
+   {
+    "path": "Group.managingEntity",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Group.characteristic.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Group.member.entity",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Medication",
+     "Substance",
+     "Group"
+    ]
+   }
+  ],
+  "Organization": [
+   {
+    "path": "Organization.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Organization.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   }
+  ],
+  "OrganizationAffiliation": [
+   {
+    "path": "OrganizationAffiliation.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "OrganizationAffiliation.participatingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "OrganizationAffiliation.network",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "OrganizationAffiliation.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "OrganizationAffiliation.healthcareService",
+    "kind": "Reference",
+    "targets": [
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "OrganizationAffiliation.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   }
+  ],
+  "HealthcareService": [
+   {
+    "path": "HealthcareService.providedBy",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "HealthcareService.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "HealthcareService.coverageArea",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "HealthcareService.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   }
+  ],
+  "Endpoint": [
+   {
+    "path": "Endpoint.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "Location": [
+   {
+    "path": "Location.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Location.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Location.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   }
+  ],
+  "Substance": [
+   {
+    "path": "Substance.ingredient.substance[x]",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   }
+  ],
+  "BiologicallyDerivedProduct": [
+   {
+    "path": "BiologicallyDerivedProduct.request",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "BiologicallyDerivedProduct.parent",
+    "kind": "Reference",
+    "targets": [
+     "BiologicallyDerivedProduct"
+    ]
+   },
+   {
+    "path": "BiologicallyDerivedProduct.collection.collector",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "BiologicallyDerivedProduct.collection.source",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Organization"
+    ]
+   },
+   {
+    "path": "BiologicallyDerivedProduct.processing.additive",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   }
+  ],
+  "Device": [
+   {
+    "path": "Device.definition",
+    "kind": "Reference",
+    "targets": [
+     "DeviceDefinition"
+    ]
+   },
+   {
+    "path": "Device.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "Device.owner",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Device.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Device.parent",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   }
+  ],
+  "DeviceMetric": [
+   {
+    "path": "DeviceMetric.source",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "DeviceMetric.parent",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   }
+  ],
+  "Task": [
+   {
+    "path": "Task.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition"
+    ]
+   },
+   {
+    "path": "Task.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Task"
+    ]
+   },
+   {
+    "path": "Task.focus",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.for",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Task.requester",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Task.owner",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "HealthcareService",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Task.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Task.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.insurance",
+    "kind": "Reference",
+    "targets": [
+     "Coverage",
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "Task.relevantHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   },
+   {
+    "path": "Task.restriction.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Group",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Task.input.value[x]",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.input.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.output.value[x]",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Task.output.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Appointment": [
+   {
+    "path": "Appointment.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Procedure",
+     "Observation",
+     "ImmunizationRecommendation"
+    ]
+   },
+   {
+    "path": "Appointment.supportingInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Appointment.slot",
+    "kind": "Reference",
+    "targets": [
+     "Slot"
+    ]
+   },
+   {
+    "path": "Appointment.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Appointment.participant.actor",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Device",
+     "HealthcareService",
+     "Location"
+    ]
+   }
+  ],
+  "AppointmentResponse": [
+   {
+    "path": "AppointmentResponse.appointment",
+    "kind": "Reference",
+    "targets": [
+     "Appointment"
+    ]
+   },
+   {
+    "path": "AppointmentResponse.actor",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Device",
+     "HealthcareService",
+     "Location"
+    ]
+   }
+  ],
+  "Schedule": [
+   {
+    "path": "Schedule.actor",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Device",
+     "HealthcareService",
+     "Location"
+    ]
+   }
+  ],
+  "Slot": [
+   {
+    "path": "Slot.schedule",
+    "kind": "Reference",
+    "targets": [
+     "Schedule"
+    ]
+   }
+  ],
+  "VerificationResult": [
+   {
+    "path": "VerificationResult.target",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "VerificationResult.primarySource.who",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "VerificationResult.attestation.who",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "VerificationResult.attestation.onBehalfOf",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "VerificationResult.validator.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "Encounter": [
+   {
+    "path": "Encounter.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "Encounter.episodeOfCare",
+    "kind": "Reference",
+    "targets": [
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "Encounter.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Encounter.participant.individual",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Encounter.appointment",
+    "kind": "Reference",
+    "targets": [
+     "Appointment"
+    ]
+   },
+   {
+    "path": "Encounter.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Procedure",
+     "Observation",
+     "ImmunizationRecommendation"
+    ]
+   },
+   {
+    "path": "Encounter.diagnosis.condition",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Procedure"
+    ]
+   },
+   {
+    "path": "Encounter.account",
+    "kind": "Reference",
+    "targets": [
+     "Account"
+    ]
+   },
+   {
+    "path": "Encounter.hospitalization.origin",
+    "kind": "Reference",
+    "targets": [
+     "Location",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Encounter.hospitalization.destination",
+    "kind": "Reference",
+    "targets": [
+     "Location",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Encounter.location.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Encounter.serviceProvider",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Encounter.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   }
+  ],
+  "EpisodeOfCare": [
+   {
+    "path": "EpisodeOfCare.diagnosis.condition",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.referralRequest",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.careManager",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.team",
+    "kind": "Reference",
+    "targets": [
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "EpisodeOfCare.account",
+    "kind": "Reference",
+    "targets": [
+     "Account"
+    ]
+   }
+  ],
+  "Flag": [
+   {
+    "path": "Flag.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Location",
+     "Group",
+     "Organization",
+     "Practitioner",
+     "PlanDefinition",
+     "Medication",
+     "Procedure"
+    ]
+   },
+   {
+    "path": "Flag.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Flag.author",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "List": [
+   {
+    "path": "List.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Device",
+     "Location"
+    ]
+   },
+   {
+    "path": "List.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "List.source",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "Device"
+    ]
+   },
+   {
+    "path": "List.entry.item",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Library": [
+   {
+    "path": "Library.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   }
+  ],
+  "AllergyIntolerance": [
+   {
+    "path": "AllergyIntolerance.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "AllergyIntolerance.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "AllergyIntolerance.recorder",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "AllergyIntolerance.asserter",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "AdverseEvent": [
+   {
+    "path": "AdverseEvent.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Practitioner",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "AdverseEvent.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "AdverseEvent.resultingCondition",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "AdverseEvent.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "AdverseEvent.recorder",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "AdverseEvent.contributor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Device"
+    ]
+   },
+   {
+    "path": "AdverseEvent.suspectEntity.instance",
+    "kind": "Reference",
+    "targets": [
+     "Immunization",
+     "Procedure",
+     "Substance",
+     "Medication",
+     "MedicationAdministration",
+     "MedicationStatement",
+     "Device"
+    ]
+   },
+   {
+    "path": "AdverseEvent.suspectEntity.causality.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "AdverseEvent.subjectMedicalHistory",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "AllergyIntolerance",
+     "FamilyMemberHistory",
+     "Immunization",
+     "Procedure",
+     "Media",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "AdverseEvent.referenceDocument",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "AdverseEvent.study",
+    "kind": "Reference",
+    "targets": [
+     "ResearchStudy"
+    ]
+   }
+  ],
+  "Condition": [
+   {
+    "path": "Condition.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "Condition.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Condition.recorder",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Condition.asserter",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Condition.stage.assessment",
+    "kind": "Reference",
+    "targets": [
+     "ClinicalImpression",
+     "DiagnosticReport",
+     "Observation"
+    ]
+   },
+   {
+    "path": "Condition.evidence.detail",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Procedure": [
+   {
+    "path": "Procedure.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "PlanDefinition",
+     "ActivityDefinition",
+     "Measure",
+     "OperationDefinition",
+     "Questionnaire"
+    ]
+   },
+   {
+    "path": "Procedure.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Procedure.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Procedure",
+     "Observation",
+     "MedicationAdministration"
+    ]
+   },
+   {
+    "path": "Procedure.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "Procedure.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Procedure.recorder",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Procedure.asserter",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Procedure.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "Procedure.performer.onBehalfOf",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Procedure.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Procedure.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "Procedure",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "Procedure.report",
+    "kind": "Reference",
+    "targets": [
+     "DiagnosticReport",
+     "DocumentReference",
+     "Composition"
+    ]
+   },
+   {
+    "path": "Procedure.complicationDetail",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "Procedure.focalDevice.manipulated",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "Procedure.usedReference",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Medication",
+     "Substance"
+    ]
+   }
+  ],
+  "FamilyMemberHistory": [
+   {
+    "path": "FamilyMemberHistory.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "PlanDefinition",
+     "Questionnaire",
+     "ActivityDefinition",
+     "Measure",
+     "OperationDefinition"
+    ]
+   },
+   {
+    "path": "FamilyMemberHistory.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "FamilyMemberHistory.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "AllergyIntolerance",
+     "QuestionnaireResponse",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   }
+  ],
+  "ClinicalImpression": [
+   {
+    "path": "ClinicalImpression.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.assessor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.previous",
+    "kind": "Reference",
+    "targets": [
+     "ClinicalImpression"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.problem",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "AllergyIntolerance"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.investigation.item",
+    "kind": "Reference",
+    "targets": [
+     "Observation",
+     "QuestionnaireResponse",
+     "FamilyMemberHistory",
+     "DiagnosticReport",
+     "RiskAssessment",
+     "ImagingStudy",
+     "Media"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.finding.itemReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "Media"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.prognosisReference",
+    "kind": "Reference",
+    "targets": [
+     "RiskAssessment"
+    ]
+   },
+   {
+    "path": "ClinicalImpression.supportingInfo",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "DetectedIssue": [
+   {
+    "path": "DetectedIssue.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "DetectedIssue.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Device"
+    ]
+   },
+   {
+    "path": "DetectedIssue.implicated",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DetectedIssue.evidence.detail",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DetectedIssue.mitigation.author",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "Observation": [
+   {
+    "path": "Observation.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "DeviceRequest",
+     "ImmunizationRecommendation",
+     "MedicationRequest",
+     "NutritionOrder",
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Observation.partOf",
+    "kind": "Reference",
+    "targets": [
+     "MedicationAdministration",
+     "MedicationDispense",
+     "MedicationStatement",
+     "Procedure",
+     "Immunization",
+     "ImagingStudy"
+    ]
+   },
+   {
+    "path": "Observation.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Device",
+     "Location"
+    ]
+   },
+   {
+    "path": "Observation.focus",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Observation.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Observation.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Observation.specimen",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "Observation.device",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "DeviceMetric"
+    ]
+   },
+   {
+    "path": "Observation.hasMember",
+    "kind": "Reference",
+    "targets": [
+     "Observation",
+     "QuestionnaireResponse",
+     "MolecularSequence"
+    ]
+   },
+   {
+    "path": "Observation.derivedFrom",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference",
+     "ImagingStudy",
+     "Media",
+     "QuestionnaireResponse",
+     "Observation",
+     "MolecularSequence"
+    ]
+   }
+  ],
+  "Media": [
+   {
+    "path": "Media.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest",
+     "CarePlan"
+    ]
+   },
+   {
+    "path": "Media.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Media.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Group",
+     "Device",
+     "Specimen",
+     "Location"
+    ]
+   },
+   {
+    "path": "Media.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Media.operator",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Media.device",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "DeviceMetric",
+     "Device"
+    ]
+   }
+  ],
+  "DiagnosticReport": [
+   {
+    "path": "DiagnosticReport.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "ImmunizationRecommendation",
+     "MedicationRequest",
+     "NutritionOrder",
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Device",
+     "Location"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.resultsInterpreter",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.specimen",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.result",
+    "kind": "Reference",
+    "targets": [
+     "Observation"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.imagingStudy",
+    "kind": "Reference",
+    "targets": [
+     "ImagingStudy"
+    ]
+   },
+   {
+    "path": "DiagnosticReport.media.link",
+    "kind": "Reference",
+    "targets": [
+     "Media"
+    ]
+   }
+  ],
+  "Specimen": [
+   {
+    "path": "Specimen.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Device",
+     "Substance",
+     "Location"
+    ]
+   },
+   {
+    "path": "Specimen.parent",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "Specimen.request",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Specimen.collection.collector",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Specimen.processing.additive",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   },
+   {
+    "path": "Specimen.container.additive[x]",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   }
+  ],
+  "BodyStructure": [
+   {
+    "path": "BodyStructure.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   }
+  ],
+  "ImagingStudy": [
+   {
+    "path": "ImagingStudy.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Device",
+     "Group"
+    ]
+   },
+   {
+    "path": "ImagingStudy.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "ImagingStudy.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "ServiceRequest",
+     "Appointment",
+     "AppointmentResponse",
+     "Task"
+    ]
+   },
+   {
+    "path": "ImagingStudy.referrer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "ImagingStudy.interpreter",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "ImagingStudy.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   },
+   {
+    "path": "ImagingStudy.procedureReference",
+    "kind": "Reference",
+    "targets": [
+     "Procedure"
+    ]
+   },
+   {
+    "path": "ImagingStudy.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ImagingStudy.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "Media",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "ImagingStudy.series.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   },
+   {
+    "path": "ImagingStudy.series.specimen",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "ImagingStudy.series.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   }
+  ],
+  "QuestionnaireResponse": [
+   {
+    "path": "QuestionnaireResponse.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Observation",
+     "Procedure"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.questionnaire",
+    "kind": "canonical",
+    "targets": [
+     "Questionnaire"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.subject",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.author",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.source",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "QuestionnaireResponse.item.answer.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "MolecularSequence": [
+   {
+    "path": "MolecularSequence.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "MolecularSequence.specimen",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "MolecularSequence.device",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "MolecularSequence.performer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MolecularSequence.referenceSeq.referenceSeqPointer",
+    "kind": "Reference",
+    "targets": [
+     "MolecularSequence"
+    ]
+   },
+   {
+    "path": "MolecularSequence.variant.variantPointer",
+    "kind": "Reference",
+    "targets": [
+     "Observation"
+    ]
+   },
+   {
+    "path": "MolecularSequence.pointer",
+    "kind": "Reference",
+    "targets": [
+     "MolecularSequence"
+    ]
+   }
+  ],
+  "MedicationRequest": [
+   {
+    "path": "MedicationRequest.reported[x]",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicationRequest.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicationRequest.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "MedicationRequest.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "MedicationRequest.supportingInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MedicationRequest.requester",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "MedicationRequest.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "Device",
+     "RelatedPerson",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "MedicationRequest.recorder",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "MedicationRequest.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation"
+    ]
+   },
+   {
+    "path": "MedicationRequest.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MedicationRequest.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "MedicationRequest",
+     "ServiceRequest",
+     "ImmunizationRecommendation"
+    ]
+   },
+   {
+    "path": "MedicationRequest.insurance",
+    "kind": "Reference",
+    "targets": [
+     "Coverage",
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "MedicationRequest.dispenseRequest.performer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicationRequest.priorPrescription",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest"
+    ]
+   },
+   {
+    "path": "MedicationRequest.detectedIssue",
+    "kind": "Reference",
+    "targets": [
+     "DetectedIssue"
+    ]
+   },
+   {
+    "path": "MedicationRequest.eventHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   }
+  ],
+  "MedicationAdministration": [
+   {
+    "path": "MedicationAdministration.partOf",
+    "kind": "Reference",
+    "targets": [
+     "MedicationAdministration",
+     "Procedure"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.context",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.supportingInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.request",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.device",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "MedicationAdministration.eventHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   }
+  ],
+  "MedicationDispense": [
+   {
+    "path": "MedicationDispense.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Procedure"
+    ]
+   },
+   {
+    "path": "MedicationDispense.statusReason[x]",
+    "kind": "Reference",
+    "targets": [
+     "DetectedIssue"
+    ]
+   },
+   {
+    "path": "MedicationDispense.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicationDispense.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "MedicationDispense.context",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "MedicationDispense.supportingInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MedicationDispense.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "MedicationDispense.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "MedicationDispense.authorizingPrescription",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest"
+    ]
+   },
+   {
+    "path": "MedicationDispense.destination",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "MedicationDispense.receiver",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner"
+    ]
+   },
+   {
+    "path": "MedicationDispense.substitution.responsibleParty",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "MedicationDispense.detectedIssue",
+    "kind": "Reference",
+    "targets": [
+     "DetectedIssue"
+    ]
+   },
+   {
+    "path": "MedicationDispense.eventHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   }
+  ],
+  "MedicationStatement": [
+   {
+    "path": "MedicationStatement.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest",
+     "CarePlan",
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "MedicationStatement.partOf",
+    "kind": "Reference",
+    "targets": [
+     "MedicationAdministration",
+     "MedicationDispense",
+     "MedicationStatement",
+     "Procedure",
+     "Observation"
+    ]
+   },
+   {
+    "path": "MedicationStatement.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicationStatement.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "MedicationStatement.context",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "MedicationStatement.informationSource",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicationStatement.derivedFrom",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "MedicationStatement.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport"
+    ]
+   }
+  ],
+  "Medication": [
+   {
+    "path": "Medication.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Medication.ingredient.item[x]",
+    "kind": "Reference",
+    "targets": [
+     "Substance",
+     "Medication"
+    ]
+   }
+  ],
+  "MedicationKnowledge": [
+   {
+    "path": "MedicationKnowledge.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.relatedMedicationKnowledge.reference",
+    "kind": "Reference",
+    "targets": [
+     "MedicationKnowledge"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.associatedMedication",
+    "kind": "Reference",
+    "targets": [
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.monograph.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference",
+     "Media"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.ingredient.item[x]",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.administrationGuidelines.indication[x]",
+    "kind": "Reference",
+    "targets": [
+     "ObservationDefinition"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.contraindication",
+    "kind": "Reference",
+    "targets": [
+     "DetectedIssue"
+    ]
+   },
+   {
+    "path": "MedicationKnowledge.regulatory.regulatoryAuthority",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "Immunization": [
+   {
+    "path": "Immunization.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "Immunization.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Immunization.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Immunization.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Immunization.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Immunization.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport"
+    ]
+   },
+   {
+    "path": "Immunization.reaction.detail",
+    "kind": "Reference",
+    "targets": [
+     "Observation"
+    ]
+   },
+   {
+    "path": "Immunization.protocolApplied.authority",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "ImmunizationEvaluation": [
+   {
+    "path": "ImmunizationEvaluation.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "ImmunizationEvaluation.authority",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ImmunizationEvaluation.immunizationEvent",
+    "kind": "Reference",
+    "targets": [
+     "Immunization"
+    ]
+   }
+  ],
+  "ImmunizationRecommendation": [
+   {
+    "path": "ImmunizationRecommendation.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "ImmunizationRecommendation.authority",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ImmunizationRecommendation.recommendation.supportingImmunization",
+    "kind": "Reference",
+    "targets": [
+     "Immunization",
+     "ImmunizationEvaluation"
+    ]
+   },
+   {
+    "path": "ImmunizationRecommendation.recommendation.supportingPatientInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "CarePlan": [
+   {
+    "path": "CarePlan.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "PlanDefinition",
+     "Questionnaire",
+     "Measure",
+     "ActivityDefinition",
+     "OperationDefinition"
+    ]
+   },
+   {
+    "path": "CarePlan.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan"
+    ]
+   },
+   {
+    "path": "CarePlan.replaces",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan"
+    ]
+   },
+   {
+    "path": "CarePlan.partOf",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan"
+    ]
+   },
+   {
+    "path": "CarePlan.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "CarePlan.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "CarePlan.author",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "RelatedPerson",
+     "Organization",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "CarePlan.contributor",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "RelatedPerson",
+     "Organization",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "CarePlan.careTeam",
+    "kind": "Reference",
+    "targets": [
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "CarePlan.addresses",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "CarePlan.supportingInfo",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CarePlan.goal",
+    "kind": "Reference",
+    "targets": [
+     "Goal"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.outcomeReference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.reference",
+    "kind": "Reference",
+    "targets": [
+     "Appointment",
+     "CommunicationRequest",
+     "DeviceRequest",
+     "MedicationRequest",
+     "NutritionOrder",
+     "Task",
+     "ServiceRequest",
+     "VisionPrescription",
+     "RequestGroup"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "PlanDefinition",
+     "ActivityDefinition",
+     "Questionnaire",
+     "Measure",
+     "OperationDefinition"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.goal",
+    "kind": "Reference",
+    "targets": [
+     "Goal"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "RelatedPerson",
+     "Patient",
+     "CareTeam",
+     "HealthcareService",
+     "Device"
+    ]
+   },
+   {
+    "path": "CarePlan.activity.detail.product[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Substance"
+    ]
+   }
+  ],
+  "CareTeam": [
+   {
+    "path": "CareTeam.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "CareTeam.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "CareTeam.participant.member",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Patient",
+     "Organization",
+     "CareTeam"
+    ]
+   },
+   {
+    "path": "CareTeam.participant.onBehalfOf",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "CareTeam.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "CareTeam.managingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "Goal": [
+   {
+    "path": "Goal.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Goal.expressedBy",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Goal.addresses",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "MedicationStatement",
+     "NutritionOrder",
+     "ServiceRequest",
+     "RiskAssessment"
+    ]
+   },
+   {
+    "path": "Goal.outcomeReference",
+    "kind": "Reference",
+    "targets": [
+     "Observation"
+    ]
+   }
+  ],
+  "ServiceRequest": [
+   {
+    "path": "ServiceRequest.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition",
+     "PlanDefinition"
+    ]
+   },
+   {
+    "path": "ServiceRequest.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "ServiceRequest",
+     "MedicationRequest"
+    ]
+   },
+   {
+    "path": "ServiceRequest.replaces",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "ServiceRequest.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Location",
+     "Device"
+    ]
+   },
+   {
+    "path": "ServiceRequest.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "ServiceRequest.requester",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "ServiceRequest.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "HealthcareService",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "ServiceRequest.locationReference",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ServiceRequest.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "ServiceRequest.insurance",
+    "kind": "Reference",
+    "targets": [
+     "Coverage",
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "ServiceRequest.supportingInfo",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "ServiceRequest.specimen",
+    "kind": "Reference",
+    "targets": [
+     "Specimen"
+    ]
+   },
+   {
+    "path": "ServiceRequest.relevantHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   }
+  ],
+  "NutritionOrder": [
+   {
+    "path": "NutritionOrder.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition",
+     "PlanDefinition"
+    ]
+   },
+   {
+    "path": "NutritionOrder.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "NutritionOrder.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "NutritionOrder.orderer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "NutritionOrder.allergyIntolerance",
+    "kind": "Reference",
+    "targets": [
+     "AllergyIntolerance"
+    ]
+   }
+  ],
+  "VisionPrescription": [
+   {
+    "path": "VisionPrescription.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "VisionPrescription.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "VisionPrescription.prescriber",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "RiskAssessment": [
+   {
+    "path": "RiskAssessment.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "RiskAssessment.parent",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "RiskAssessment.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "RiskAssessment.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "RiskAssessment.condition",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "RiskAssessment.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Device"
+    ]
+   },
+   {
+    "path": "RiskAssessment.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "RiskAssessment.basis",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "RequestGroup": [
+   {
+    "path": "RequestGroup.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "RequestGroup.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "RequestGroup.replaces",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "RequestGroup.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "RequestGroup.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "RequestGroup.author",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "RequestGroup.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "RequestGroup.action.participant",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "RequestGroup.action.resource",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "Communication": [
+   {
+    "path": "Communication.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "PlanDefinition",
+     "ActivityDefinition",
+     "Measure",
+     "OperationDefinition",
+     "Questionnaire"
+    ]
+   },
+   {
+    "path": "Communication.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Communication.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Communication.inResponseTo",
+    "kind": "Reference",
+    "targets": [
+     "Communication"
+    ]
+   },
+   {
+    "path": "Communication.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "Communication.about",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Communication.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Communication.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Group",
+     "CareTeam",
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "Communication.sender",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "Communication.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "Communication.payload.content[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "CommunicationRequest": [
+   {
+    "path": "CommunicationRequest.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.replaces",
+    "kind": "Reference",
+    "targets": [
+     "CommunicationRequest"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.about",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.payload.content[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.requester",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "Group",
+     "CareTeam",
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.sender",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson",
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "CommunicationRequest.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   }
+  ],
+  "DeviceRequest": [
+   {
+    "path": "DeviceRequest.instantiatesCanonical",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition",
+     "PlanDefinition"
+    ]
+   },
+   {
+    "path": "DeviceRequest.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DeviceRequest.priorRequest",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DeviceRequest.code[x]",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "DeviceRequest.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group",
+     "Location",
+     "Device"
+    ]
+   },
+   {
+    "path": "DeviceRequest.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "DeviceRequest.requester",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "DeviceRequest.performer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "HealthcareService",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "DeviceRequest.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "DeviceRequest.insurance",
+    "kind": "Reference",
+    "targets": [
+     "Coverage",
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "DeviceRequest.supportingInfo",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "DeviceRequest.relevantHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   }
+  ],
+  "DeviceUseStatement": [
+   {
+    "path": "DeviceUseStatement.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "DeviceUseStatement.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "DeviceUseStatement.derivedFrom",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest",
+     "Procedure",
+     "Claim",
+     "Observation",
+     "QuestionnaireResponse",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "DeviceUseStatement.source",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "DeviceUseStatement.device",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "DeviceUseStatement.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference",
+     "Media"
+    ]
+   }
+  ],
+  "GuidanceResponse": [
+   {
+    "path": "GuidanceResponse.module[x]",
+    "kind": "canonical",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.performer",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.evaluationMessage",
+    "kind": "Reference",
+    "targets": [
+     "OperationOutcome"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.outputParameters",
+    "kind": "Reference",
+    "targets": [
+     "Parameters"
+    ]
+   },
+   {
+    "path": "GuidanceResponse.result",
+    "kind": "Reference",
+    "targets": [
+     "CarePlan",
+     "RequestGroup"
+    ]
+   }
+  ],
+  "SupplyRequest": [
+   {
+    "path": "SupplyRequest.item[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Substance",
+     "Device"
+    ]
+   },
+   {
+    "path": "SupplyRequest.requester",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson",
+     "Device"
+    ]
+   },
+   {
+    "path": "SupplyRequest.supplier",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "HealthcareService"
+    ]
+   },
+   {
+    "path": "SupplyRequest.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SupplyRequest.deliverFrom",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Location"
+    ]
+   },
+   {
+    "path": "SupplyRequest.deliverTo",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Location",
+     "Patient"
+    ]
+   }
+  ],
+  "SupplyDelivery": [
+   {
+    "path": "SupplyDelivery.basedOn",
+    "kind": "Reference",
+    "targets": [
+     "SupplyRequest"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.partOf",
+    "kind": "Reference",
+    "targets": [
+     "SupplyDelivery",
+     "Contract"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.suppliedItem.item[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Substance",
+     "Device"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.supplier",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.destination",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "SupplyDelivery.receiver",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "Coverage": [
+   {
+    "path": "Coverage.policyHolder",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Coverage.subscriber",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Coverage.beneficiary",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "Coverage.payor",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Coverage.contract",
+    "kind": "Reference",
+    "targets": [
+     "Contract"
+    ]
+   }
+  ],
+  "CoverageEligibilityRequest": [
+   {
+    "path": "CoverageEligibilityRequest.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.enterer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.facility",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.supportingInfo.information",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.insurance.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.item.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.item.facility",
+    "kind": "Reference",
+    "targets": [
+     "Location",
+     "Organization"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.item.diagnosis.diagnosis[x]",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityRequest.item.detail",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "CoverageEligibilityResponse": [
+   {
+    "path": "CoverageEligibilityResponse.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityResponse.requestor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityResponse.request",
+    "kind": "Reference",
+    "targets": [
+     "CoverageEligibilityRequest"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityResponse.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityResponse.insurance.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "CoverageEligibilityResponse.insurance.item.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   }
+  ],
+  "EnrollmentRequest": [
+   {
+    "path": "EnrollmentRequest.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "EnrollmentRequest.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "EnrollmentRequest.candidate",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "EnrollmentRequest.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   }
+  ],
+  "EnrollmentResponse": [
+   {
+    "path": "EnrollmentResponse.request",
+    "kind": "Reference",
+    "targets": [
+     "EnrollmentRequest"
+    ]
+   },
+   {
+    "path": "EnrollmentResponse.organization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "EnrollmentResponse.requestProvider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   }
+  ],
+  "Claim": [
+   {
+    "path": "Claim.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "Claim.enterer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "Claim.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Claim.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Claim.related.claim",
+    "kind": "Reference",
+    "targets": [
+     "Claim"
+    ]
+   },
+   {
+    "path": "Claim.prescription",
+    "kind": "Reference",
+    "targets": [
+     "DeviceRequest",
+     "MedicationRequest",
+     "VisionPrescription"
+    ]
+   },
+   {
+    "path": "Claim.originalPrescription",
+    "kind": "Reference",
+    "targets": [
+     "DeviceRequest",
+     "MedicationRequest",
+     "VisionPrescription"
+    ]
+   },
+   {
+    "path": "Claim.payee.party",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Claim.referral",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "Claim.facility",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Claim.careTeam.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Claim.supportingInfo.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Claim.diagnosis.diagnosis[x]",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "Claim.procedure.procedure[x]",
+    "kind": "Reference",
+    "targets": [
+     "Procedure"
+    ]
+   },
+   {
+    "path": "Claim.procedure.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "Claim.insurance.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "Claim.insurance.claimResponse",
+    "kind": "Reference",
+    "targets": [
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "Claim.accident.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Claim.item.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Claim.item.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "Claim.item.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "Claim.item.detail.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "Claim.item.detail.subDetail.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   }
+  ],
+  "ClaimResponse": [
+   {
+    "path": "ClaimResponse.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "ClaimResponse.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ClaimResponse.requestor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "ClaimResponse.request",
+    "kind": "Reference",
+    "targets": [
+     "Claim"
+    ]
+   },
+   {
+    "path": "ClaimResponse.addItem.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "ClaimResponse.addItem.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ClaimResponse.communicationRequest",
+    "kind": "Reference",
+    "targets": [
+     "CommunicationRequest"
+    ]
+   },
+   {
+    "path": "ClaimResponse.insurance.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "ClaimResponse.insurance.claimResponse",
+    "kind": "Reference",
+    "targets": [
+     "ClaimResponse"
+    ]
+   }
+  ],
+  "Invoice": [
+   {
+    "path": "Invoice.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "Invoice.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Invoice.participant.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "Organization",
+     "Patient",
+     "PractitionerRole",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Invoice.issuer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Invoice.account",
+    "kind": "Reference",
+    "targets": [
+     "Account"
+    ]
+   },
+   {
+    "path": "Invoice.lineItem.chargeItem[x]",
+    "kind": "Reference",
+    "targets": [
+     "ChargeItem"
+    ]
+   }
+  ],
+  "PaymentNotice": [
+   {
+    "path": "PaymentNotice.request",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "PaymentNotice.response",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "PaymentNotice.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "PaymentNotice.payment",
+    "kind": "Reference",
+    "targets": [
+     "PaymentReconciliation"
+    ]
+   },
+   {
+    "path": "PaymentNotice.payee",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "PaymentNotice.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "PaymentReconciliation": [
+   {
+    "path": "PaymentReconciliation.paymentIssuer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.request",
+    "kind": "Reference",
+    "targets": [
+     "Task"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.requestor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.detail.request",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.detail.submitter",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.detail.response",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.detail.responsible",
+    "kind": "Reference",
+    "targets": [
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "PaymentReconciliation.detail.payee",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   }
+  ],
+  "Account": [
+   {
+    "path": "Account.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Device",
+     "Practitioner",
+     "PractitionerRole",
+     "Location",
+     "HealthcareService",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Account.coverage.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "Account.owner",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Account.guarantor.party",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Account.partOf",
+    "kind": "Reference",
+    "targets": [
+     "Account"
+    ]
+   }
+  ],
+  "ChargeItem": [
+   {
+    "path": "ChargeItem.definitionCanonical",
+    "kind": "canonical",
+    "targets": [
+     "ChargeItemDefinition"
+    ]
+   },
+   {
+    "path": "ChargeItem.partOf",
+    "kind": "Reference",
+    "targets": [
+     "ChargeItem"
+    ]
+   },
+   {
+    "path": "ChargeItem.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Group"
+    ]
+   },
+   {
+    "path": "ChargeItem.context",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "ChargeItem.performer.actor",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "CareTeam",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "ChargeItem.performingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ChargeItem.requestingOrganization",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ChargeItem.costCenter",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ChargeItem.enterer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "Device",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "ChargeItem.service",
+    "kind": "Reference",
+    "targets": [
+     "DiagnosticReport",
+     "ImagingStudy",
+     "Immunization",
+     "MedicationAdministration",
+     "MedicationDispense",
+     "Observation",
+     "Procedure",
+     "SupplyDelivery"
+    ]
+   },
+   {
+    "path": "ChargeItem.product[x]",
+    "kind": "Reference",
+    "targets": [
+     "Device",
+     "Medication",
+     "Substance"
+    ]
+   },
+   {
+    "path": "ChargeItem.account",
+    "kind": "Reference",
+    "targets": [
+     "Account"
+    ]
+   },
+   {
+    "path": "ChargeItem.supportingInformation",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "ChargeItemDefinition": [
+   {
+    "path": "ChargeItemDefinition.partOf",
+    "kind": "canonical",
+    "targets": [
+     "ChargeItemDefinition"
+    ]
+   },
+   {
+    "path": "ChargeItemDefinition.replaces",
+    "kind": "canonical",
+    "targets": [
+     "ChargeItemDefinition"
+    ]
+   },
+   {
+    "path": "ChargeItemDefinition.instance",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Substance",
+     "Device"
+    ]
+   }
+  ],
+  "Contract": [
+   {
+    "path": "Contract.instantiatesCanonical",
+    "kind": "Reference",
+    "targets": [
+     "Contract"
+    ]
+   },
+   {
+    "path": "Contract.subject",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.authority",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.domain",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Contract.site",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "Contract.author",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.topic[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.contentDefinition.publisher",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.term.topic[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.offer.party.reference",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Group",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.term.offer.topic",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.offer.answer.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.asset.typeReference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.asset.context.reference",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.asset.valuedItem.entity[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.term.asset.valuedItem.responsible",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Contract.term.asset.valuedItem.recipient",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Contract.term.action.subject.reference",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Group",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.term.action.context",
+    "kind": "Reference",
+    "targets": [
+     "Encounter",
+     "EpisodeOfCare"
+    ]
+   },
+   {
+    "path": "Contract.term.action.requester",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "RelatedPerson",
+     "Practitioner",
+     "PractitionerRole",
+     "Device",
+     "Group",
+     "Organization"
+    ]
+   },
+   {
+    "path": "Contract.term.action.performer",
+    "kind": "Reference",
+    "targets": [
+     "RelatedPerson",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "CareTeam",
+     "Device",
+     "Substance",
+     "Organization",
+     "Location"
+    ]
+   },
+   {
+    "path": "Contract.term.action.reasonReference",
+    "kind": "Reference",
+    "targets": [
+     "Condition",
+     "Observation",
+     "DiagnosticReport",
+     "DocumentReference",
+     "Questionnaire",
+     "QuestionnaireResponse"
+    ]
+   },
+   {
+    "path": "Contract.supportingInfo",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Contract.relevantHistory",
+    "kind": "Reference",
+    "targets": [
+     "Provenance"
+    ]
+   },
+   {
+    "path": "Contract.signer.party",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "Contract.friendly.content[x]",
+    "kind": "Reference",
+    "targets": [
+     "Composition",
+     "DocumentReference",
+     "QuestionnaireResponse"
+    ]
+   },
+   {
+    "path": "Contract.legal.content[x]",
+    "kind": "Reference",
+    "targets": [
+     "Composition",
+     "DocumentReference",
+     "QuestionnaireResponse"
+    ]
+   },
+   {
+    "path": "Contract.rule.content[x]",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "Contract.legallyBinding[x]",
+    "kind": "Reference",
+    "targets": [
+     "Composition",
+     "DocumentReference",
+     "QuestionnaireResponse",
+     "Contract"
+    ]
+   }
+  ],
+  "ExplanationOfBenefit": [
+   {
+    "path": "ExplanationOfBenefit.patient",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.enterer",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.insurer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.related.claim",
+    "kind": "Reference",
+    "targets": [
+     "Claim"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.prescription",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest",
+     "VisionPrescription"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.originalPrescription",
+    "kind": "Reference",
+    "targets": [
+     "MedicationRequest"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.payee.party",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization",
+     "Patient",
+     "RelatedPerson"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.referral",
+    "kind": "Reference",
+    "targets": [
+     "ServiceRequest"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.facility",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.claim",
+    "kind": "Reference",
+    "targets": [
+     "Claim"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.claimResponse",
+    "kind": "Reference",
+    "targets": [
+     "ClaimResponse"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.careTeam.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.diagnosis.diagnosis[x]",
+    "kind": "Reference",
+    "targets": [
+     "Condition"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.procedure.procedure[x]",
+    "kind": "Reference",
+    "targets": [
+     "Procedure"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.procedure.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.insurance.coverage",
+    "kind": "Reference",
+    "targets": [
+     "Coverage"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.accident.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.item.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.item.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.item.encounter",
+    "kind": "Reference",
+    "targets": [
+     "Encounter"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.item.detail.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.item.detail.subDetail.udi",
+    "kind": "Reference",
+    "targets": [
+     "Device"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.addItem.provider",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Organization"
+    ]
+   },
+   {
+    "path": "ExplanationOfBenefit.addItem.location[x]",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   }
+  ],
+  "InsurancePlan": [
+   {
+    "path": "InsurancePlan.ownedBy",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "InsurancePlan.administeredBy",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "InsurancePlan.coverageArea",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "InsurancePlan.endpoint",
+    "kind": "Reference",
+    "targets": [
+     "Endpoint"
+    ]
+   },
+   {
+    "path": "InsurancePlan.network",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "InsurancePlan.coverage.network",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "InsurancePlan.plan.coverageArea",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "InsurancePlan.plan.network",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "ResearchStudy": [
+   {
+    "path": "ResearchStudy.protocol",
+    "kind": "Reference",
+    "targets": [
+     "PlanDefinition"
+    ]
+   },
+   {
+    "path": "ResearchStudy.partOf",
+    "kind": "Reference",
+    "targets": [
+     "ResearchStudy"
+    ]
+   },
+   {
+    "path": "ResearchStudy.enrollment",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "ResearchStudy.sponsor",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "ResearchStudy.principalInvestigator",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "ResearchStudy.site",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   }
+  ],
+  "ResearchSubject": [
+   {
+    "path": "ResearchSubject.study",
+    "kind": "Reference",
+    "targets": [
+     "ResearchStudy"
+    ]
+   },
+   {
+    "path": "ResearchSubject.individual",
+    "kind": "Reference",
+    "targets": [
+     "Patient"
+    ]
+   },
+   {
+    "path": "ResearchSubject.consent",
+    "kind": "Reference",
+    "targets": [
+     "Consent"
+    ]
+   }
+  ],
+  "ActivityDefinition": [
+   {
+    "path": "ActivityDefinition.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.library",
+    "kind": "canonical",
+    "targets": [
+     "Library"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.profile",
+    "kind": "canonical",
+    "targets": [
+     "StructureDefinition"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.location",
+    "kind": "Reference",
+    "targets": [
+     "Location"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.product[x]",
+    "kind": "Reference",
+    "targets": [
+     "Medication",
+     "Substance"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.specimenRequirement",
+    "kind": "Reference",
+    "targets": [
+     "SpecimenDefinition"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.observationRequirement",
+    "kind": "Reference",
+    "targets": [
+     "ObservationDefinition"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.observationResultRequirement",
+    "kind": "Reference",
+    "targets": [
+     "ObservationDefinition"
+    ]
+   },
+   {
+    "path": "ActivityDefinition.transform",
+    "kind": "canonical",
+    "targets": [
+     "StructureMap"
+    ]
+   }
+  ],
+  "DeviceDefinition": [
+   {
+    "path": "DeviceDefinition.manufacturer[x]",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "DeviceDefinition.owner",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "DeviceDefinition.parentDevice",
+    "kind": "Reference",
+    "targets": [
+     "DeviceDefinition"
+    ]
+   }
+  ],
+  "EventDefinition": [
+   {
+    "path": "EventDefinition.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   }
+  ],
+  "ObservationDefinition": [
+   {
+    "path": "ObservationDefinition.validCodedValueSet",
+    "kind": "Reference",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "ObservationDefinition.normalCodedValueSet",
+    "kind": "Reference",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "ObservationDefinition.abnormalCodedValueSet",
+    "kind": "Reference",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "ObservationDefinition.criticalCodedValueSet",
+    "kind": "Reference",
+    "targets": [
+     "ValueSet"
+    ]
+   }
+  ],
+  "PlanDefinition": [
+   {
+    "path": "PlanDefinition.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "PlanDefinition.library",
+    "kind": "canonical",
+    "targets": [
+     "Library"
+    ]
+   },
+   {
+    "path": "PlanDefinition.action.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "PlanDefinition.action.definition[x]",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition",
+     "PlanDefinition",
+     "Questionnaire"
+    ]
+   },
+   {
+    "path": "PlanDefinition.action.transform",
+    "kind": "canonical",
+    "targets": [
+     "StructureMap"
+    ]
+   }
+  ],
+  "Questionnaire": [
+   {
+    "path": "Questionnaire.derivedFrom",
+    "kind": "canonical",
+    "targets": [
+     "Questionnaire"
+    ]
+   },
+   {
+    "path": "Questionnaire.item.enableWhen.answer[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Questionnaire.item.answerValueSet",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   },
+   {
+    "path": "Questionnaire.item.answerOption.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "Questionnaire.item.initial.value[x]",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "SpecimenDefinition": [
+   {
+    "path": "SpecimenDefinition.typeTested.container.additive.additive[x]",
+    "kind": "Reference",
+    "targets": [
+     "Substance"
+    ]
+   }
+  ],
+  "ResearchDefinition": [
+   {
+    "path": "ResearchDefinition.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "ResearchDefinition.library",
+    "kind": "canonical",
+    "targets": [
+     "Library"
+    ]
+   },
+   {
+    "path": "ResearchDefinition.population",
+    "kind": "Reference",
+    "targets": [
+     "ResearchElementDefinition"
+    ]
+   },
+   {
+    "path": "ResearchDefinition.exposure",
+    "kind": "Reference",
+    "targets": [
+     "ResearchElementDefinition"
+    ]
+   },
+   {
+    "path": "ResearchDefinition.exposureAlternative",
+    "kind": "Reference",
+    "targets": [
+     "ResearchElementDefinition"
+    ]
+   },
+   {
+    "path": "ResearchDefinition.outcome",
+    "kind": "Reference",
+    "targets": [
+     "ResearchElementDefinition"
+    ]
+   }
+  ],
+  "ResearchElementDefinition": [
+   {
+    "path": "ResearchElementDefinition.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "ResearchElementDefinition.library",
+    "kind": "canonical",
+    "targets": [
+     "Library"
+    ]
+   },
+   {
+    "path": "ResearchElementDefinition.characteristic.definition[x]",
+    "kind": "canonical",
+    "targets": [
+     "ValueSet"
+    ]
+   }
+  ],
+  "Evidence": [
+   {
+    "path": "Evidence.exposureBackground",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "Evidence.exposureVariant",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "Evidence.outcome",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   }
+  ],
+  "EvidenceVariable": [
+   {
+    "path": "EvidenceVariable.characteristic.definition[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "EvidenceVariable.characteristic.definition[x]",
+    "kind": "canonical",
+    "targets": [
+     "ActivityDefinition"
+    ]
+   }
+  ],
+  "EffectEvidenceSynthesis": [
+   {
+    "path": "EffectEvidenceSynthesis.population",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "EffectEvidenceSynthesis.exposure",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "EffectEvidenceSynthesis.exposureAlternative",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "EffectEvidenceSynthesis.outcome",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "EffectEvidenceSynthesis.resultsByExposure.riskEvidenceSynthesis",
+    "kind": "Reference",
+    "targets": [
+     "RiskEvidenceSynthesis"
+    ]
+   }
+  ],
+  "RiskEvidenceSynthesis": [
+   {
+    "path": "RiskEvidenceSynthesis.population",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "RiskEvidenceSynthesis.exposure",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   },
+   {
+    "path": "RiskEvidenceSynthesis.outcome",
+    "kind": "Reference",
+    "targets": [
+     "EvidenceVariable"
+    ]
+   }
+  ],
+  "Measure": [
+   {
+    "path": "Measure.subject[x]",
+    "kind": "Reference",
+    "targets": [
+     "Group"
+    ]
+   },
+   {
+    "path": "Measure.library",
+    "kind": "canonical",
+    "targets": [
+     "Library"
+    ]
+   }
+  ],
+  "MeasureReport": [
+   {
+    "path": "MeasureReport.measure",
+    "kind": "canonical",
+    "targets": [
+     "Measure"
+    ]
+   },
+   {
+    "path": "MeasureReport.subject",
+    "kind": "Reference",
+    "targets": [
+     "Patient",
+     "Practitioner",
+     "PractitionerRole",
+     "Location",
+     "Device",
+     "RelatedPerson",
+     "Group"
+    ]
+   },
+   {
+    "path": "MeasureReport.reporter",
+    "kind": "Reference",
+    "targets": [
+     "Practitioner",
+     "PractitionerRole",
+     "Location",
+     "Organization"
+    ]
+   },
+   {
+    "path": "MeasureReport.group.population.subjectResults",
+    "kind": "Reference",
+    "targets": [
+     "List"
+    ]
+   },
+   {
+    "path": "MeasureReport.group.stratifier.stratum.population.subjectResults",
+    "kind": "Reference",
+    "targets": [
+     "List"
+    ]
+   },
+   {
+    "path": "MeasureReport.evaluatedResource",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "TestScript": [
+   {
+    "path": "TestScript.metadata.capability.capabilities",
+    "kind": "canonical",
+    "targets": [
+     "CapabilityStatement"
+    ]
+   },
+   {
+    "path": "TestScript.fixture.resource",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   },
+   {
+    "path": "TestScript.profile",
+    "kind": "Reference",
+    "targets": [
+     "Resource"
+    ]
+   }
+  ],
+  "TestReport": [
+   {
+    "path": "TestReport.testScript",
+    "kind": "Reference",
+    "targets": [
+     "TestScript"
+    ]
+   }
+  ],
+  "MedicinalProduct": [
+   {
+    "path": "MedicinalProduct.pharmaceuticalProduct",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductPharmaceutical"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.packagedMedicinalProduct",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductPackaged"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.attachedDocument",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.masterFile",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.contact",
+    "kind": "Reference",
+    "targets": [
+     "Organization",
+     "PractitionerRole"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.clinicalTrial",
+    "kind": "Reference",
+    "targets": [
+     "ResearchStudy"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.manufacturingBusinessOperation.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.manufacturingBusinessOperation.regulator",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicinalProduct.specialDesignation.indication[x]",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductIndication"
+    ]
+   }
+  ],
+  "MedicinalProductAuthorization": [
+   {
+    "path": "MedicinalProductAuthorization.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "MedicinalProductPackaged"
+    ]
+   },
+   {
+    "path": "MedicinalProductAuthorization.holder",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicinalProductAuthorization.regulator",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "MedicinalProductContraindication": [
+   {
+    "path": "MedicinalProductContraindication.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicinalProductContraindication.therapeuticIndication",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductIndication"
+    ]
+   },
+   {
+    "path": "MedicinalProductContraindication.otherTherapy.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication",
+     "Substance",
+     "SubstanceSpecification"
+    ]
+   }
+  ],
+  "MedicinalProductIndication": [
+   {
+    "path": "MedicinalProductIndication.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication"
+    ]
+   },
+   {
+    "path": "MedicinalProductIndication.otherTherapy.medication[x]",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication",
+     "Substance",
+     "SubstanceSpecification"
+    ]
+   },
+   {
+    "path": "MedicinalProductIndication.undesirableEffect",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductUndesirableEffect"
+    ]
+   }
+  ],
+  "MedicinalProductIngredient": [
+   {
+    "path": "MedicinalProductIngredient.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "MedicinalProductInteraction": [
+   {
+    "path": "MedicinalProductInteraction.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication",
+     "Substance"
+    ]
+   },
+   {
+    "path": "MedicinalProductInteraction.interactant.item[x]",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication",
+     "Substance",
+     "ObservationDefinition"
+    ]
+   }
+  ],
+  "MedicinalProductManufactured": [
+   {
+    "path": "MedicinalProductManufactured.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicinalProductManufactured.ingredient",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductIngredient"
+    ]
+   }
+  ],
+  "MedicinalProductPackaged": [
+   {
+    "path": "MedicinalProductPackaged.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct"
+    ]
+   },
+   {
+    "path": "MedicinalProductPackaged.marketingAuthorization",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductAuthorization"
+    ]
+   },
+   {
+    "path": "MedicinalProductPackaged.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   },
+   {
+    "path": "MedicinalProductPackaged.packageItem.device",
+    "kind": "Reference",
+    "targets": [
+     "DeviceDefinition"
+    ]
+   },
+   {
+    "path": "MedicinalProductPackaged.packageItem.manufacturedItem",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductManufactured"
+    ]
+   },
+   {
+    "path": "MedicinalProductPackaged.packageItem.manufacturer",
+    "kind": "Reference",
+    "targets": [
+     "Organization"
+    ]
+   }
+  ],
+  "MedicinalProductPharmaceutical": [
+   {
+    "path": "MedicinalProductPharmaceutical.ingredient",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProductIngredient"
+    ]
+   },
+   {
+    "path": "MedicinalProductPharmaceutical.device",
+    "kind": "Reference",
+    "targets": [
+     "DeviceDefinition"
+    ]
+   }
+  ],
+  "MedicinalProductUndesirableEffect": [
+   {
+    "path": "MedicinalProductUndesirableEffect.subject",
+    "kind": "Reference",
+    "targets": [
+     "MedicinalProduct",
+     "Medication"
+    ]
+   }
+  ],
+  "SubstanceNucleicAcid": [],
+  "SubstancePolymer": [],
+  "SubstanceProtein": [],
+  "SubstanceReferenceInformation": [
+   {
+    "path": "SubstanceReferenceInformation.gene.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceReferenceInformation.geneElement.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceReferenceInformation.classification.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceReferenceInformation.target.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   }
+  ],
+  "SubstanceSpecification": [
+   {
+    "path": "SubstanceSpecification.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.property.definingSubstance[x]",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceSpecification",
+     "Substance"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.referenceInformation",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceReferenceInformation"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.structure.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.code.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.name.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.relationship.substance[x]",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceSpecification"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.relationship.source",
+    "kind": "Reference",
+    "targets": [
+     "DocumentReference"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.nucleicAcid",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceNucleicAcid"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.polymer",
+    "kind": "Reference",
+    "targets": [
+     "SubstancePolymer"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.protein",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceProtein"
+    ]
+   },
+   {
+    "path": "SubstanceSpecification.sourceMaterial",
+    "kind": "Reference",
+    "targets": [
+     "SubstanceSourceMaterial"
+    ]
+   }
+  ],
+  "SubstanceSourceMaterial": []
+ }
+}

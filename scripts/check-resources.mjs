@@ -104,6 +104,11 @@ for (const [file, name] of expected) {
   if (!files.includes(file)) err(file, `no page for FHIR resource ${name}`);
 }
 
+// --- Reference data used for FHIR->openEHR binding tags --------------------
+const refs = JSON.parse(readFileSync(join(root, 'data', 'fhir-r4-references.json'), 'utf8')).resources;
+for (const n of names) if (!(n in refs)) err('fhir-r4-references.json', `no reference data for ${n}`);
+for (const n of Object.keys(refs)) if (!names.includes(n)) err('fhir-r4-references.json', `${n} is not in the resource list`);
+
 // --- Report ----------------------------------------------------------------
 const count = (pred) => pages.filter(pred).length;
 console.log(`FHIR R4 ${list.fhirVersion}: ${names.length} resources, ${pages.length} pages`);

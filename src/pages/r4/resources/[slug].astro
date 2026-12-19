@@ -2,20 +2,25 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import VerdictBadge from '../../../components/VerdictBadge.astro';
-import { getResources, slugFor, href, type Resource } from '../../../lib/resources';
+import { getResources, slugFor, href, resourceHref, type Resource } from '../../../lib/resources';
 import {
   VERDICT_MEANING,
   BASIS_LABEL,
   TEST_CRITERIA,
   ANSWER_SYMBOL,
 } from '../../../lib/verdicts';
+import { computeBindings, elementName, BINDING_LABEL, type Bindings } from '../../../lib/bindings';
 
 export async function getStaticPaths() {
   const resources = await getResources();
-  return resources.map((r) => ({ params: { slug: slugFor(r.info.name) }, props: { resource: r } }));
+  const bindings = computeBindings(resources);
+  return resources.map((r) => ({
+    params: { slug: slugFor(r.info.name) },
+    props: { resource: r, bindings: bindings.get(r.info.name)! },
+  }));
 }
 
-const { resource } = Astro.props as { resource: Resource };
+const { resource, bindings } = Astro.props as { resource: Resource; bindings: Bindings };
 const { info, entry } = resource;
 const d = entry.data;
 const { Content } = await render(entry);
@@ -30,6 +35,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     <div class="callout" class:list={[{ draft: d.status === 'draft' }]}>
       <p style="margin-top:0">
         <VerdictBadge verdict={d.verdict} status={d.status} />
+        {bindings.required.length > 0 && <a class="badge binding" href="#bindings">{BINDING_LABEL}</a>}
         <span class="muted"> · {BASIS_LABEL[d.basis]}</span>
       </p>
       <p><strong>{d.summary}</strong></p>
@@ -64,6 +70,40 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
 
     <Content />
+
+    {bindings.required.length > 0 && (
+      <>
+        <h2 id="bindings">{BINDING_LABEL}</h2>
+        <p>
+          {d.verdict === 'split' ? `The parts of ${d.name} persisted in FHIR` : `${d.name} is persisted in FHIR, but it`}
+          {' '}has references that point to data persisted in openEHR. The implementation needs a binding for each one: a
+          way to resolve the reference to the openEHR data. For example, a FHIR API over openEHR that exposes the data as
+          the referenced resource, or a reference that carries the openEHR identifiers.
+        </p>
+        <table aria-label="References to openEHR data">
+          <thead><tr><th>Element</th><th>Type</th><th>openEHR targets</th></tr></thead>
+          <tbody>
+            {bindings.required.map((el) => (
+              <tr>
+                <td><code>{elementName(el.path)}</code></td>
+                <td>{el.kind}</td>
+                <td>
+                  {el.anyType
+                    ? <em>Any resource type</em>
+                    : el.openehrTargets.map((t, i) => <>{i > 0 && ', '}<a href={resourceHref(t)}>{t}</a></>)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {bindings.required.some((el) => el.anyType) && (
+          <p class="muted">"Any resource type" elements can point at openEHR data, so they need a binding for those references.</p>
+        )}
+        {d.verdict === 'split' && (
+          <p class="muted">Check each element against the split: elements persisted in openEHR don't need a binding.</p>
+        )}
+      </>
+    )}
 
     {d.verdict !== 'not-applicable' && d.verdict !== 'fhir' && (
       <>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
 import { VERDICTS, VERDICT_LABEL } from '../../lib/verdicts';
+import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
 
 const resources = await getResources();
 const groups = groupResources(resources);
@@ -10,6 +11,9 @@ const alphabetical = [...resources].sort((a, b) => a.info.name.localeCompare(b.i
 
 const count = (pred: (r: Resource) => boolean) => resources.filter(pred).length;
 const drafts = count((r) => r.entry.data.status === 'draft');
+const bindings = computeBindings(resources);
+const needsBinding = (r: Resource) => bindings.get(r.info.name)!.required.length > 0;
+const bindingCount = count(needsBinding);
 const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toLowerCase();
 ---
 
@@ -27,6 +31,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       <span><VerdictBadge verdict={v} /> {count((r) => r.entry.data.verdict === v)}</span>
     ))}
     <span><span class="badge draft">draft</span> {drafts} still draft</span>
+    <span><span class="badge binding">{BINDING_LABEL}</span> {bindingCount}</span>
   </section>
 
   <form class="filters" id="filters" hidden aria-label="Filter resources" onsubmit="return false">
@@ -41,6 +46,13 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
         <option value="">All</option>
         <option value="draft">Draft</option>
         <option value="reviewed">Reviewed</option>
+      </select>
+    </label>
+    <label>Bindings
+      <select name="binding">
+        <option value="">All</option>
+        <option value="yes">{BINDING_LABEL}</option>
+        <option value="no">No bindings required</option>
       </select>
     </label>
     <label class="grow">Search
@@ -65,10 +77,10 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
               <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Summary</th></tr></thead>
               <tbody>
                 {c.resources.map((r) => (
-                  <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-search={searchText(r)}>
+                  <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-binding={needsBinding(r) ? 'yes' : 'no'} data-search={searchText(r)}>
                     <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
                     <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
-                    <td>{r.entry.data.summary}</td>
+                    <td>{r.entry.data.summary}{needsBinding(r) && <> <a class="badge binding" href={`${resourceHref(r.info.name)}#bindings`}>{BINDING_LABEL}</a></>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -85,11 +97,11 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Category</th><th>Summary</th></tr></thead>
       <tbody>
         {alphabetical.map((r) => (
-          <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-search={searchText(r)}>
+          <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-binding={needsBinding(r) ? 'yes' : 'no'} data-search={searchText(r)}>
             <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
             <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
             <td class="muted">{r.info.group} › {r.info.category}</td>
-            <td>{r.entry.data.summary}</td>
+            <td>{r.entry.data.summary}{needsBinding(r) && <> <a class="badge binding" href={`${resourceHref(r.info.name)}#bindings`}>{BINDING_LABEL}</a></>}</td>
           </tr>
         ))}
       </tbody>
@@ -139,6 +151,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       const data = new FormData(form);
       const verdict = String(data.get('verdict') ?? '');
       const status = String(data.get('status') ?? '');
+      const binding = String(data.get('binding') ?? '');
       const q = String(data.get('q') ?? '').trim().toLowerCase();
       const view = String(data.get('view') ?? 'grouped');
 
@@ -151,6 +164,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
         const match =
           (!verdict || row.dataset.verdict === verdict) &&
           (!status || row.dataset.status === status) &&
+          (!binding || row.dataset.binding === binding) &&
           (!q || (row.dataset.search ?? '').includes(q));
         row.hidden = !match;
         if (match) visible++;

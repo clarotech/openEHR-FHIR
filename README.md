@@ -24,6 +24,7 @@ npm run build            # runs the check, then builds to dist/
 | Path | What it is |
 |---|---|
 | `data/fhir-r4-resources.json` | Frozen copy of the [R4 v4.0.1 resource list](https://hl7.org/fhir/R4/resourcelist.html): name, group, category, description, spec link. Do not edit by hand. |
+| `data/fhir-r4-references.json` | Frozen list of every Reference and canonical element of each R4 resource, with its target types, from the R4 definitions package. Used to work out the FHIR→openEHR binding tags. Do not edit by hand. |
 | `src/content/r4/resources/<name>.md` | One page per resource. This is where verdicts live. |
 | `scripts/check-resources.mjs` | Build check. Fails if any resource is missing, a page names a non-R4 resource, or fields are invalid or inconsistent. |
 | `src/pages/` | Premise, decision test, verdicts explained, the index and the resource page template. |
@@ -64,6 +65,12 @@ The check also enforces consistency:
 - An openEHR verdict reached by the test needs all three criteria to be `yes`.
 - A FHIR verdict reached by the test needs at least one `no`.
 - Not applicable always goes with `basis: not-applicable`.
+
+### FHIR→openEHR binding tags
+
+Resources with a FHIR or Split verdict are tagged **FHIR→openEHR bindings required** when one of their Reference
+or canonical elements names a resource with an openEHR verdict as a target, or accepts any resource type. The tag is worked out at build time in
+`src/lib/bindings.ts`, so there is nothing to edit by hand. It updates when a verdict changes.
 
 ### Reviewing a verdict
 

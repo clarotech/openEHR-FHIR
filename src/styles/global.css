@@ -23,6 +23,7 @@
   --verdict-na-bg: #e9ebef;
   --verdict-na-fg: #474f5e;
   --draft-fg: #6b3fa0;
+  --binding-fg: #9a3412;
 
   --radius: 6px;
   --space: 1rem;
@@ -77,6 +78,7 @@ th { background: var(--color-surface); font-weight: 600; }
 .badge.v-split { background: var(--verdict-split-bg); color: var(--verdict-split-fg); }
 .badge.v-not-applicable { background: var(--verdict-na-bg); color: var(--verdict-na-fg); }
 .badge.draft { background: transparent; color: var(--draft-fg); border: 1px dashed currentColor; font-weight: 500; }
+.badge.binding { background: transparent; color: var(--binding-fg); border: 1px solid currentColor; font-weight: 500; text-decoration: none; }
 
 .callout {
   background: var(--color-surface);

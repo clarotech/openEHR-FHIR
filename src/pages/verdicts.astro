@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
 import { href, resourceHref } from '../lib/resources';
 import { VERDICT_MEANING, ANSWER_SYMBOL } from '../lib/verdicts';
+import { BINDING_LABEL } from '../lib/bindings';
 ---
 
 <Base title="Verdicts explained">
@@ -55,6 +56,21 @@ import { VERDICT_MEANING, ANSWER_SYMBOL } from '../lib/verdicts';
       <span class="badge draft">draft</span> marks a proposed verdict that has not yet been reviewed. Reviewed verdicts
       have no badge and show the date they were last reviewed. The verdict and the status are separate, so a draft page
       still shows its proposed verdict.
+    </p>
+
+    <h2 id="bindings">Tag: {BINDING_LABEL}</h2>
+    <p>
+      A resource persisted in FHIR can still point at data persisted in openEHR. For example, an
+      <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
+      and Conditions live in openEHR. Each such reference needs a <strong>binding</strong>: a way to resolve the
+      reference to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
+      identifiers.
+    </p>
+    <p>
+      Resources with a FHIR or Split verdict are tagged <span class="badge binding">{BINDING_LABEL}</span> when at least
+      one of their Reference or canonical elements names a resource with an openEHR verdict as a possible target, or
+      accepts <em>any</em> resource type and so can point at openEHR data. The tag is worked out from the R4 definitions
+      and the current verdicts, so it updates when a verdict changes.
     </p>
 
     <h2 id="test-results">Test results on each page</h2>
