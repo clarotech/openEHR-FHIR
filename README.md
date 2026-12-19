@@ -74,6 +74,10 @@ Resources with a FHIR or Split verdict are tagged **FHIR→openEHR bindings requ
 or canonical elements names a resource with an openEHR verdict as a target, or accepts any resource type. The tag is worked out at build time in
 `src/lib/bindings.ts`, so there is nothing to edit by hand. It updates when a verdict changes.
 
+To remove the tag from a resource whose references don't need bindings, add `no_bindings` to its front matter
+with the reason, for example `no_bindings: "Its references point at other definitions, not at patient data."`
+The page shows the reason under **FHIR→openEHR bindings not required**.
+
 ### Model tab and treeview
 
 Every resource page has two tabs: **Guidance** (the page content) and **Model**.

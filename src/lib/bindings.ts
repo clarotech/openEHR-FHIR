@@ -10,6 +10,7 @@ import type { Resource } from './resources';
  * that lives in openEHR, so the implementation must be able to resolve them there.
  *
  * Computed from data/fhir-r4-references.json and the current verdicts, so it follows verdict changes.
+ * A resource whose front matter sets no_bindings (a reason) is left out: its references don't need bindings.
  */
 
 export const BINDING_LABEL = 'FHIR→openEHR bindings required';
@@ -32,7 +33,7 @@ export function computeBindings(resources: Resource[]): Map<string, Bindings> {
     const name = r.info.name;
     const b: Bindings = { required: [] };
     result.set(name, b);
-    if (!SOURCE_VERDICTS.has(r.entry.data.verdict)) continue;
+    if (!SOURCE_VERDICTS.has(r.entry.data.verdict) || r.entry.data.no_bindings) continue;
     for (const el of referenceData[name] ?? []) {
       const openehrTargets = el.targets.filter((t) => verdict.get(t) === 'openehr');
       const anyType = el.targets.includes('Resource');

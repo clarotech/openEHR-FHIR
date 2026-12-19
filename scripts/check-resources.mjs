@@ -22,7 +22,7 @@ const STATUSES = ['draft', 'reviewed'];
 const BASES = ['test', 'definition-rule', 'not-applicable'];
 const TEST_ANSWERS = ['yes', 'no', 'partial'];
 const SPLIT_KINDS = ['element', 'use'];
-const ALLOWED_KEYS = ['name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed'];
+const ALLOWED_KEYS = ['name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed', 'no_bindings'];
 
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
@@ -67,6 +67,9 @@ for (const file of files) {
   if (!STATUSES.includes(fm.status)) err(file, `status must be one of ${STATUSES.join(' | ')}, found "${fm.status}"`);
   if (!BASES.includes(fm.basis)) err(file, `basis must be one of ${BASES.join(' | ')}, found "${fm.basis}"`);
   if (typeof fm.summary !== 'string' || !fm.summary.trim()) err(file, 'summary is required');
+  if (fm.no_bindings !== undefined && (typeof fm.no_bindings !== 'string' || !fm.no_bindings.trim())) {
+    err(file, 'no_bindings must give the reason no bindings are needed');
+  }
   if (fm.status === 'reviewed' && !fm.last_reviewed) err(file, 'a reviewed page needs last_reviewed');
 
   const t = fm.test ?? {};

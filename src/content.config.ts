@@ -26,6 +26,8 @@ const r4Resources = defineCollection({
       split: z.enum(SPLIT_KINDS).optional(),
       summary: z.string().min(1),
       last_reviewed: z.coerce.date().nullable().optional(),
+      /** Opt out of the FHIR->openEHR bindings tag, with the reason shown on the page. */
+      no_bindings: z.string().min(1).optional(),
     })
     .strict(),
 });

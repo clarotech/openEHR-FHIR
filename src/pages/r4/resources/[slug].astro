@@ -128,6 +128,13 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
       </>
     )}
 
+    {d.no_bindings && (
+      <>
+        <h2 id="bindings">FHIR→openEHR bindings not required</h2>
+        <p>{d.no_bindings}</p>
+      </>
+    )}
+
     {d.verdict !== 'not-applicable' && d.verdict !== 'fhir' && (
       <>
         <h2>Exchange</h2>
