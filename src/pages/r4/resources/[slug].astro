@@ -61,7 +61,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
 
     <h2>What it is</h2>
     <p>{info.description}</p>
-    <p><a href={info.url}>{d.name} in the FHIR R4 specification</a></p>
+    <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
 
     <Content />
 
