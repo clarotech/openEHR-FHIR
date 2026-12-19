@@ -104,7 +104,22 @@ th { background: var(--color-surface); font-weight: 600; }
 a.ref-openehr, a.ref-any, a.ref-other { text-decoration: none; }
 a.ref-openehr:hover, a.ref-any:hover, a.ref-other:hover { text-decoration: underline; }
 
-.badge.binding { background: transparent; color: var(--binding-fg); border: 1px solid currentColor; font-weight: 500; text-decoration: none; }
+/* Bindings tag: a two-part pill, "Binding" filled with the tag colour, "FHIR → openEHR" in the tag colour. */
+.badge.binding {
+  display: inline-flex;
+  padding: 0;
+  overflow: hidden;
+  vertical-align: baseline;
+  background: transparent;
+  border: 1px solid var(--binding-fg);
+  color: var(--binding-fg);
+  font-weight: 500;
+  text-decoration: none;
+}
+.badge.binding .binding-key { background: var(--binding-fg); color: #fff; padding: 0.1rem 0.5rem; }
+.badge.binding .binding-value { padding: 0.1rem 0.55rem 0.1rem 0.45rem; }
+a.badge.binding:hover .binding-value,
+a.badge.binding:focus-visible .binding-value { text-decoration: underline; }
 
 .callout {
   background: var(--color-surface);

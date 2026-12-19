@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import BindingBadge from '../../../components/BindingBadge.astro';
 import VerdictBadge from '../../../components/VerdictBadge.astro';
 import FhirTree from '../../../components/FhirTree.astro';
 import { getResources, slugFor, href, resourceHref, type Resource } from '../../../lib/resources';
@@ -37,7 +38,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     <div class="callout" class:list={[{ draft: d.status === 'draft' }]}>
       <p style="margin-top:0">
         <VerdictBadge verdict={d.verdict} status={d.status} />
-        {bindings.required.length > 0 && <a class="badge binding" href="#bindings">{BINDING_LABEL}</a>}
+        {bindings.required.length > 0 && <BindingBadge href="#bindings" />}
         <span class="muted"> · {BASIS_LABEL[d.basis]}</span>
       </p>
       <p><strong>{d.summary}</strong></p>

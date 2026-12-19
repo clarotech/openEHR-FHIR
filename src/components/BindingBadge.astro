@@ -1,0 +1,18 @@
+---
+/**
+ * The "FHIR→openEHR bindings required" tag as a two-part pill:
+ * "Binding" (white on the tag colour) | "FHIR → openEHR" (tag colour, no background).
+ * With href it is a link, for example to the page's bindings section.
+ */
+import { BINDING_LABEL } from '../lib/bindings';
+
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class="badge binding" href={href} title={BINDING_LABEL}>
+  <span class="binding-key">Binding</span><span class="binding-value">FHIR → openEHR</span>
+</Tag>

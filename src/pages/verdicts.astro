@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
+import BindingBadge from '../components/BindingBadge.astro';
 import { href, resourceHref } from '../lib/resources';
 import { VERDICT_MEANING, ANSWER_SYMBOL } from '../lib/verdicts';
 import { BINDING_LABEL } from '../lib/bindings';
@@ -67,7 +68,7 @@ import { BINDING_LABEL } from '../lib/bindings';
       identifiers.
     </p>
     <p>
-      Resources with a FHIR or Split verdict are tagged <span class="badge binding">{BINDING_LABEL}</span> when at least
+      Resources with a FHIR or Split verdict are tagged <BindingBadge /> when at least
       one of their Reference or canonical elements names a resource with an openEHR verdict as a possible target, or
       accepts <em>any</em> resource type and so can point at openEHR data. The tag is worked out from the R4 definitions
       and the current verdicts, so it updates when a verdict changes.

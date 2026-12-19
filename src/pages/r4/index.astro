@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
+import BindingBadge from '../../components/BindingBadge.astro';
 import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
 import { VERDICTS, VERDICT_LABEL } from '../../lib/verdicts';
 import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
@@ -32,7 +33,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       <span><VerdictBadge verdict={v} /> {count((r) => r.entry.data.verdict === v)}</span>
     ))}
     <span><span class="badge draft">draft</span> {drafts} still draft</span>
-    <span><span class="badge binding">{BINDING_LABEL}</span> {bindingCount}</span>
+    <span><BindingBadge /> {bindingCount}</span>
   </section>
 
   <form class="filters" id="filters" hidden aria-label="Filter resources" onsubmit="return false">
@@ -81,7 +82,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
                   <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-binding={needsBinding(r) ? 'yes' : 'no'} data-search={searchText(r)}>
                     <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
                     <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
-                    <td>{r.entry.data.summary}{needsBinding(r) && <> <a class="badge binding" href={`${resourceHref(r.info.name)}#bindings`}>{BINDING_LABEL}</a></>}</td>
+                    <td>{r.entry.data.summary}{needsBinding(r) && <> <BindingBadge href={`${resourceHref(r.info.name)}#bindings`} /></>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -102,7 +103,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
             <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
             <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
             <td class="muted">{r.info.group} › {r.info.category}</td>
-            <td>{r.entry.data.summary}{needsBinding(r) && <> <a class="badge binding" href={`${resourceHref(r.info.name)}#bindings`}>{BINDING_LABEL}</a></>}</td>
+            <td>{r.entry.data.summary}{needsBinding(r) && <> <BindingBadge href={`${resourceHref(r.info.name)}#bindings`} /></>}</td>
           </tr>
         ))}
       </tbody>
