@@ -1,7 +1,7 @@
 ---
 name: Subscription
 verdict: split
-status: draft
+status: reviewed
 basis: test
 test:
   patient: partial
@@ -9,7 +9,7 @@ test:
   meaning: partial
 split: use
 summary: "Subscriptions to openEHR-persisted clinical data go with openEHR; subscriptions to FHIR-persisted data stay in FHIR."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale
