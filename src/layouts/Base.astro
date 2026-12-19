@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
+import { href } from '../lib/resources';
 
 interface Props {
   title: string;
@@ -16,6 +17,9 @@ const { title, description = 'Which FHIR R4 resources to persist in FHIR, and wh
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title} · openEHR & FHIR</title>
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={href('favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -28,7 +32,11 @@ const { title, description = 'Which FHIR R4 resources to persist in FHIR, and wh
     <footer class="site">
       <div class="container">
         Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.
+        <a href="https://hl7.org/fhir/" target="_blank" rel="noopener noreferrer">FHIR<span class="visually-hidden"> (opens in a new window)</span></a>®
+        is a registered trademark of 
+        <a href="https://www.hl7.org/" target="_blank" rel="noopener noreferrer">HL7<span class="visually-hidden"> (opens in a new window)</span></a>.
+        <a href="https://openehr.org/" target="_blank" rel="noopener noreferrer">openEHR<span class="visually-hidden"> (opens in a new window)</span></a>®
+        is a trademark of the openEHR Foundation.
       </div>
     </footer>
   </body>

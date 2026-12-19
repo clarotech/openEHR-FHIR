@@ -76,21 +76,21 @@ const parentPath = (row: TreeRow) => (row.depth > 0 ? row.path.slice(0, row.path
             class:list={['tree-row', i % 2 ? 'alt' : null, { 'has-children': row.hasChildren }]}
             style={row.hasChildren ? `--own-line-x: ${LINE_X(row.depth)}px` : undefined}
           >
-            <td class="tree-name tree-lines" style={lineStyle(row)}>
-              <img src={img('tbl_spacer.png')} alt="" class="hierarchy" />
-              {row.lines.slice(0, -1).map((on) => <img src={img(on ? 'tbl_vline.png' : 'tbl_blank.png')} alt="" class="hierarchy" />)}
-              {row.depth > 0 &&
+            <td class="tree-name tree-lines" style={lineStyle(row)}>{[
+              // One expression, so no whitespace is emitted between the connector images.
+              <img src={img('tbl_spacer.png')} alt="" class="hierarchy" />,
+              ...row.lines.slice(0, -1).map((on) => <img src={img(on ? 'tbl_vline.png' : 'tbl_blank.png')} alt="" class="hierarchy" />),
+              row.depth > 0 &&
                 (row.hasChildren ? (
-                  <button type="button" class="tree-toggle" aria-expanded="true" aria-label={`Collapse ${row.name}`} data-tree-toggle>
-                    <img src={img(joinFile(row))} alt="" class="hierarchy" />
-                  </button>
+                  <button type="button" class="tree-toggle" aria-expanded="true" aria-label={`Collapse ${row.name}`} data-tree-toggle>{<img src={img(joinFile(row))} alt="" class="hierarchy" />}</button>
                 ) : (
                   <img src={img(joinFile(row))} alt="" class="hierarchy" />
-                ))}
-              <img src={img(ICON[row.icon].file)} alt="" title={ICON[row.icon].title} class="hierarchy" />{' '}
-              {parentPath(row) && <span class="visually-hidden">{parentPath(row)}</span>}
-              <span class="tree-element" title={row.title}>{row.name}</span>
-            </td>
+                )),
+              <img src={img(ICON[row.icon].file)} alt="" title={ICON[row.icon].title} class="hierarchy" />,
+              ' ',
+              parentPath(row) && <span class="visually-hidden">{parentPath(row)}</span>,
+              <span class="tree-element" title={row.title}>{row.name}</span>,
+            ]}</td>
             <td>
               {row.flags.map((f) => <span class={`tree-flag flag-${f.style}`} title={f.title} aria-label={f.title}>{f.text}</span>)}
             </td>

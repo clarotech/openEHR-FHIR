@@ -11,7 +11,10 @@ const isCurrent = (match: string[]) =>
 <div class="site-header">
   <div class="title-band">
     <div class="container">
-      <a class="brand" href={href('')}>openEHR &amp; FHIR: who persists what</a>
+      <a class="brand" href={href('')}>
+        <img class="logo" src={href('favicon.svg')} alt="" width="30" height="30" />
+        <span>openEHR &amp; FHIR: who persists what</span>
+      </a>
       <span class="tagline">Persistence guidance for every FHIR R4 resource</span>
     </div>
   </div>
@@ -67,11 +70,20 @@ const isCurrent = (match: string[]) =>
   .title-band .container {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.25rem 1rem;
-    padding-block: 0.9rem;
+    padding-block: 0.75rem;
   }
-  .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--color-text); }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .logo { display: block; flex: none; }
   .tagline { color: var(--color-muted); font-size: 0.9rem; }
 
   .menu-bar {

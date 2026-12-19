@@ -7,4 +7,6 @@ export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4321',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
+  // Keep whitespace as written: compression drops the space between a word and a link on the next source line.
+  compressHTML: false,
 });

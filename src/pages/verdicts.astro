@@ -60,8 +60,8 @@ import { BINDING_LABEL } from '../lib/bindings';
 
     <h2 id="bindings">Tag: {BINDING_LABEL}</h2>
     <p>
-      A resource persisted in FHIR can still point at data persisted in openEHR. For example, an
-      <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
+      A resource persisted in FHIR can still point at data persisted in openEHR. For example, an 
+       <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
       and Conditions live in openEHR. Each such reference needs a <strong>binding</strong>: a way to resolve the
       reference to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
       identifiers.
