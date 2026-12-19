@@ -1,14 +1,14 @@
 ---
 name: Parameters
 verdict: fhir
-status: draft
+status: reviewed
 basis: test
 test:
   patient: no
   record: no
   meaning: no
 summary: "Operation inputs and outputs. Kept in FHIR if stored at all."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale

@@ -1,14 +1,14 @@
 ---
 name: MessageHeader
 verdict: fhir
-status: draft
+status: reviewed
 basis: test
 test:
   patient: no
   record: no
   meaning: no
 summary: "The header of a FHIR message. Kept in FHIR when messages are stored."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale

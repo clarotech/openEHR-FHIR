@@ -1,14 +1,14 @@
 ---
 name: OperationOutcome
 verdict: fhir
-status: draft
+status: reviewed
 basis: test
 test:
   patient: no
   record: no
   meaning: no
 summary: "Errors, warnings and information from an operation. Kept in FHIR when stored."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale
