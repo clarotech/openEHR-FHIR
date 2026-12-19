@@ -2,8 +2,23 @@ import { href } from './resources';
 import { VERDICTS, VERDICT_LABEL } from './verdicts';
 import { BINDING_LABEL } from './bindings';
 import list from '../../data/fhir-r4-resources.json';
+import pkg from '../../package.json';
 
 export const REPO_URL = 'https://github.com/clarotech/openEHR-FHIR';
+
+/** Site version, shown on the right of the title band. Set it in package.json. */
+export const SITE_VERSION = pkg.version;
+
+/**
+ * GoatCounter site code (the CODE in CODE.goatcounter.com), read at build time from the GOATCOUNTER_CODE
+ * environment variable. The deploy workflow sets it from the repository variable of the same name.
+ * When it is not set, as in local builds, no analytics script is added.
+ */
+const goatcounterCode = (process.env.GOATCOUNTER_CODE ?? '').trim();
+if (goatcounterCode && !/^[a-z0-9-]+$/i.test(goatcounterCode)) {
+  throw new Error(`GOATCOUNTER_CODE should be just the site code, such as "mysite", not "${goatcounterCode}"`);
+}
+export const GOATCOUNTER_URL = goatcounterCode ? `https://${goatcounterCode}.goatcounter.com/count` : '';
 
 /** Anchor id for a FHIR group heading on the index page, e.g. "Foundation" -> "group-foundation". */
 export const groupAnchor = (group: string) => `group-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -59,6 +74,14 @@ export function menu(): MenuItem[] {
         { label: 'GitHub repository', href: REPO_URL, external: true },
         { label: 'Challenge a verdict', href: `${REPO_URL}/issues/new?template=challenge-verdict.yml`, external: true },
         { label: 'Licence (CC BY 4.0)', href: 'https://creativecommons.org/licenses/by/4.0/', external: true },
+      ],
+    },
+    {
+      label: 'About',
+      match: ['about/'],
+      items: [
+        { label: 'About', href: href('about/') },
+        { label: 'Version History', href: href('about/version-history/') },
       ],
     },
   ];

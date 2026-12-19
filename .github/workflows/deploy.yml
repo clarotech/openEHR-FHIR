@@ -34,6 +34,9 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # GoatCounter site code, from the repository variable GOATCOUNTER_CODE.
+          # Pull-request builds are not deployed, so they leave analytics out.
+          GOATCOUNTER_CODE: ${{ github.event_name != 'pull_request' && vars.GOATCOUNTER_CODE || '' }}
       - name: Upload site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

@@ -26,8 +26,6 @@ const { info, entry } = resource;
 const d = entry.data;
 const { Content } = await render(entry);
 const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
-/** Resources that need FHIR->openEHR bindings get a tabbed body: Guidance and Model. */
-const tabbed = bindings.required.length > 0;
 ---
 
 <Base title={d.name} description={d.summary}>
@@ -80,19 +78,13 @@ const tabbed = bindings.required.length > 0;
     </section>
   </aside>
 
-  <article class="resource-body" class:list={[{ tabbed }]}>
-    {tabbed && (
-      <div class="tablist" role="tablist" aria-label={`${d.name} sections`}>
-        <button type="button" role="tab" id="tab-guidance" aria-controls="guidance" aria-selected="true">Guidance</button>
-        <button type="button" role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">Model</button>
-      </div>
-    )}
-    <section
-      id={tabbed ? 'guidance' : undefined}
-      role={tabbed ? 'tabpanel' : undefined}
-      aria-labelledby={tabbed ? 'tab-guidance' : undefined}
-      tabindex={tabbed ? 0 : undefined}
-    >
+  <!-- Every resource page has two tabs: Guidance (the page content) and Model (the R4 structure). -->
+  <article class="resource-body">
+    <div class="tablist" role="tablist" aria-label={`${d.name} sections`}>
+      <button type="button" role="tab" id="tab-guidance" aria-controls="guidance" aria-selected="true">Guidance</button>
+      <button type="button" role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">Model</button>
+    </div>
+    <section id="guidance" role="tabpanel" aria-labelledby="tab-guidance" tabindex="0">
     <h2>What it is</h2>
     <p>{info.description}</p>
     <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
@@ -149,12 +141,10 @@ const tabbed = bindings.required.length > 0;
     {d.last_reviewed && <p class="muted">Last reviewed {d.last_reviewed.toISOString().slice(0, 10)}.</p>}
     </section>
 
-    {tabbed && (
-      <section id="model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
-        <h2 class="panel-heading">Model</h2>
-        <FhirTree resource={d.name} />
-      </section>
-    )}
+    <section id="model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
+      <h2 class="panel-heading">Model</h2>
+      <FhirTree resource={d.name} />
+    </section>
   </article>
   </div>
 </Base>
@@ -204,7 +194,7 @@ const tabbed = bindings.required.length > 0;
 </script>
 
 <style>
-  /* Tabs (only on resources that need FHIR->openEHR bindings) */
+  /* Tabs: Guidance and Model */
   .tablist {
     display: flex;
     gap: 0.25rem;
@@ -228,7 +218,7 @@ const tabbed = bindings.required.length > 0;
   [role='tabpanel']:focus-visible { outline: 2px solid var(--color-link); outline-offset: 4px; }
   /* With JavaScript the tabs drive the panels; without it both panels show in sequence. */
   :global(html:not(.js)) .tablist { display: none; }
-  :global(html.js) .tabbed .panel-heading { display: none; }
+  :global(html.js) .panel-heading { display: none; }
 
   .resource-layout {
     display: grid;

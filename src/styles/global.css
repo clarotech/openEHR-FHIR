@@ -44,6 +44,10 @@
 
 * { box-sizing: border-box; }
 
+/* Always reserve room for the vertical scroll bar, so the layout does not shift
+   sideways between short pages (no scroll bar) and long ones. */
+html { scrollbar-gutter: stable; }
+
 body {
   margin: 0;
   font-family: var(--font-body);

@@ -76,7 +76,7 @@ or canonical elements names a resource with an openEHR verdict as a target, or a
 
 ### Model tab and treeview
 
-Resources tagged **FHIR→openEHR bindings required** have two tabs: **Guidance** (the page content) and **Model**.
+Every resource page has two tabs: **Guidance** (the page content) and **Model**.
 The Model tab shows the resource's R4 structure as a treeview styled after the FHIR specification's structure tables,
 built by `src/lib/tree.ts` and `src/components/FhirTree.astro`. Reference targets are shown as pills: red for a
 resource persisted in openEHR, amber for any resource type, and green for any other resource.
@@ -90,6 +90,13 @@ Every page starts as `status: draft`, with a proposed verdict. To confirm it, ed
 
 `.github/workflows/deploy.yml` builds on every pull request, which runs the resource check. It also deploys to
 GitHub Pages on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+### Analytics
+
+The deployed site counts page views with [GoatCounter](https://www.goatcounter.com/), which sets no cookies.
+To switch it on, add a repository variable (**Settings → Secrets and variables → Actions → Variables**) named
+`GOATCOUNTER_CODE` holding the site code: the `CODE` in `CODE.goatcounter.com`. Without the variable, and in local
+and pull-request builds, no analytics script is added.
 
 ## Challenging a verdict
 

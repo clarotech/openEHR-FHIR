@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import { href } from '../lib/resources';
+import { GOATCOUNTER_URL } from '../lib/site';
 
 interface Props {
   title: string;
@@ -21,6 +22,10 @@ const { title, description = 'Which FHIR R4 resources to persist in FHIR, and wh
     <link rel="icon" href={href('favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* GoatCounter: privacy-friendly page counts, no cookies. Only in builds with GOATCOUNTER_CODE set. */}
+    {GOATCOUNTER_URL && (
+      <script is:inline data-goatcounter={GOATCOUNTER_URL} async src="https://gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <header>

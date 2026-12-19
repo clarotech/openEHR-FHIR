@@ -1,5 +1,5 @@
 ---
-import { menu } from '../lib/site';
+import { menu, SITE_VERSION } from '../lib/site';
 import { href } from '../lib/resources';
 
 const items = menu();
@@ -16,6 +16,7 @@ const isCurrent = (match: string[]) =>
         <span>openEHR &amp; FHIR: who persists what</span>
       </a>
       <span class="tagline">Persistence guidance for every FHIR R4 resource</span>
+      <a class="version" href={href('about/version-history/')} title="Version history">Version {SITE_VERSION}</a>
     </div>
   </div>
 
@@ -85,6 +86,25 @@ const isCurrent = (match: string[]) =>
   }
   .logo { display: block; flex: none; }
   .tagline { color: var(--color-muted); font-size: 0.9rem; }
+  .version {
+    margin-left: auto;
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--menu-bg);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .version:hover,
+  .version:focus-visible {
+    background: var(--menu-accent);
+    color: #000;
+  }
+  .version:focus-visible { outline: 2px solid var(--menu-bg); outline-offset: 2px; }
 
   .menu-bar {
     background: var(--menu-bg);
