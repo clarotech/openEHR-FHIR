@@ -109,6 +109,11 @@ const refs = JSON.parse(readFileSync(join(root, 'data', 'fhir-r4-references.json
 for (const n of names) if (!(n in refs)) err('fhir-r4-references.json', `no reference data for ${n}`);
 for (const n of Object.keys(refs)) if (!names.includes(n)) err('fhir-r4-references.json', `${n} is not in the resource list`);
 
+// --- Structure data used for the Model treeviews -----------------------------
+const structs = JSON.parse(readFileSync(join(root, 'data', 'fhir-r4-structures.json'), 'utf8')).resources;
+for (const n of names) if (!structs[n]?.elements?.length) err('fhir-r4-structures.json', `no structure for ${n}`);
+for (const n of Object.keys(structs)) if (!names.includes(n)) err('fhir-r4-structures.json', `${n} is not in the resource list`);
+
 // --- Report ----------------------------------------------------------------
 const count = (pred) => pages.filter(pred).length;
 console.log(`FHIR R4 ${list.fhirVersion}: ${names.length} resources, ${pages.length} pages`);

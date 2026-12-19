@@ -1,0 +1,238 @@
+---
+/**
+ * A FHIR structure treeview, styled after the structure tables in the FHIR specification
+ * (https://build.fhir.org/appointment.html): same icons, fonts, colours and expand/collapse.
+ * No links, by design for now.
+ *
+ * Vertical connector lines inside the first column use the spec's icons. Where a row's text wraps
+ * onto several lines, the lines are continued with CSS gradients (see `.tree-lines`) instead of the
+ * spec's one-image-per-combination background images.
+ */
+import { buildTree, type TreeRow, type TypePart } from '../lib/tree';
+import { href, getResources } from '../lib/resources';
+
+interface Props {
+  resource: string;
+}
+const { resource } = Astro.props;
+const rows = buildTree(resource);
+// Reference targets are coloured: red = persisted in openEHR (needs a FHIR->openEHR binding),
+// amber = any resource type (may point at openEHR data), green = any other resource.
+const verdict = new Map((await getResources()).map((r) => [r.info.name, r.entry.data.verdict]));
+type RefKind = 'openehr' | 'any' | 'other';
+const refKind = (p: TypePart): RefKind | undefined =>
+  p.any ? 'any' : p.target ? (verdict.get(p.target) === 'openehr' ? 'openehr' : 'other') : undefined;
+const REF_TITLE: Record<RefKind, (p: TypePart) => string> = {
+  openehr: (p) => `${p.text} is persisted in openEHR: this reference needs a FHIR→openEHR binding`,
+  any: () => 'Any resource type: needs a FHIR→openEHR binding when it points at openEHR data',
+  other: (p) => `${p.text} is not persisted in openEHR`,
+};
+const kindsUsed = new Set(rows.flatMap((r) => r.typeParts.map(refKind)).filter(Boolean));
+const tableId = `tree-${resource}`;
+const img = (name: string) => href(`fhir-tree/${name}`);
+
+const ICON: Record<TreeRow['icon'], { file: string; title: string }> = {
+  resource: { file: 'icon_resource.png', title: 'Resource' },
+  element: { file: 'icon_element.gif', title: 'Element' },
+  primitive: { file: 'icon_primitive.png', title: 'Primitive Data Type' },
+  datatype: { file: 'icon_datatype.gif', title: 'Data Type' },
+  reference: { file: 'icon_reference.png', title: 'Reference to another Resource' },
+  choice: { file: 'icon_choice.gif', title: 'Choice of Types' },
+  reuse: { file: 'icon_reuse.png', title: 'Reference to another Element' },
+};
+
+// Column j's line sits at x = 4px cell padding + 1px spacer + 16px * j + 7px.
+const LINE_X = (col: number) => 12 + 16 * col;
+const lineStyle = (row: TreeRow) => {
+  const cols = row.lines.flatMap((on, j) => (on ? [LINE_X(j)] : []));
+  if (!cols.length) return undefined;
+  return [
+    `background-image: ${cols.map(() => 'var(--tree-dots)').join(', ')}`,
+    `background-position: ${cols.map((x) => `${x}px 0`).join(', ')}`,
+  ].join('; ');
+};
+const joinFile = (row: TreeRow) => `tbl_vjoin${row.isLast ? '_end' : ''}${row.hasChildren ? '-open' : ''}.png`;
+const parentPath = (row: TreeRow) => (row.depth > 0 ? row.path.slice(0, row.path.lastIndexOf('.') + 1) : '');
+---
+
+<div class="fhir-tree">
+  <p class="tree-caption"><b>Structure</b></p>
+  <div class="tree-scroll">
+    <table class="tree" id={tableId} data-tree>
+      <thead>
+        <tr>
+          <th scope="col"><span title="The logical name of the element">Name</span></th>
+          <th scope="col"><span title="Information about the use of the element">Flags</span></th>
+          <th scope="col"><span title="Minimum and Maximum # of times the element can appear in the instance">Card.</span></th>
+          <th scope="col" class="col-type"><span title="Reference to the type of the element">Type</span></th>
+          <th scope="col"><span title="Additional information about the element">Description &amp; Constraints</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr
+            data-id={row.id}
+            data-depth={row.depth}
+            class:list={['tree-row', i % 2 ? 'alt' : null, { 'has-children': row.hasChildren }]}
+            style={row.hasChildren ? `--own-line-x: ${LINE_X(row.depth)}px` : undefined}
+          >
+            <td class="tree-name tree-lines" style={lineStyle(row)}>
+              <img src={img('tbl_spacer.png')} alt="" class="hierarchy" />
+              {row.lines.slice(0, -1).map((on) => <img src={img(on ? 'tbl_vline.png' : 'tbl_blank.png')} alt="" class="hierarchy" />)}
+              {row.depth > 0 &&
+                (row.hasChildren ? (
+                  <button type="button" class="tree-toggle" aria-expanded="true" aria-label={`Collapse ${row.name}`} data-tree-toggle>
+                    <img src={img(joinFile(row))} alt="" class="hierarchy" />
+                  </button>
+                ) : (
+                  <img src={img(joinFile(row))} alt="" class="hierarchy" />
+                ))}
+              <img src={img(ICON[row.icon].file)} alt="" title={ICON[row.icon].title} class="hierarchy" />{' '}
+              {parentPath(row) && <span class="visually-hidden">{parentPath(row)}</span>}
+              <span class="tree-element" title={row.title}>{row.name}</span>
+            </td>
+            <td>
+              {row.flags.map((f) => <span class={`tree-flag flag-${f.style}`} title={f.title} aria-label={f.title}>{f.text}</span>)}
+            </td>
+            <td>{row.card}</td>
+            <td>
+              {row.typeParts.map((p) => {
+                const kind = refKind(p);
+                return kind ? <span class={`ref-${kind}`} title={REF_TITLE[kind](p)}>{p.text}</span> : p.text;
+              })}
+            </td>
+            <td class="tree-desc">
+              {row.description}
+              {row.binding && <><br />Binding: {row.binding}</>}
+              {row.constraints.map((c) => (
+                <><br /><span class="tree-constraint" title={c.key}>{c.text}</span></>
+              ))}
+              {row.ancestors && (
+                <><br /><br />Elements defined in Ancestors: {row.ancestors}</>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {kindsUsed.size > 0 && (
+    <ul class="tree-legend" aria-label="Reference colours">
+      {kindsUsed.has('openehr') && <li><span class="ref-openehr">Red</span>: reference to a resource persisted in openEHR (needs a FHIR→openEHR binding)</li>}
+      {kindsUsed.has('any') && <li><span class="ref-any">Amber</span>: reference to any resource type (needs a binding when it points at openEHR data)</li>}
+      {kindsUsed.has('other') && <li><span class="ref-other">Green</span>: reference to a resource not persisted in openEHR</li>}
+    </ul>
+  )}
+</div>
+
+<style>
+  .fhir-tree {
+    /* 1px dot, 1px gap: matches tbl_vline.png exactly. */
+    --tree-dots: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px);
+  }
+  .tree-caption { margin: 1rem 0 0.5rem; }
+  .tree-scroll { overflow-x: auto; }
+
+  /* Matches the FHIR specification's generated hierarchy tables. */
+  .tree {
+    border: 0 #f0f0f0 solid;
+    border-collapse: collapse;
+    width: auto;
+    margin: 0;
+    font-size: 11px;
+    font-family: verdana, sans-serif;
+    line-height: normal;
+    vertical-align: top;
+  }
+  .tree th,
+  .tree td {
+    border: 0 #f0f0f0 solid;
+    padding: 0 4px;
+    text-align: left;
+    vertical-align: top;
+    background-color: white;
+    font-weight: normal;
+    color: black;
+  }
+  .tree th { font-weight: bold; border-bottom: 1px #f0f0f0 solid; }
+  .tree .col-type { width: 100px; }
+  .tree tr.alt > td { background-color: #f7f7f7; }
+
+  .tree-name {
+    white-space: nowrap;
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+  }
+  /* The line from a parent's icon down to its children, continued through wrapped rows. */
+  .tree-row.has-children:not(.closed) > .tree-name::after {
+    content: '';
+    position: absolute;
+    left: var(--own-line-x);
+    top: 22px;
+    bottom: 0;
+    width: 1px;
+    background: var(--tree-dots);
+  }
+  .tree img.hierarchy { vertical-align: top; }
+  .tree-toggle {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    vertical-align: top;
+    line-height: 0;
+  }
+  .tree-toggle:focus-visible { outline: 1px dotted #000; outline-offset: -1px; }
+  .tree-element { cursor: help; }
+
+  .tree-flag { padding-left: 3px; padding-right: 3px; color: black; background-color: white; }
+  .tree-flag.flag-constraint { border: 1px maroon solid; font-weight: bold; color: #301212; background-color: #fdf4f4; }
+  .tree-flag.flag-normative { border: 1px grey solid; font-weight: bold; background-color: #e6ffe6; }
+  .tree-flag.flag-trial-use { border: 1px grey solid; font-weight: bold; background-color: #fff5e6; }
+
+  .tree-constraint { font-style: italic; }
+  .tree-legend { font-size: 11px; font-family: verdana, sans-serif; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .tree-legend li { margin: 0.15rem 0; }
+</style>
+
+<script>
+  // Expand/collapse, remembered for the browser session as in the FHIR spec.
+  for (const table of document.querySelectorAll<HTMLTableElement>('table[data-tree]')) {
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const isDescendant = (row: HTMLTableRowElement, id: string) => row.dataset.id!.startsWith(`${id}.`);
+    const storeKey = (id: string) => `ft-${table.id}${id}`;
+
+    // Show every row except descendants of collapsed rows.
+    const applyCollapse = () => {
+      const closed = rows.filter((r) => r.classList.contains('closed')).map((r) => r.dataset.id!);
+      for (const row of rows) row.hidden = closed.some((id) => isDescendant(row, id));
+    };
+
+    const setOpen = (row: HTMLTableRowElement, open: boolean, remember = true) => {
+      const button = row.querySelector<HTMLButtonElement>('[data-tree-toggle]');
+      const icon = button?.querySelector('img');
+      if (!button || !icon) return;
+      row.classList.toggle('closed', !open);
+      icon.src = open ? icon.src.replace('-closed', '-open') : icon.src.replace('-open', '-closed');
+      button.setAttribute('aria-expanded', String(open));
+      const name = row.querySelector('.tree-element')?.textContent ?? '';
+      button.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${name}`);
+      if (remember) {
+        if (open) sessionStorage.removeItem(storeKey(row.dataset.id!));
+        else sessionStorage.setItem(storeKey(row.dataset.id!), 'collapsed');
+      }
+    };
+
+    for (const row of rows) {
+      row.querySelector<HTMLButtonElement>('[data-tree-toggle]')?.addEventListener('click', () => {
+        setOpen(row, row.classList.contains('closed'));
+        applyCollapse();
+      });
+      if (sessionStorage.getItem(storeKey(row.dataset.id!)) === 'collapsed') setOpen(row, false, false);
+    }
+    applyCollapse();
+  }
+</script>

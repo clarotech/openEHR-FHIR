@@ -25,6 +25,18 @@
   --draft-fg: #6b3fa0;
   --binding-fg: #9a3412;
 
+  /* Reference pills (treeview and bindings table) */
+  --ref-openehr-bg: #f6b9b9;
+  --ref-any-bg: #fbd99a;
+  --ref-other-bg: #b9e4c4;
+
+  /* Menu bar */
+  --menu-bg: #1f3a5f;
+  --menu-fg: #ffffff;
+  --menu-hover-bg: #2c4f7c;
+  --menu-sub-bg: #18304f;
+  --menu-accent: #e8a33d;
+
   --radius: 6px;
   --space: 1rem;
   --content-width: 72rem;
@@ -46,17 +58,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 .container { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--space); }
 .prose { max-width: 48rem; }
 
-header.site {
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-header.site .container { display: flex; flex-wrap: wrap; gap: var(--space); align-items: baseline; justify-content: space-between; padding-block: 0.75rem; }
-header.site .brand { font-weight: 700; text-decoration: none; color: var(--color-text); }
-header.site nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-header.site nav a { text-decoration: none; }
-header.site nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; }
-
-main { padding-block: 1.5rem 3rem; }
+main.container { padding-block: 1.5rem 3rem; }
 
 footer.site { border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.875rem; padding-block: 1rem; }
 
@@ -78,6 +80,25 @@ th { background: var(--color-surface); font-weight: 600; }
 .badge.v-split { background: var(--verdict-split-bg); color: var(--verdict-split-fg); }
 .badge.v-not-applicable { background: var(--verdict-na-bg); color: var(--verdict-na-fg); }
 .badge.draft { background: transparent; color: var(--draft-fg); border: 1px dashed currentColor; font-weight: 500; }
+/* Reference targets: black text on a coloured pill. Red = persisted in openEHR, amber = any resource type,
+   green = any other resource. Used by the Model treeview and the bindings table. */
+.ref-openehr,
+.ref-any,
+.ref-other {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 1px 0;
+  border-radius: 999px;
+  color: black;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.ref-openehr { background-color: var(--ref-openehr-bg); }
+.ref-any { background-color: var(--ref-any-bg); }
+.ref-other { background-color: var(--ref-other-bg); }
+a.ref-openehr, a.ref-any, a.ref-other { text-decoration: none; }
+a.ref-openehr:hover, a.ref-any:hover, a.ref-other:hover { text-decoration: underline; }
+
 .badge.binding { background: transparent; color: var(--binding-fg); border: 1px solid currentColor; font-weight: 500; text-decoration: none; }
 
 .callout {

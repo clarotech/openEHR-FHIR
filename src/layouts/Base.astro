@@ -1,24 +1,12 @@
 ---
 import '../styles/global.css';
-import { href } from '../lib/resources';
+import SiteNav from '../components/SiteNav.astro';
 
 interface Props {
   title: string;
   description?: string;
 }
 const { title, description = 'Which FHIR R4 resources to persist in FHIR, and which to defer to openEHR.' } = Astro.props;
-
-const nav = [
-  { path: '', label: 'Premise' },
-  { path: 'decision-test/', label: 'Decision test' },
-  { path: 'verdicts/', label: 'Verdicts explained' },
-  { path: 'r4/', label: 'R4 resource index' },
-];
-const current = Astro.url.pathname;
-const isCurrent = (path: string) => {
-  const target = href(path);
-  return path === '' ? current === target : current.startsWith(target);
-};
 ---
 
 <!doctype html>
@@ -28,17 +16,11 @@ const isCurrent = (path: string) => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title} · openEHR & FHIR</title>
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <header class="site">
-      <div class="container">
-        <a class="brand" href={href('')}>openEHR &amp; FHIR: who persists what</a>
-        <nav aria-label="Main">
-          {nav.map((item) => (
-            <a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
-          ))}
-        </nav>
-      </div>
+    <header>
+      <SiteNav />
     </header>
     <main class="container">
       <slot />

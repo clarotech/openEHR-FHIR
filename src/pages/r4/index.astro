@@ -4,6 +4,7 @@ import VerdictBadge from '../../components/VerdictBadge.astro';
 import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
 import { VERDICTS, VERDICT_LABEL } from '../../lib/verdicts';
 import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
+import { groupAnchor } from '../../lib/site';
 
 const resources = await getResources();
 const groups = groupResources(resources);
@@ -69,7 +70,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
   <div id="view-grouped" data-view>
     {groups.map((g) => (
       <section class="group" data-group>
-        <h2>{g.group}</h2>
+        <h2 id={groupAnchor(g.group)}>{g.group}</h2>
         {g.categories.map((c) => (
           <div class="category" data-group>
             <h3>{c.category}</h3>
@@ -180,8 +181,41 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       shown.value = visible === total ? `Showing all ${total}` : `Showing ${visible} of ${total}`;
     };
 
-    form.addEventListener('input', apply);
-    form.addEventListener('change', apply);
+    // Pre-set filters from the URL, e.g. ?verdict=fhir or ?view=alphabetical (used by the menu bar).
+    const params = new URLSearchParams(location.search);
+    for (const name of ['verdict', 'status', 'binding', 'q']) {
+      const value = params.get(name);
+      const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+      if (value && field) field.value = value;
+    }
+    if (params.get('view') === 'alphabetical') {
+      (form.querySelector('input[name="view"][value="alphabetical"]') as HTMLInputElement).checked = true;
+    }
+
+    // Keep the URL in step with the filters so a filtered view can be bookmarked or shared.
+    const syncUrl = () => {
+      const data = new FormData(form);
+      const next = new URLSearchParams();
+      for (const [k, v] of data) {
+        if (k === 'view' ? v !== 'grouped' : v) next.set(k, String(v));
+      }
+      const qs = next.toString();
+      history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+    };
+
+    // A link to a group heading (from the menu) needs the grouped view.
+    const showGroupFromHash = () => {
+      if (location.hash.startsWith('#group-')) {
+        (form.querySelector('input[name="view"][value="grouped"]') as HTMLInputElement).checked = true;
+        apply();
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+    };
+
+    form.addEventListener('input', () => { apply(); syncUrl(); });
+    form.addEventListener('change', () => { apply(); syncUrl(); });
+    window.addEventListener('hashchange', showGroupFromHash);
     apply();
+    showGroupFromHash();
   }
 </script>

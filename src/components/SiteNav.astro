@@ -1,0 +1,235 @@
+---
+import { menu } from '../lib/site';
+import { href } from '../lib/resources';
+
+const items = menu();
+const current = Astro.url.pathname;
+const isCurrent = (match: string[]) =>
+  match.some((m) => (m === '' ? current === href('') : current.startsWith(href(m))));
+---
+
+<div class="site-header">
+  <div class="title-band">
+    <div class="container">
+      <a class="brand" href={href('')}>openEHR &amp; FHIR: who persists what</a>
+      <span class="tagline">Persistence guidance for every FHIR R4 resource</span>
+    </div>
+  </div>
+
+  <nav class="menu-bar" aria-label="Main">
+    <div class="container">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-items">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        Menu
+      </button>
+      <ul id="menu-items" class="menu-items">
+        {items.map((item, i) =>
+          'href' in item ? (
+            <li class="menu-item" class:list={[{ current: isCurrent(item.match) }]}>
+              <a class="top-link" href={item.href} aria-current={isCurrent(item.match) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ) : (
+            <li class="menu-item dropdown" class:list={[{ current: isCurrent(item.match) }]}>
+              <button class="top-link dropdown-toggle" type="button" aria-expanded="false" aria-controls={`menu-${i}`}>
+                {item.label}<span class="caret" aria-hidden="true"></span>
+              </button>
+              <ul class="dropdown-menu" id={`menu-${i}`}>
+                {item.items.map((link) =>
+                  link === 'divider' ? (
+                    <li class="divider" role="separator"></li>
+                  ) : (
+                    <li>
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noopener noreferrer' : undefined}
+                      >
+                        {link.label}
+                        {link.external && <span class="visually-hidden"> (opens in a new window)</span>}
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .title-band {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .title-band .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-block: 0.9rem;
+  }
+  .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--color-text); }
+  .tagline { color: var(--color-muted); font-size: 0.9rem; }
+
+  .menu-bar {
+    background: var(--menu-bg);
+    border-top: 3px solid var(--menu-accent);
+  }
+  .menu-bar .container { position: relative; }
+
+  .menu-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .menu-item { position: relative; }
+
+  .top-link {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    color: var(--menu-fg);
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.95rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .top-link:hover,
+  .top-link:focus-visible,
+  .dropdown.open > .top-link { background: var(--menu-hover-bg); color: var(--menu-fg); }
+  .menu-item.current > .top-link { box-shadow: inset 0 -3px 0 var(--menu-accent); font-weight: 600; }
+  .top-link:focus-visible { outline: 2px solid var(--menu-fg); outline-offset: -2px; }
+
+  .caret {
+    display: inline-block;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    border-top: 5px solid currentColor;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 15rem;
+    margin: 0;
+    padding: 0.35rem 0;
+    list-style: none;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+  }
+  .dropdown.open > .dropdown-menu { display: block; }
+  /* Without JavaScript, menus open while the toggle has focus. */
+  :global(html:not(.js)) .dropdown:focus-within > .dropdown-menu { display: block; }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 0.4rem 1rem;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus-visible { background: var(--color-surface); color: var(--color-link); }
+  .divider { height: 1px; margin: 0.35rem 0; background: var(--color-border); }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0;
+    color: var(--menu-fg);
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .bars { display: inline-flex; flex-direction: column; gap: 4px; }
+  .bars span { display: block; width: 20px; height: 2px; background: currentColor; }
+
+  /* Collapsed menu on small screens */
+  @media (max-width: 48rem) {
+    :global(html.js) .menu-toggle { display: inline-flex; }
+    :global(html.js) .menu-items:not(.open) { display: none; }
+    .menu-items { flex-direction: column; padding-bottom: 0.5rem; }
+    .dropdown-menu {
+      position: static;
+      min-width: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--menu-sub-bg);
+      padding: 0.25rem 0;
+    }
+    .dropdown-menu a { color: var(--menu-fg); padding-left: 2rem; white-space: normal; }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible { background: var(--menu-hover-bg); color: var(--menu-fg); }
+    .divider { background: rgb(255 255 255 / 0.2); }
+    .top-link { width: 100%; text-align: left; }
+  }
+</style>
+
+<script>
+  // Click-to-open dropdowns (one at a time) and the collapsible menu on small screens.
+  // Without JavaScript, CSS opens a dropdown while its toggle has focus, and the menu is never collapsed.
+  // (The 'js' class on <html> is set by an inline script in Base.astro, before first paint.)
+  const nav = document.querySelector<HTMLElement>('.menu-bar');
+  if (nav) {
+    const dropdowns = [...nav.querySelectorAll<HTMLElement>('.dropdown')];
+
+    const close = (dd: HTMLElement) => {
+      dd.classList.remove('open');
+      dd.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+    };
+    const closeAll = (except?: HTMLElement) => dropdowns.forEach((dd) => dd !== except && close(dd));
+
+    for (const dd of dropdowns) {
+      const toggle = dd.querySelector<HTMLButtonElement>('.dropdown-toggle')!;
+      toggle.addEventListener('click', () => {
+        const open = !dd.classList.contains('open');
+        closeAll(dd);
+        dd.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) dd.querySelector<HTMLAnchorElement>('.dropdown-menu a')?.focus({ preventScroll: true });
+      });
+    }
+
+    // Close on outside click, Escape, or focus leaving the menu bar.
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target as Node)) closeAll();
+    });
+    nav.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = dropdowns.find((dd) => dd.classList.contains('open'));
+      if (open) {
+        close(open);
+        open.querySelector<HTMLButtonElement>('.dropdown-toggle')?.focus();
+      }
+    });
+    nav.addEventListener('focusout', (e) => {
+      if (!nav.contains(e.relatedTarget as Node)) closeAll();
+    });
+
+    // Hamburger toggle for small screens.
+    const menuToggle = nav.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    const items = nav.querySelector<HTMLElement>('.menu-items')!;
+    menuToggle.addEventListener('click', () => {
+      const open = !items.classList.contains('open');
+      items.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      if (!open) closeAll();
+    });
+  }
+</script>

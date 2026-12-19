@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import VerdictBadge from '../../../components/VerdictBadge.astro';
+import FhirTree from '../../../components/FhirTree.astro';
 import { getResources, slugFor, href, resourceHref, type Resource } from '../../../lib/resources';
 import {
   VERDICT_MEANING,
@@ -25,10 +26,13 @@ const { info, entry } = resource;
 const d = entry.data;
 const { Content } = await render(entry);
 const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
+/** Resources that need FHIR->openEHR bindings get a tabbed body: Guidance and Model. */
+const tabbed = bindings.required.length > 0;
 ---
 
 <Base title={d.name} description={d.summary}>
-  <article class="prose">
+  <div class="resource-layout">
+  <header class="resource-head">
     <p class="muted"><a href={href('r4/')}>R4 resource index</a> › {info.group} › {info.category}</p>
     <h1>{d.name}</h1>
 
@@ -44,27 +48,51 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
         <p class="muted" style="margin-bottom:0"><em>This is a proposed verdict that has not yet been reviewed.</em></p>
       )}
     </div>
+  </header>
 
-    {d.basis !== 'not-applicable' && (
-      <table aria-label="Decision test results">
-        <thead><tr><th>Decision test criterion</th><th>Result</th></tr></thead>
-        <tbody>
-          {TEST_CRITERIA.map((c) => (
-            <tr>
-              <td>{c.label}</td>
-              <td>{ANSWER_SYMBOL[d.test[c.key]]} {answerText[d.test[c.key]]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    )}
-    {d.basis === 'definition-rule' && (
-      <p class="muted">
-        This is a definition resource, so the <a href={href('decision-test/#definition-rule')}>definition rule</a> decides
-        the verdict: it takes the verdict of the data it defines.
-      </p>
-    )}
+  <aside class="gutter" aria-label="Decision test">
+    <section class="gutter-box">
+      <h2>Decision test</h2>
+      {d.basis === 'not-applicable' ? (
+        <p class="muted">Not a persistence concern, so the <a href={href('decision-test/')}>decision test</a> isn't applied.</p>
+      ) : (
+        <>
+          <table aria-label="Decision test results">
+            <thead><tr><th>Criterion</th><th>Result</th></tr></thead>
+            <tbody>
+              {TEST_CRITERIA.map((c) => (
+                <tr>
+                  <td>{c.label}</td>
+                  <td class="result">{ANSWER_SYMBOL[d.test[c.key]]} {answerText[d.test[c.key]]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {d.basis === 'definition-rule' && (
+            <p class="muted">
+              This is a definition resource, so the <a href={href('decision-test/#definition-rule')}>definition rule</a>{' '}
+              decides the verdict: it takes the verdict of the data it defines.
+            </p>
+          )}
+        </>
+      )}
+      <p class="muted"><a href={href('decision-test/')}>How the test works</a></p>
+    </section>
+  </aside>
 
+  <article class="resource-body" class:list={[{ tabbed }]}>
+    {tabbed && (
+      <div class="tablist" role="tablist" aria-label={`${d.name} sections`}>
+        <button type="button" role="tab" id="tab-guidance" aria-controls="guidance" aria-selected="true">Guidance</button>
+        <button type="button" role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">Model</button>
+      </div>
+    )}
+    <section
+      id={tabbed ? 'guidance' : undefined}
+      role={tabbed ? 'tabpanel' : undefined}
+      aria-labelledby={tabbed ? 'tab-guidance' : undefined}
+      tabindex={tabbed ? 0 : undefined}
+    >
     <h2>What it is</h2>
     <p>{info.description}</p>
     <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
@@ -89,8 +117,10 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
                 <td>{el.kind}</td>
                 <td>
                   {el.anyType
-                    ? <em>Any resource type</em>
-                    : el.openehrTargets.map((t, i) => <>{i > 0 && ', '}<a href={resourceHref(t)}>{t}</a></>)}
+                    ? <span class="ref-any" title="Any resource type: needs a binding when it points at openEHR data">Any resource type</span>
+                    : el.openehrTargets.map((t, i) => (
+                        <>{i > 0 && ' '}<a class="ref-openehr" href={resourceHref(t)} title={`${t} is persisted in openEHR`}>{t}</a></>
+                      ))}
                 </td>
               </tr>
             ))}
@@ -117,5 +147,120 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     )}
 
     {d.last_reviewed && <p class="muted">Last reviewed {d.last_reviewed.toISOString().slice(0, 10)}.</p>}
+    </section>
+
+    {tabbed && (
+      <section id="model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
+        <h2 class="panel-heading">Model</h2>
+        <FhirTree resource={d.name} />
+      </section>
+    )}
   </article>
+  </div>
 </Base>
+
+<script>
+  // Accessible tabs: click or arrow keys switch panels; the URL hash (#model, #guidance, or any id inside a
+  // panel such as #bindings) selects the panel on load and on hash change.
+  const tablist = document.querySelector<HTMLElement>('[role="tablist"]');
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panelOf = (tab: HTMLButtonElement) => document.getElementById(tab.getAttribute('aria-controls')!)!;
+
+    const select = (tab: HTMLButtonElement, { focus = false, updateUrl = false } = {}) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panelOf(t).hidden = !on;
+      }
+      if (focus) tab.focus();
+      if (updateUrl) history.replaceState(null, '', `#${panelOf(tab).id}`);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, { updateUrl: true }));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) {
+          e.preventDefault();
+          select(tabs[(i + step + tabs.length) % tabs.length], { focus: true, updateUrl: true });
+        } else if (e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          select(tabs[e.key === 'Home' ? 0 : tabs.length - 1], { focus: true, updateUrl: true });
+        }
+      });
+    });
+
+    const fromHash = () => {
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const tab = target && tabs.find((t) => panelOf(t).contains(target));
+      select(tab || tabs[0]);
+      if (target && tab && target !== panelOf(tab)) target.scrollIntoView();
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+</script>
+
+<style>
+  /* Tabs (only on resources that need FHIR->openEHR bindings) */
+  .tablist {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--color-border);
+    margin-top: 1.5rem;
+  }
+  .tablist [role='tab'] {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.55rem 1.1rem;
+    margin-bottom: -2px;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .tablist [role='tab']:hover { color: var(--color-text); }
+  .tablist [role='tab'][aria-selected='true'] { color: var(--color-text); border-bottom-color: var(--menu-accent); }
+  .tablist [role='tab']:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  [role='tabpanel']:focus-visible { outline: 2px solid var(--color-link); outline-offset: 4px; }
+  /* With JavaScript the tabs drive the panels; without it both panels show in sequence. */
+  :global(html:not(.js)) .tablist { display: none; }
+  :global(html.js) .tabbed .panel-heading { display: none; }
+
+  .resource-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 48rem) 19rem;
+    grid-template-areas:
+      'head head'
+      'body gutter';
+    grid-template-rows: auto 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .resource-head { grid-area: head; }
+  .resource-body { grid-area: body; }
+  .gutter { grid-area: gutter; position: sticky; top: 1rem; margin-top: 1.5rem; }
+  .gutter-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+  }
+  .gutter-box h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+  .gutter-box table { margin: 0 0 0.5rem; font-size: 0.875rem; }
+  .gutter-box th, .gutter-box td { padding: 0.35rem 0.4rem; background: transparent; }
+  .gutter-box .result { white-space: nowrap; }
+  .gutter-box p { font-size: 0.875rem; margin: 0.5rem 0 0; }
+
+  @media (max-width: 62rem) {
+    .resource-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'head' 'gutter' 'body';
+      grid-template-rows: auto;
+    }
+    .gutter { position: static; margin-top: 0; margin-bottom: 1rem; }
+  }
+</style>

@@ -25,6 +25,8 @@ npm run build            # runs the check, then builds to dist/
 |---|---|
 | `data/fhir-r4-resources.json` | Frozen copy of the [R4 v4.0.1 resource list](https://hl7.org/fhir/R4/resourcelist.html): name, group, category, description, spec link. Do not edit by hand. |
 | `data/fhir-r4-references.json` | Frozen list of every Reference and canonical element of each R4 resource, with its target types, from the R4 definitions package. Used to work out the FHIR→openEHR binding tags. Do not edit by hand. |
+| `data/fhir-r4-structures.json` | Frozen, trimmed R4 StructureDefinition snapshots for every resource, from the R4 definitions package. Used to draw the Model treeviews. Do not edit by hand. |
+| `public/fhir-tree/` | Treeview icons from the FHIR specification (CC0). |
 | `src/content/r4/resources/<name>.md` | One page per resource. This is where verdicts live. |
 | `scripts/check-resources.mjs` | Build check. Fails if any resource is missing, a page names a non-R4 resource, or fields are invalid or inconsistent. |
 | `src/pages/` | Premise, decision test, verdicts explained, the index and the resource page template. |
@@ -72,6 +74,13 @@ Resources with a FHIR or Split verdict are tagged **FHIR→openEHR bindings requ
 or canonical elements names a resource with an openEHR verdict as a target, or accepts any resource type. The tag is worked out at build time in
 `src/lib/bindings.ts`, so there is nothing to edit by hand. It updates when a verdict changes.
 
+### Model tab and treeview
+
+Resources tagged **FHIR→openEHR bindings required** have two tabs: **Guidance** (the page content) and **Model**.
+The Model tab shows the resource's R4 structure as a treeview styled after the FHIR specification's structure tables,
+built by `src/lib/tree.ts` and `src/components/FhirTree.astro`. Reference targets are shown as pills: red for a
+resource persisted in openEHR, amber for any resource type, and green for any other resource.
+
 ### Reviewing a verdict
 
 Every page starts as `status: draft`, with a proposed verdict. To confirm it, edit the page and set
@@ -88,4 +97,5 @@ Open a **Challenge a verdict** issue. It asks which resource, which criteria are
 
 ## Licence
 
-[CC BY 4.0](LICENSE). FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.
+[CC BY 4.0](LICENSE). The treeview icons in `public/fhir-tree/` and the data in `data/` come from the FHIR
+specification, which is published under CC0. FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.
