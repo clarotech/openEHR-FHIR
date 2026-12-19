@@ -1,16 +1,18 @@
 ---
 name: OperationOutcome
-verdict: not-applicable
+verdict: fhir
 status: draft
-basis: not-applicable
+basis: test
 test:
   patient: no
   record: no
   meaning: no
-summary: "Errors and warnings from an API call. Exchange mechanics."
+summary: "Errors, warnings and information from an operation. Kept in FHIR when stored."
 last_reviewed: null
 ---
 
 ## Rationale
 
-An API response artefact, not data to persist.
+OperationOutcome reports the result of an action: errors, warnings and information about a request or a validation. It is about the processing, not about a patient's health, so it fails all three criteria.
+
+Where outcomes are stored, for example with a message response, a batch result or a Task's output, they are kept in FHIR.

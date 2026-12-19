@@ -1,16 +1,18 @@
 ---
 name: MessageHeader
-verdict: not-applicable
+verdict: fhir
 status: draft
-basis: not-applicable
+basis: test
 test:
   patient: no
   record: no
   meaning: no
-summary: "The header of a FHIR message. Exchange mechanics."
+summary: "The header of a FHIR message. Kept in FHIR when messages are stored."
 last_reviewed: null
 ---
 
 ## Rationale
 
-Part of FHIR messaging. Exchange is always FHIR and outside the scope of persistence verdicts.
+MessageHeader identifies a FHIR message: its event, source, destination and the resources it focuses on. It describes the exchange, not a patient's health, so it fails all three criteria.
+
+Where messages are stored, for example in a message log or for replay and reconciliation, the header is kept in FHIR. Clinical resources carried in the message are judged on their own verdicts.

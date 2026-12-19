@@ -1,14 +1,14 @@
 ---
 name: Patient
 verdict: fhir
-status: draft
+status: reviewed
 basis: test
 test:
   patient: yes
   record: no
   meaning: partial
 summary: "Demographics and identity. Operational."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale

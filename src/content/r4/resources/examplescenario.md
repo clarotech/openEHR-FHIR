@@ -1,14 +1,14 @@
 ---
 name: ExampleScenario
 verdict: fhir
-status: draft
+status: reviewed
 basis: definition-rule
 test:
   patient: no
   record: no
   meaning: no
 summary: "Documents an example workflow. Specification artefact."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale

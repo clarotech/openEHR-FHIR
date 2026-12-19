@@ -1,14 +1,14 @@
 ---
 name: CapabilityStatement
 verdict: fhir
-status: draft
+status: reviewed
 basis: definition-rule
 test:
   patient: no
   record: no
   meaning: no
 summary: "Describes a FHIR server's or client's capabilities. FHIR infrastructure."
-last_reviewed: null
+last_reviewed: 2026-12-19
 ---
 
 ## Rationale
