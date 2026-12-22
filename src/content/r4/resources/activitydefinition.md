@@ -1,24 +1,22 @@
 ---
 name: ActivityDefinition
-verdict: openehr
+verdict: fhir
 status: draft
-basis: definition-rule
+basis: test
 test:
   patient: no
   record: no
   meaning: no
-summary: "Defines a clinical activity that can be ordered. Takes the verdict of the orders it defines."
+summary: "Defines an activity that can be ordered or performed. Not about any one patient, so FHIR."
 last_reviewed: null
 ---
 
 ## Rationale
 
-Under the definition rule, a definition takes the verdict of the data it defines. ActivityDefinition defines clinical requests, and orders go to openEHR, so the definition belongs with the openEHR templates that define those orders.
+An ActivityDefinition describes an activity that can be ordered or performed, in general. It is not about any one patient, so it fails the first criterion of the test.
 
-## openEHR equivalent
-
-An openEHR template defining the order, with any executable workflow logic held by openEHR-aligned guideline or task-planning tooling.
+The definition rule does not apply. That rule covers definitions of recorded content, such as a form or an observation, where the openEHR template would otherwise be a second definition of the same thing. An ActivityDefinition is a catalogue entry for something that can be done, not a definition of what is recorded.
 
 ## Edge cases
 
-Definitions of purely operational activities (for example, an administrative task) stay in FHIR.
+When an activity is ordered for a patient, the order is patient data and is persisted in openEHR, under its own verdict.

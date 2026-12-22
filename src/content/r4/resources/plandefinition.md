@@ -1,24 +1,22 @@
 ---
 name: PlanDefinition
-verdict: openehr
+verdict: fhir
 status: draft
-basis: definition-rule
+basis: test
 test:
   patient: no
   record: no
   meaning: no
-summary: "Defines clinical protocols, order sets and decision-support rules. Takes the verdict of the clinical data it defines."
+summary: "Defines clinical protocols, order sets and decision-support rules. Not about any one patient, so FHIR."
 last_reviewed: null
 ---
 
 ## Rationale
 
-Under the definition rule, a definition takes the verdict of the data it defines. Order sets and clinical protocols define clinical orders and care plans, which go to openEHR.
+A PlanDefinition describes a protocol, order set or decision-support rule in general. It is not about any one patient, so it fails the first criterion of the test.
 
-## openEHR equivalent
-
-An openEHR template for the order set or care plan, with any executable protocol logic held by openEHR-aligned guideline or task-planning tooling.
+The definition rule does not apply. That rule covers definitions of recorded content, such as a form or an observation, where the openEHR template would otherwise be a second definition of the same thing. A PlanDefinition is knowledge about how care should be delivered, not a definition of what is recorded.
 
 ## Edge cases
 
-PlanDefinitions that orchestrate purely operational workflows stay in FHIR. Decision-support rules are a grey area: many teams run them in FHIR-based decision-support engines (for example, CDS Hooks with CQL). That is fine, as long as the clinical data and outcomes are persisted in openEHR.
+When a plan is applied to a patient, the result is patient data: the orders and care plan it produces are persisted in openEHR, under their own verdicts.

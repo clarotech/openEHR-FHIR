@@ -43,7 +43,7 @@ import { href, resourceHref } from '../lib/resources';
     <h2 id="definition-rule">The definition rule</h2>
     <p>
       Some resources don't record data about a patient. Instead, they <em>define</em> what can be recorded: for example,
-      Questionnaire, ObservationDefinition, PlanDefinition, StructureDefinition and ValueSet. Read literally, the test
+      Questionnaire, ObservationDefinition, StructureDefinition and ValueSet. Read literally, the test
       would send all of them to FHIR, because none is about a patient. That would leave an openEHR system with two
       sources of truth for one definition: the openEHR template, and a FHIR definition of the same form.
     </p>
@@ -55,6 +55,12 @@ import { href, resourceHref } from '../lib/resources';
         <li>Terminology → <strong>FHIR</strong>. openEHR systems rely on external terminology services, which commonly expose FHIR terminology APIs.</li>
       </ul>
     </div>
+    <p>
+      The rule covers definitions of <em>recorded content</em>. Protocols and orderable activities
+      (<a href={resourceHref('PlanDefinition')}>PlanDefinition</a>, <a href={resourceHref('ActivityDefinition')}>ActivityDefinition</a>)
+      are not: they are not about any one patient, so the test applies and they go to FHIR. The orders and care plans
+      they produce for a patient go to openEHR.
+    </p>
 
     <h2 id="openehr-templates">How openEHR verdicts are expressed</h2>
     <p>
