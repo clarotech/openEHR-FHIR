@@ -102,8 +102,12 @@ const parentPath = (row: TreeRow) => (row.depth > 0 ? row.path.slice(0, row.path
               })}
             </td>
             <td class="tree-desc">
-              {row.description}
-              {row.binding && <><br />Binding: {row.binding}</>}
+              {row.codeList
+                ? [...row.codeList.codes.flatMap((c, i) => [i > 0 && ' | ', <span class="tree-code">{c}</span>]), row.codeList.suffix]
+                : row.description}
+              {row.binding && (
+                <><br />Binding: <span class="tree-valueset">{row.binding.valueSet}</span> (<span class="tree-strength">{row.binding.strength}</span>)</>
+              )}
               {row.constraints.map((c) => (
                 <><br /><span class="tree-constraint" title={c.key}>{c.text}</span></>
               ))}
@@ -194,6 +198,11 @@ const parentPath = (row: TreeRow) => (row.depth > 0 ? row.path.slice(0, row.path
   .tree-flag.flag-trial-use { border: 1px grey solid; font-weight: bold; background-color: #fff5e6; }
 
   .tree-constraint { font-style: italic; }
+  /* Terminology binding: value set name and strength in their own colour. */
+  .tree-valueset,
+  .tree-strength { color: #6b21a8; }
+  /* Codes enumerated from the bound value set. */
+  .tree-code { color: #1d4ed8; }
   .tree-legend { font-size: 11px; font-family: verdana, sans-serif; margin: 0.5rem 0 0; padding: 0; list-style: none; }
   .tree-legend li { margin: 0.15rem 0; }
 </style>

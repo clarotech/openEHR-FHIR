@@ -55,10 +55,26 @@ export type TreeRow = {
   /** The type split into text and reference targets, so targets can be styled by verdict. */
   typeParts: TypePart[];
   description: string;
-  binding?: string;
+  /** When the description enumerates the bound codes ("male | female | other"), the codes and any trailing text. */
+  codeList?: { codes: string[]; suffix: string };
+  /** Terminology binding: the value set's name and the binding strength (Required, Extensible, ...). */
+  binding?: { valueSet: string; strength: string };
   constraints: { key: string; text: string }[];
   ancestors?: string;
 };
+
+const CODE = /^[A-Za-z0-9._=-]+$/;
+/**
+ * Split a description that enumerates codes, such as "male | female | other | unknown", into the codes and any
+ * trailing text: " +" (more codes), " - explanation" or " (note)". Returns undefined for any other description.
+ */
+function parseCodeList(text: string): { codes: string[]; suffix: string } | undefined {
+  const parts = text.split(' | ');
+  if (parts.length < 2) return undefined;
+  const last = parts.pop()!.match(/^([A-Za-z0-9._=-]+)((?: \+| - .*| \(.*\))?)$/);
+  if (!last || !parts.every((p) => CODE.test(p))) return undefined;
+  return { codes: [...parts, last[1]], suffix: last[2] };
+}
 
 const STRENGTH: Record<string, string> = {
   required: 'Required',
@@ -180,7 +196,10 @@ export function buildTree(resource: string): TreeRow[] {
       type,
       typeParts: parts,
       description: el.short,
-      binding: el.binding ? `${el.binding.valueSet} (${STRENGTH[el.binding.strength] ?? el.binding.strength})` : undefined,
+      codeList: el.binding ? parseCodeList(el.short) : undefined,
+      binding: el.binding
+        ? { valueSet: el.binding.valueSet, strength: STRENGTH[el.binding.strength] ?? el.binding.strength }
+        : undefined,
       constraints: (el.constraints ?? []).map((c) => ({ key: c.key, text: `+ ${c.kind}: ${c.human}` })),
       ancestors: isRoot && sd.ancestors.length ? sd.ancestors.join(', ') : undefined,
     });
