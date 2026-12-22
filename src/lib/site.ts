@@ -57,6 +57,7 @@ export function menu(): MenuItem[] {
       items: [
         { label: 'Resource index', href: href('r4/') },
         { label: 'A–Z list', href: href('r4/?view=alphabetical') },
+        { label: 'Allocation dashboard', href: href('r4/dashboard/') },
         'divider',
         ...groups.map((g) => ({ label: g, href: href(`r4/#${groupAnchor(g)}`) })),
       ],

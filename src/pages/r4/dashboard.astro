@@ -1,0 +1,352 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
+import { VERDICT_LABEL, type Verdict } from '../../lib/verdicts';
+import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
+import { groupAnchor } from '../../lib/site';
+
+const resources = await getResources();
+const groups = groupResources(resources);
+const bindings = computeBindings(resources);
+
+/** Display order for every chart: openEHR and FHIR at the two ends, Split between them, Not applicable last. */
+const ORDER: Verdict[] = ['openehr', 'split', 'fhir', 'not-applicable'];
+const rank = (v: Verdict) => ORDER.indexOf(v);
+const verdictOf = (r: Resource) => r.entry.data.verdict;
+
+const total = resources.length;
+const tally = (list: Resource[]) => {
+  const t = Object.fromEntries(ORDER.map((v) => [v, 0])) as Record<Verdict, number>;
+  for (const r of list) t[verdictOf(r)]++;
+  return t;
+};
+const overall = tally(resources);
+const pct = (n: number, of = total) => (of ? Math.round((n / of) * 100) : 0);
+
+const reviewed = resources.filter((r) => r.entry.data.status === 'reviewed').length;
+const bindingCount = resources.filter((r) => bindings.get(r.info.name)!.required.length > 0).length;
+
+const groupRows = groups.map((g) => {
+  const list = g.categories.flatMap((c) => c.resources);
+  return { group: g.group, total: list.length, counts: tally(list) };
+});
+const maxGroup = Math.max(...groupRows.map((g) => g.total));
+
+const reviewRows = ORDER.map((v) => {
+  const list = resources.filter((r) => verdictOf(r) === v);
+  const done = list.filter((r) => r.entry.data.status === 'reviewed').length;
+  return { verdict: v, total: list.length, reviewed: done };
+}).filter((r) => r.total > 0);
+
+const byVerdict = (list: Resource[]) =>
+  [...list].sort((a, b) => rank(verdictOf(a)) - rank(verdictOf(b)) || a.info.name.localeCompare(b.info.name));
+
+const tip = (parts: string[]) => parts.filter(Boolean).join(' · ');
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+---
+
+<Base title="Allocation dashboard" description="How the FHIR R4 resources divide between openEHR and FHIR persistence.">
+  <div class="viz-root">
+    <h1>Allocation dashboard</h1>
+    <p>
+      How the {total} resources in <a href={fhirList.source}>FHIR R4 (v{fhirList.fhirVersion})</a> divide between
+      openEHR and FHIR persistence. The figures are worked out from the verdicts each time the site is built, so they
+      follow every change. Most verdicts are still drafts; see <a href={href('verdicts/')}>what the verdicts mean</a>.
+    </p>
+
+    <section class="tiles" aria-label="Totals">
+      {ORDER.filter((v) => overall[v] > 0).map((v) => (
+        <a class={`tile s-${v}`} href={href(`r4/?verdict=${v}`)}>
+          <span class="tile-label">{VERDICT_LABEL[v]}</span>
+          <span class="tile-value">{overall[v]}</span>
+          <span class="tile-note">{pct(overall[v])}% of resources</span>
+        </a>
+      ))}
+      <a class="tile neutral" href={href('r4/?status=reviewed')}>
+        <span class="tile-label">Reviewed</span>
+        <span class="tile-value">{reviewed}<span class="tile-of"> / {total}</span></span>
+        <span class="tile-note">{total - reviewed} still draft</span>
+      </a>
+      <a class="tile neutral" href={href('r4/?binding=yes')}>
+        <span class="tile-label">Bindings required</span>
+        <span class="tile-value">{bindingCount}</span>
+        <span class="tile-note">FHIR resources that reference openEHR data</span>
+      </a>
+    </section>
+
+    <section aria-labelledby="overall">
+      <h2 id="overall">Overall allocation</h2>
+      <div class="segbar" role="img" aria-label={ORDER.filter((v) => overall[v]).map((v) => `${VERDICT_LABEL[v]} ${overall[v]} (${pct(overall[v])}%)`).join(', ')}>
+        {ORDER.filter((v) => overall[v] > 0).map((v) => (
+          <span class={`seg s-${v}`} style={`flex-grow:${overall[v]}`} data-tip={tip([VERDICT_LABEL[v], `${plural(overall[v], 'resource')}`, `${pct(overall[v])}%`])}>
+            {pct(overall[v]) >= 6 && <span class="seg-label">{pct(overall[v])}%</span>}
+          </span>
+        ))}
+      </div>
+      <ul class="legend">
+        {ORDER.filter((v) => overall[v] > 0).map((v) => (
+          <li><span class={`swatch s-${v}`}></span>{VERDICT_LABEL[v]} <span class="muted">{overall[v]}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="by-group">
+      <h2 id="by-group">By FHIR group</h2>
+      <p class="muted">Bar length is the number of resources in the group.</p>
+      <div class="group-chart">
+        {groupRows.map((g) => (
+          <>
+            <a class="group-name" href={href(`r4/#${groupAnchor(g.group)}`)}>{g.group}</a>
+            <div class="group-track">
+              <div class="group-bar" style={`width:${(g.total / maxGroup) * 100}%`} role="img"
+                aria-label={`${g.group}: ` + ORDER.filter((v) => g.counts[v]).map((v) => `${VERDICT_LABEL[v]} ${g.counts[v]}`).join(', ')}>
+                {ORDER.filter((v) => g.counts[v] > 0).map((v) => (
+                  <span class={`seg s-${v}`} style={`flex-grow:${g.counts[v]}`}
+                    data-tip={tip([g.group, VERDICT_LABEL[v], plural(g.counts[v], 'resource'), `${pct(g.counts[v], g.total)}% of the group`])}></span>
+                ))}
+              </div>
+              <span class="group-total">{g.total}</span>
+            </div>
+          </>
+        ))}
+      </div>
+      <ul class="legend">
+        {ORDER.filter((v) => overall[v] > 0).map((v) => (
+          <li><span class={`swatch s-${v}`}></span>{VERDICT_LABEL[v]}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="every-resource">
+      <h2 id="every-resource">Every resource</h2>
+      <p class="muted">One square per resource, by category. Hover for its name; select it to open its page. Squares with a dot are reviewed.</p>
+      <div class="units">
+        {groups.map((g) => (
+          <div class="unit-group">
+            <h3>{g.group}</h3>
+            {g.categories.map((c) => (
+              <div class="unit-row">
+                <span class="unit-cat">{c.category}</span>
+                <span class="unit-cells">
+                  {byVerdict(c.resources).map((r) => (
+                    <a class:list={['cell', `s-${verdictOf(r)}`, { reviewed: r.entry.data.status === 'reviewed' }]}
+                      href={resourceHref(r.info.name)}
+                      aria-label={`${r.info.name}: ${VERDICT_LABEL[verdictOf(r)]}, ${r.entry.data.status}`}
+                      data-tip={tip([r.info.name, VERDICT_LABEL[verdictOf(r)], r.entry.data.status])}></a>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <ul class="legend">
+        {ORDER.filter((v) => overall[v] > 0).map((v) => (
+          <li><span class={`swatch s-${v}`}></span>{VERDICT_LABEL[v]}</li>
+        ))}
+        <li><span class="swatch neutral reviewed"></span>Reviewed</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="review">
+      <h2 id="review">Review progress by verdict</h2>
+      <div class="review-chart">
+        {reviewRows.map((row) => (
+          <>
+            <span>{VERDICT_LABEL[row.verdict]}</span>
+            <span class="review-track" role="img" aria-label={`${VERDICT_LABEL[row.verdict]}: ${row.reviewed} of ${row.total} reviewed`}
+              data-tip={tip([VERDICT_LABEL[row.verdict], `${row.reviewed} of ${row.total} reviewed`])}>
+              <span class={`review-fill s-${row.verdict}`} style={`width:${(row.reviewed / row.total) * 100}%`}></span>
+            </span>
+            <span class="muted">{row.reviewed} / {row.total}</span>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <details class="numbers">
+      <summary>Show the numbers as a table</summary>
+      <table>
+        <thead>
+          <tr><th>Group</th>{ORDER.map((v) => <th class="num">{VERDICT_LABEL[v]}</th>)}<th class="num">Total</th></tr>
+        </thead>
+        <tbody>
+          {groupRows.map((g) => (
+            <tr><td>{g.group}</td>{ORDER.map((v) => <td class="num">{g.counts[v]}</td>)}<td class="num">{g.total}</td></tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr><th>All resources</th>{ORDER.map((v) => <th class="num">{overall[v]} ({pct(overall[v])}%)</th>)}<th class="num">{total}</th></tr>
+        </tfoot>
+      </table>
+      <p class="muted">{BINDING_LABEL}: {bindingCount}. Reviewed: {reviewed} of {total}.</p>
+    </details>
+
+    <div class="tooltip" role="tooltip" hidden></div>
+  </div>
+</Base>
+
+<style>
+  /* Chart fills. Validated as a set for colour-vision deficiency; the amber is below 3:1 on white,
+     so every chart also carries labels, a legend and the table view. */
+  .viz-root {
+    --series-openehr: #008a17;
+    --series-split: #f2a600;
+    --series-fhir: #257de0;
+    --series-na: #8b93a1;
+    --ink-on-dark: #ffffff;
+    --ink-on-light: #1d2433;
+  }
+  .s-openehr { --fill: var(--series-openehr); --ink: var(--ink-on-dark); }
+  .s-split { --fill: var(--series-split); --ink: var(--ink-on-light); }
+  .s-fhir { --fill: var(--series-fhir); --ink: var(--ink-on-dark); }
+  .s-not-applicable { --fill: var(--series-na); --ink: var(--ink-on-light); }
+
+  section { margin-block: 2rem; }
+  h2 { margin-bottom: 0.4rem; }
+  section > p.muted { margin-top: 0; font-size: 0.9rem; }
+
+  /* Stat tiles */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--fill, var(--color-border));
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .tile:hover, .tile:focus-visible { background: var(--color-surface); }
+  .tile-label { font-size: 0.85rem; font-weight: 600; color: var(--color-muted); }
+  .tile-value { font-size: 2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tile-of { font-size: 1rem; font-weight: 500; color: var(--color-muted); }
+  .tile-note { font-size: 0.8rem; color: var(--color-muted); }
+
+  /* Segmented bars: 2px surface gap between parts */
+  .segbar, .group-bar { display: flex; gap: 2px; }
+  .seg { background: var(--fill); min-width: 2px; }
+  .segbar { height: 28px; }
+  .segbar .seg { border-radius: 4px; display: flex; align-items: center; padding-inline: 0.5rem; }
+  .seg-label { color: var(--ink); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+  .legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--fill); }
+  .swatch.neutral { background: var(--color-surface); border: 1px solid var(--color-border); }
+
+  /* By group */
+  .group-chart {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+  .group-name { font-size: 0.9rem; }
+  .group-track { display: flex; align-items: center; gap: 0.5rem; }
+  .group-bar { height: 20px; }
+  .group-bar .seg:first-child { border-radius: 4px 0 0 4px; }
+  .group-bar .seg:last-child { border-radius: 0 4px 4px 0; }
+  .group-bar .seg:only-child { border-radius: 4px; }
+  .group-total { font-size: 0.85rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+  /* Unit chart */
+  .units { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0.5rem 2rem; }
+  .unit-group h3 { font-size: 1rem; margin: 0.75rem 0 0.4rem; }
+  .unit-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; align-items: start; margin-bottom: 0.35rem; }
+  .unit-cat { font-size: 0.8rem; color: var(--color-muted); line-height: 16px; }
+  .unit-cells { display: flex; flex-wrap: wrap; gap: 2px; }
+  .cell {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--fill);
+  }
+  .cell:hover, .cell:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+  .reviewed::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink, var(--color-text));
+  }
+  .swatch.reviewed { position: relative; }
+
+  /* Review progress */
+  .review-chart { display: grid; grid-template-columns: max-content minmax(8rem, 28rem) max-content; gap: 0.5rem 1rem; align-items: center; font-size: 0.9rem; }
+  .review-track { display: block; height: 8px; border-radius: 999px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); overflow: hidden; }
+  .review-fill { display: block; height: 100%; border-radius: 999px; background: var(--fill); }
+
+  .numbers { margin-block: 2rem; }
+  .numbers summary { cursor: pointer; color: var(--color-link); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .tooltip {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    padding: 0.3rem 0.55rem;
+    border-radius: 4px;
+    background: var(--color-text);
+    color: #fff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  }
+
+  @media (max-width: 40rem) {
+    .group-chart { grid-template-columns: 1fr; gap: 0.15rem; }
+    .group-track { margin-bottom: 0.5rem; }
+    .unit-row { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+  @media (forced-colors: active) {
+    .seg, .cell, .swatch, .review-fill { forced-color-adjust: none; border: 1px solid CanvasText; }
+  }
+</style>
+
+<script>
+  // One shared tooltip for every mark with a data-tip; follows the pointer, and shows on keyboard focus.
+  const root = document.querySelector<HTMLElement>('.viz-root');
+  const tooltip = root?.querySelector<HTMLElement>('.tooltip');
+  if (root && tooltip) {
+    const place = (x: number, y: number) => {
+      const { width, height } = tooltip.getBoundingClientRect();
+      const left = Math.min(Math.max(8, x + 12), window.innerWidth - width - 8);
+      const top = y - height - 12 < 8 ? y + 16 : y - height - 12;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    };
+    const show = (el: HTMLElement) => {
+      tooltip.textContent = el.dataset.tip ?? '';
+      tooltip.hidden = false;
+    };
+    const hide = () => { tooltip.hidden = true; };
+
+    root.addEventListener('pointermove', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]');
+      if (!el) return hide();
+      show(el);
+      place(e.clientX, e.clientY);
+    });
+    root.addEventListener('pointerleave', hide);
+    root.addEventListener('focusin', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]');
+      if (!el) return hide();
+      show(el);
+      const r = el.getBoundingClientRect();
+      place(r.left + r.width / 2, r.top);
+    });
+    root.addEventListener('focusout', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+  }
+</script>
