@@ -49,9 +49,9 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     </div>
   </header>
 
-  <aside class="gutter" aria-label="Decision test">
-    <section class="gutter-box">
-      <h2>Decision test</h2>
+  <aside class="gutter" aria-label="Decision test and specification">
+    <section class="gutter-box" aria-labelledby="test-heading">
+      <h2 id="test-heading">Decision test</h2>
       {d.basis === 'not-applicable' ? (
         <p class="muted">Not a persistence concern, so the <a href={href('decision-test/')}>decision test</a> isn't applied.</p>
       ) : (
@@ -77,6 +77,11 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
       )}
       <p class="muted"><a href={href('decision-test/')}>How the test works</a></p>
     </section>
+
+    <section class="gutter-box" aria-labelledby="spec-heading">
+      <h2 id="spec-heading">FHIR specification</h2>
+      <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
+    </section>
   </aside>
 
   <!-- Every resource page has two tabs: Guidance (the page content) and Model (the R4 structure). -->
@@ -88,7 +93,6 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     <section id="guidance" role="tabpanel" aria-labelledby="tab-guidance" tabindex="0">
     <h2>What it is</h2>
     <p>{info.description}</p>
-    <p><a href={info.url} target="_blank" rel="noopener noreferrer">{d.name} in the FHIR R4 specification<span class="visually-hidden"> (opens in a new window)</span></a></p>
 
     <Content />
 
@@ -252,6 +256,8 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
   .gutter-box th, .gutter-box td { padding: 0.35rem 0.4rem; background: transparent; }
   .gutter-box .result { white-space: nowrap; }
   .gutter-box p { font-size: 0.875rem; margin: 0.5rem 0 0; }
+  .gutter-box h2 + p { margin-top: 0; }
+  .gutter-box + .gutter-box { margin-top: 1rem; }
 
   @media (max-width: 62rem) {
     .resource-layout {
