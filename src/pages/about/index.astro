@@ -1,11 +1,80 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
+import LinkedInIcon from '../../components/LinkedInIcon.astro';
+import { href } from '../../lib/resources';
+import { LINKEDIN_URL, REPO_URL, suggestionHref } from '../../lib/site';
+
+const challengeHref = `${REPO_URL}/issues/new?template=challenge-verdict.yml`;
+
+// Drop a square photo at public/images/richard-kavanagh.jpg and it replaces the initials.
+const photo = 'images/richard-kavanagh.jpg';
+const hasPhoto = existsSync(new URL(`../../../public/${photo}`, import.meta.url));
 ---
 
-<Base title="About">
+<Base title="About" description="Who writes this guidance, and how to contribute to it.">
   <article class="prose">
     <h1>About</h1>
-    <!-- Content to follow. -->
-    <p class="muted">This page is being written.</p>
+    <p>
+      This site gives a verdict for every FHIR R4 resource on whether its data is best persisted in openEHR or in FHIR,
+      with the reasoning behind each one. It is written by one author and is open for anyone to challenge or extend.
+    </p>
+
+    <h2 id="author">The author</h2>
+    <div class="bio">
+      {hasPhoto
+        ? <img class="bio-photo" src={href(photo)} alt="Richard Kavanagh" width="128" height="128" />
+        : <div class="bio-photo bio-initials" aria-hidden="true">RK</div>}
+      <div>
+        <p class="bio-name"><strong>Richard Kavanagh</strong></p>
+        <p>
+          Richard architects healthcare data platforms that enable seamless patient care across borders, working at
+          EY and based in Knaresborough, North Yorkshire. Richard writes regularly about openEHR and FHIR, and about how
+          the two can work together.
+        </p>
+        <p>
+          The verdicts on this site are Richard's own opinion. They are not the position of EY, the openEHR Foundation or HL7.
+        </p>
+        <p>
+          <a class="bio-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn<span class="visually-hidden"> (opens in a new window)</span></a>
+        </p>
+      </div>
+    </div>
+
+    <h2 id="contribute">Contribute</h2>
+    <p>
+      The guidance gets better the more people test it against real systems. If you work with openEHR, FHIR or both,
+      your experience is welcome, whether you agree with a verdict or not. You can:
+    </p>
+    <ul>
+      <li>
+        <a href={challengeHref} target="_blank" rel="noopener noreferrer">challenge a verdict<span class="visually-hidden"> (opens in a new window)</span></a>
+        if you think a resource belongs elsewhere, making the case against the <a href={href('decision-test/')}>decision test</a>;
+      </li>
+      <li>
+        <a href={suggestionHref()} target="_blank" rel="noopener noreferrer">make a suggestion or comment<span class="visually-hidden"> (opens in a new window)</span></a>
+        on anything else, such as a missing binding, an unclear explanation or the proposed reference profile;
+      </li>
+      <li>
+        open a pull request on the
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub repository<span class="visually-hidden"> (opens in a new window)</span></a>
+        with a fix or a reviewed resource page. Every pull request is built and checked automatically.
+      </li>
+    </ul>
+    <p>
+      Contributions are published under the project's licences: CC BY 4.0 for content and MIT for code. See
+      <a href={href('open-source/')}>why this project is open source</a>.
+    </p>
   </article>
 </Base>
+
+<style>
+  .bio { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .bio p { margin-top: 0; }
+  .bio-name { margin-bottom: 0.25rem; font-size: 1.1rem; }
+  .bio-photo { flex: none; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-border); }
+  .bio-link { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .bio-link :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .bio-initials { display: grid; place-items: center; background: var(--color-surface); color: var(--color-muted); font-size: 2.25rem; font-weight: 600; }
+  @media (max-width: 560px) { .bio { flex-direction: column; } }
+</style>
