@@ -13,10 +13,14 @@ const system = 'hospital.example.org';
 // The FHIR profile proposal. Canonical URLs are placeholders until the profile is published.
 const profileUrl = 'https://example.org/fhir/StructureDefinition/openehr-composition-reference';
 const appointmentProfileUrl = 'https://example.org/fhir/StructureDefinition/appointment-openehr';
+const pathExtUrl = 'https://example.org/fhir/StructureDefinition/openehr-path';
+const path = '/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]';
 const UUID = '[0-9a-fA-F-]{36}';
 const inv1 = "identifier.system.endsWith('/id/composition') or identifier.system.endsWith('/id/composition-version')";
 const inv2 = `identifier.system.endsWith('/id/composition') implies identifier.value.matches('^${UUID}/${UUID}$')`;
 const inv3 = `identifier.system.endsWith('/id/composition-version') implies identifier.value.matches('^${UUID}/${UUID}::[^:]+::[0-9]+([.][0-9]+[.][0-9]+)?$')`;
+const inv4 = `extension('${pathExtUrl}').exists() implies identifier.system.endsWith('/id/composition-version')`;
+const inv5 = "value.startsWith('/') and value.contains('ehr:').not()";
 
 const fshProfile = `Profile: OpenEHRCompositionReference
 Parent: Reference
@@ -34,7 +38,8 @@ Description: "A logical reference to a composition persisted in openEHR, by comp
 * identifier.period 0..0
 * identifier.assigner 0..0
 * display MS
-* obeys oehr-1 and oehr-2 and oehr-3
+* extension contains OpenEHRPath named openehrPath 0..1 MS
+* obeys oehr-1 and oehr-2 and oehr-3 and oehr-4
 
 Invariant: oehr-1
 Description: "identifier.system names one of the two forms: .../id/composition or .../id/composition-version"
@@ -49,7 +54,27 @@ Expression: "${inv2}"
 Invariant: oehr-3
 Description: "Exact-version form: value is {ehr_id}/{uid}::{namespace}::{version}"
 Severity: #error
-Expression: "${inv3}"`;
+Expression: "${inv3}"
+
+Invariant: oehr-4
+Description: "A path is only allowed with the exact-version form"
+Severity: #error
+Expression: "${inv4}"`;
+
+const fshExtension = `Extension: OpenEHRPath
+Id: openehr-path
+Title: "openEHR path"
+Description: "The openEHR path to one node inside the referenced composition version, relative to the composition."
+Context: Reference
+* ^url = "${pathExtUrl}"
+* value[x] 1..1
+* value[x] only string
+* obeys oehr-5
+
+Invariant: oehr-5
+Description: "The path is relative to the composition: it starts with / and has no ehr: prefix"
+Severity: #error
+Expression: "${inv5}"`;
 
 const fshAppointment = `Profile: AppointmentOpenEHR
 Parent: Appointment
@@ -91,14 +116,15 @@ Title: "Appointment with openEHR reasons"
         <tr><td><code>identifier.period</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. A composition identifier does not expire; its versions record time.</td></tr>
         <tr><td><code>identifier.assigner</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. The system URI already says who assigned it.</td></tr>
         <tr><td><code>Reference.display</code></td><td class="card">0..1</td><td class="card">0..1 MS</td><td>Unchanged, but systems should show it when present.</td></tr>
+        <tr><td><code>Reference.extension:openehrPath</code></td><td class="card">0..*</td><td class="card"><strong>0..1</strong> MS</td><td>Optional. The path to one node inside the composition (see <a href="#path-extension">the path extension</a>). Only with the exact-version form (invariant oehr-4).</td></tr>
       </tbody>
     </table>
     <p class="muted">MS: Must Support. A system that sends or receives this reference must be able to handle the element.</p>
 
     <h2 id="invariants">Invariants</h2>
     <p>
-      Cardinality cannot check the format of a string, so the profile adds three invariants, written in FHIRPath and
-      evaluated on the Reference:
+      Cardinality cannot check the format of a string, so the profile adds four invariants, written in FHIRPath and
+      evaluated on the Reference. A fifth, on the path extension itself, checks the path's form:
     </p>
     <table>
       <thead><tr><th>Key</th><th>Rule</th><th>Expression</th></tr></thead>
@@ -118,11 +144,22 @@ Title: "Appointment with openEHR reasons"
           <td>For the exact-version form, the value is an <code>ehr_id</code> and a full version identity.</td>
           <td><code>{inv3}</code></td>
         </tr>
+        <tr>
+          <td class="card">oehr-4</td>
+          <td>A path is only allowed with the exact-version form, because a path is only meaningful against one version.</td>
+          <td><code>{inv4}</code></td>
+        </tr>
+        <tr>
+          <td class="card">oehr-5</td>
+          <td>On the extension: the path is relative to the composition, starting with <code>/</code> and with no <code>ehr:</code> prefix.</td>
+          <td><code>{inv5}</code></td>
+        </tr>
       </tbody>
     </table>
     <p class="muted">
       The patterns assume UUIDs for the <code>ehr_id</code> and the composition uid, as almost every openEHR system
-      uses. The version may be one number (<code>2</code>) or a branch (<code>1.2.1</code>).
+      uses. The version may be one number (<code>2</code>) or a branch (<code>1.2.1</code>). No invariant can check that
+      a path resolves to exactly one node: only the openEHR system holding the composition can check that.
     </p>
 
     <h2 id="fsh">The profile in FHIR Shorthand</h2>
@@ -131,6 +168,14 @@ Title: "Appointment with openEHR reasons"
       the profile and its invariants are:
     </p>
     <FshCode code={fshProfile} />
+
+    <h3 id="path-extension">The path extension</h3>
+    <p>
+      The <code>openehr-path</code> extension carries the openEHR path to one node inside the composition, as proposed in
+      <a href={href('bindings/#path')}>pointing inside a composition</a>. It can be placed on any Reference, and the
+      profile allows it at most once:
+    </p>
+    <FshCode code={fshExtension} />
 
     <h2 id="applying">Applying it to a resource</h2>
     <p>
@@ -170,6 +215,28 @@ Title: "Appointment with openEHR reasons"
       A validator checking this instance confirms that <code>reasonReference</code> has no literal
       <code>reference</code>, has a <code>type</code>, and has an identifier whose system and value pass oehr-1 and
       oehr-3. A value missing its version, sent with the <code>composition-version</code> system, would fail oehr-3.
+    </p>
+
+    <h3 id="example-path">With a path</h3>
+    <p>
+      The same reason, pointing at the problem/diagnosis entry inside the composition rather than at the whole
+      composition:
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "extension": [{
+    "url": "${pathExtUrl}",
+    "valueString": "${path}"
+  }],
+  "type": "Condition",
+  "identifier": {
+    "system": "https://openehr.hospital.example.org/id/composition-version",
+    "value": "${ehrId}/${uid}::${system}::2"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [uid, 'part-uid'], ['::', null], [system, 'part-ns'], ['::', null], ['2', 'part-ver']]} highlight={[[path, 'part-path']]} />
+    <p>
+      This passes oehr-4 because the identifier uses the <code>composition-version</code> system, and oehr-5 because the
+      path starts with <code>/</code>. With the <code>composition</code> system (latest version), it would fail oehr-4.
     </p>
 
     <FeedbackBox anchor="constraints" label="Comment on this profile">

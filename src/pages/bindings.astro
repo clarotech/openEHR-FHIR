@@ -11,6 +11,11 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const ehrId = '7d44b88c-4199-4bad-97dc-d78268e01398';
 const uid = '8849182c-82ad-4088-a07f-48ead4180515';
 const system = 'hospital.example.org';
+// Placeholder canonical URL until the extension is published, as for the profile.
+const pathExtUrl = 'https://example.org/fhir/StructureDefinition/openehr-path';
+const path = '/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]';
+const archPaths = 'https://specifications.openehr.org/releases/BASE/latest/architecture_overview.html#_paths';
+const locatableRef = 'https://specifications.openehr.org/releases/BASE/latest/base_types.html#_locatable_ref_class';
 
 const optedOut = resources
   .filter((r) => r.entry.data.no_bindings)
@@ -130,14 +135,113 @@ const optedOut = resources
       matched, so including the <code>ehr_id</code> is preferred.
     </p>
 
+    <FeedbackBox anchor="identifier" />
+
+    <h2 id="path">Proposal: pointing inside a composition</h2>
+    <p>
+      A composition often holds more than one thing. An encounter note can record several problems, a blood pressure
+      and a medication change. A FHIR resource usually stands for one of them, so a reference to the whole composition
+      can be too coarse. This section proposes how to add the <strong>path</strong> to one node inside the composition.
+    </p>
+
+    <h3>What openEHR already provides</h3>
+    <p>
+      openEHR addresses a node inside a composition with a
+      <a href={archPaths} {...ext}>path<span class="visually-hidden"> (opens in a new window)</span></a> in an
+      XPath-like syntax, such as <code>{path}</code>. Its
+      <a href={locatableRef} {...ext}>LOCATABLE_REF<span class="visually-hidden"> (opens in a new window)</span></a>
+      type pairs a version identity with such a path, taken relative to the composition. The proposal carries the same
+      two parts: the Identifier above gives the version identity, and an extension gives the path.
+    </p>
+
+    <h3>The path as an extension on the Reference</h3>
+    <table>
+      <thead><tr><th>Element</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>Reference.extension</code></td>
+          <td>
+            An <code>openehr-path</code> extension (<code>{pathExtUrl}</code>, a placeholder until published), at most
+            once, with a <code>valueString</code>.
+          </td>
+        </tr>
+        <tr>
+          <td><code>valueString</code></td>
+          <td>
+            The openEHR path to the node, relative to the composition: it starts with <code>/</code> and has no
+            <code>ehr:</code> prefix, because the Identifier already carries the <code>ehr_id</code> and version.
+          </td>
+        </tr>
+        <tr>
+          <td><code>Reference.identifier</code></td>
+          <td>Unchanged, but it must use the <strong>exact-version</strong> form (<code>…/id/composition-version</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Putting the path in an extension, not in <code>identifier.value</code>, keeps the Identifier naming the
+      composition. Searches for references to a composition still work, and a system that does not understand the
+      extension can ignore it and still reach the right composition.
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "extension": [{
+    "url": "${pathExtUrl}",
+    "valueString": "${path}"
+  }],
+  "type": "Condition",
+  "identifier": {
+    "system": "https://openehr.hospital.example.org/id/composition-version",
+    "value": "${ehrId}/${uid}::${system}::2"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [uid, 'part-uid'], ['::', null], [system, 'part-ns'], ['::', null], ['2', 'part-ver']]} highlight={[[path, 'part-path']]} />
+    <p class="key-line">
+      <span><span class="key part-ehr"></span><code>ehr_id</code></span>
+      <span><span class="key part-uid"></span>Composition uid</span>
+      <span><span class="key part-ns"></span>Namespace</span>
+      <span><span class="key part-ver"></span>Version</span>
+      <span><span class="key part-path"></span>Path</span>
+    </p>
+
+    <h3>Rules for the path</h3>
+    <ul>
+      <li>
+        <strong>Only with an exact version.</strong> A path is only meaningful against one version: the next version can
+        add, remove or reorder entries. A reference to the latest version cannot carry a path.
+      </li>
+      <li>
+        <strong>It must resolve to exactly one node.</strong> The openEHR specification warns that archetype paths are
+        not guaranteed to identify one item in the data: a composition can hold the same archetype more than once.
+        Use archetype ids and node ids where the archetype allows only one occurrence, and a positional predicate such
+        as <code>/content[2]</code> where it can repeat. If the node carries a <code>uid</code>, that is the most reliable
+        anchor, but most systems leave it empty.
+      </li>
+      <li>
+        <strong>Point at an entry.</strong> Point at an ENTRY, such as an OBSERVATION or EVALUATION, or at most a
+        CLUSTER inside one, not at a single ELEMENT value. One FHIR resource usually corresponds to one entry.
+      </li>
+    </ul>
+
+    <h3>Resolving it</h3>
+    <ol>
+      <li>Resolve the Identifier as above, to retrieve the exact version of the composition.</li>
+      <li>Apply the path to that composition, as openEHR's <code>item_at_path</code> does. If it matches no node, or more than one, treat the reference as broken.</li>
+    </ol>
+
+    <FeedbackBox anchor="path" label="Comment on pointing inside a composition">
+      <p>
+        <strong>How should a path be made unique?</strong> Positional predicates are guaranteed unique but hard to read,
+        and depend on the system keeping the order of entries. Name predicates are readable but may match more than one
+        node. Which would you use, and does this approach fit your systems?
+      </p>
+    </FeedbackBox>
+
     <h2 id="profile">A FHIR profile for the reference</h2>
     <p>
       The rules above can be checked by a validator if they are written as a FHIR profile on the Reference data type.
       See <a href={href('bindings/profile/')}>the openEHR composition reference profile</a> for the proposed constraints,
-      invariants, FHIR Shorthand and a worked example.
+      invariants, FHIR Shorthand and worked examples, including the path extension.
     </p>
-
-    <FeedbackBox anchor="identifier" />
 
     <h2 id="tag">The tag</h2>
     <p>
@@ -182,6 +286,7 @@ const optedOut = resources
   .part-uid { color: #1a4a8f; }
   .part-ns { color: #9a3412; }
   .part-ver { color: #135c2a; }
+  .part-path { color: #a3246b; }
   pre .part-ehr, pre .part-uid, pre .part-ns, pre .part-ver { font-weight: 700; }
   .key-line { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; margin-top: -0.4rem; }
   .key {

@@ -6,14 +6,16 @@
  * can be shown in coloured segments (for example an openEHR identifier split into ehr_id, uid, namespace
  * and version): pass `segments` as [text, class] pairs; a string whose content equals their joined text
  * is drawn segment by segment. Use class null for a plain separator.
+ * To colour other string values whole (for example an openEHR path), pass `highlight` as [text, class] pairs.
  */
 import { numberLines } from '../lib/code';
 
 interface Props {
   code: string;
   segments?: [string, string | null][];
+  highlight?: [string, string][];
 }
-const { code, segments } = Astro.props;
+const { code, segments, highlight = [] } = Astro.props;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const span = (cls: string, text: string) => `<span class="${cls}">${esc(text)}</span>`;
@@ -25,6 +27,8 @@ const renderString = (raw: string, isKey: boolean) => {
     const body = segments.map(([t, cls]) => (cls ? span(`seg ${cls}`, t) : esc(t))).join('');
     return `<span class="j-str">"${body}"</span>`;
   }
+  const whole = !isKey && highlight.find(([t]) => t === inner);
+  if (whole) return `<span class="j-str">"${span(`seg ${whole[1]}`, inner)}"</span>`;
   return span(isKey ? 'j-key' : 'j-str', raw);
 };
 
@@ -58,4 +62,5 @@ html += esc(code.slice(last));
   .json-code :global(.part-uid) { color: #1a4a8f; }
   .json-code :global(.part-ns) { color: #9a3412; }
   .json-code :global(.part-ver) { color: #135c2a; }
+  .json-code :global(.part-path) { color: #a3246b; }
 </style>
