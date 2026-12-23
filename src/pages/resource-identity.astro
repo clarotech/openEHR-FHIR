@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import JsonCode from '../components/JsonCode.astro';
+import { href } from '../lib/resources';
+
+const R4 = 'https://hl7.org/fhir/R4';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<Base title="Resource identity" description="How FHIR identifies data: logical ids, server base URLs, optional versions, business identifiers, and how to reference them.">
+  <article class="prose">
+    <h1>Resource identity</h1>
+    <p class="muted">How FHIR identifies its data. For the openEHR side, see <a href={href('composition-identity/')}>Composition identity</a>.</p>
+    <p>
+      Data persisted in openEHR can point at data persisted in FHIR, such as the Practitioner who recorded an entry or
+      the Location where it happened, and FHIR resources point at each other all the time. This page explains what a
+      FHIR resource's identity is made of, and how far a reference to one can be pinned down.
+    </p>
+
+    <h2 id="logical-id">Resources have a logical id</h2>
+    <p>
+      Every stored resource has a <a href={`${R4}/resource.html#id`} {...ext}>logical id<span class="visually-hidden"> (opens in a new window)</span></a>
+      in <code>Resource.id</code>, usually assigned by the server that holds it. It is up to 64 letters, digits,
+      hyphens and full stops. The id is only unique <strong>for that resource type, on that server</strong>:
+      <code>Patient/123</code> on one server and <code>Patient/123</code> on another are unrelated. When a resource is
+      copied to another server it is normally given a new id there.
+    </p>
+
+    <h2 id="no-patient-id">Reading a resource needs no patient id</h2>
+    <p>
+      A FHIR resource is read by its type and id alone. Nothing about the patient is part of the address:
+    </p>
+    <pre><code>{'GET [base]/Observation/{id}'}</code></pre>
+    <p>
+      FHIR has no container like openEHR's EHR that every resource sits inside. A resource is linked to its patient by
+      its own references, such as <code>Observation.subject</code>, which are part of its content, not its identity.
+      Patient-based URLs such as <code>Patient/123/Observation</code> do exist, but they are searches across the
+      patient's data, not a way of reading one resource.
+    </p>
+    <p>
+      openEHR is different. A composition sits inside one patient's EHR, and the
+      <a href="https://specifications.openehr.org/releases/ITS-REST/latest/ehr.html" {...ext}>openEHR REST API<span class="visually-hidden"> (opens in a new window)</span></a>
+      addresses it through that EHR, so the <code>ehr_id</code> is needed to read it:
+    </p>
+    <pre><code>{'GET /ehr/{ehr_id}/composition/{composition uid, or full version identity}'}</code></pre>
+    <p>
+      This matters for references between the two:
+    </p>
+    <ul>
+      <li>
+        <strong>openEHR pointing at FHIR</strong> needs only the resource's URL.
+      </li>
+      <li>
+        <strong>FHIR pointing at openEHR</strong> needs the <code>ehr_id</code> as well as the composition's
+        identifier. A FHIR system usually knows the patient by a FHIR Patient id or a business identifier, not by
+        <code>ehr_id</code>, so it must either store the <code>ehr_id</code> with the reference or look it up from the
+        patient's identifier first. See <a href={href('composition-identity/#ehr')}>Compositions belong to an EHR</a>.
+      </li>
+    </ul>
+
+    <h2 id="url">The full identity is a URL</h2>
+    <p>Because the id is local to a server, the identity that is unique everywhere is the resource's absolute URL:</p>
+    <pre><code><span class="part-base">https://fhir.hospital.example.org/r4</span>/<span class="part-type">Observation</span>/<span class="part-id">123</span>/_history/<span class="part-ver">2</span></code></pre>
+    <table>
+      <thead><tr><th>Part</th><th>Example</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="key part-base"></span>Server base URL</td>
+          <td><code>https://fhir.hospital.example.org/r4</code></td>
+          <td>The server that holds the resource. It plays the part of openEHR's namespace: it makes the id unique, and tells a reader where to ask.</td>
+        </tr>
+        <tr>
+          <td><span class="key part-type"></span>Resource type</td>
+          <td><code>Observation</code></td>
+          <td>Part of the identity: the id is only unique within its type.</td>
+        </tr>
+        <tr>
+          <td><span class="key part-id"></span>Logical id</td>
+          <td><code>123</code></td>
+          <td>Identifies the resource across all its versions, on that server.</td>
+        </tr>
+        <tr>
+          <td><span class="key part-ver"></span>Version <span class="muted">(optional)</span></td>
+          <td><code>_history/2</code></td>
+          <td>One version of the resource, from <code>meta.versionId</code>. Only present if the server keeps versions.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      In a Bundle, each entry's <code>fullUrl</code> carries this absolute URL. A resource that has not yet been stored
+      on a server, such as one inside a transaction, is given a temporary <code>urn:uuid:</code> identity instead.
+    </p>
+
+    <h2 id="versions">Versions are optional</h2>
+    <p>
+      In FHIR the version is <strong>optional</strong>. <a href={`${R4}/resource.html#Meta`} {...ext}><code>meta.versionId</code><span class="visually-hidden"> (opens in a new window)</span></a>
+      has cardinality 0..1, and changes each time the resource's content changes. The R4 specification says servers
+      <em>should</em> support versions, but some are unable to. A server says what it does for each resource type in
+      its CapabilityStatement; <code>no-version</code> means it keeps no versions at all.
+    </p>
+    <p>
+      Where versions are kept, a past version can be read at its <code>_history</code> URL. Where they are not, an
+      update overwrites the resource and the earlier content is gone. This is the main difference from openEHR, where
+      every composition is always versioned (see <a href={href('composition-identity/#versions-vs-fhir')}>Mandatory in openEHR, optional in FHIR</a>).
+    </p>
+
+    <h2 id="business-identifiers">Business identifiers are not the resource identity</h2>
+    <p>
+      Many resources also have an <code>identifier</code> element: a list of <strong>business identifiers</strong>,
+      each a <code>system</code> and a <code>value</code>, such as a hospital number, an NHS number or an order number.
+      These identify the real-world thing, not the resource. The same patient can have the same NHS number on several
+      servers, each holding its own Patient resource with its own logical id.
+    </p>
+    <JsonCode code={`"identifier": [{
+  "system": "https://fhir.nhs.uk/Id/nhs-number",
+  "value": "9000000009"
+}]`} />
+
+    <h2 id="referencing">Ways to reference a resource</h2>
+    <p>
+      A FHIR <a href={`${R4}/references.html`} {...ext}>Reference<span class="visually-hidden"> (opens in a new window)</span></a>
+      can identify its target in several ways, from loosest to most exact:
+    </p>
+    <table class="compare">
+      <thead><tr><th>Form</th><th>Example</th><th>Resolves to</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Business identifier</th>
+          <td><code>identifier: {'{'}system, value{'}'}</code></td>
+          <td>Whatever resource carries that identifier, wherever it is. Needs a search to find.</td>
+        </tr>
+        <tr>
+          <th scope="row">Relative reference</th>
+          <td><code>Observation/123</code></td>
+          <td>The latest version, on the same server as the referring resource.</td>
+        </tr>
+        <tr>
+          <th scope="row">Absolute reference</th>
+          <td><code>https://…/Observation/123</code></td>
+          <td>The latest version, on a named server.</td>
+        </tr>
+        <tr>
+          <th scope="row">Version-specific reference</th>
+          <td><code>https://…/Observation/123/_history/2</code></td>
+          <td>Exactly one version, if the server keeps versions.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Definition resources, such as ValueSet, CodeSystem and StructureDefinition, are usually referenced differently:
+      by their <strong>canonical URL</strong>, optionally followed by a version
+      (<code>http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1</code>). A canonical URL names the definition,
+      not a copy of it on a particular server.
+    </p>
+
+    <h2 id="compared">Compared with openEHR</h2>
+    <table class="compare">
+      <thead><tr><th></th><th>openEHR composition</th><th>FHIR resource</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Identifier of the item</th><td>Composition uid (a UUID)</td><td>Type and logical id</td></tr>
+        <tr><th scope="row">Unique across systems</th><td>Yes, being a UUID</td><td>Only with the server base URL</td></tr>
+        <tr><th scope="row">Where it was created</th><td>Namespace (creating system id), in the version identity</td><td>Server base URL, in the absolute URL</td></tr>
+        <tr><th scope="row">Version</th><td>Mandatory</td><td>Optional; depends on the server</td></tr>
+        <tr><th scope="row">Needed to read it</th><td><code>ehr_id</code> and composition identifier</td><td>Type and logical id (on its server)</td></tr>
+        <tr><th scope="row">Belongs to a patient by</th><td>Its EHR (<code>ehr_id</code>)</td><td>Its own references, such as <code>subject</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="recommendation">Which to use</h2>
+    <p>
+      <strong>Store the absolute URL, version-specific where the server keeps versions.</strong> As with openEHR, the
+      exact form can always be shortened (drop <code>_history</code> to get the latest version), but the short form can
+      never be turned back into the version that was referenced. Where the server keeps no versions, the reference can
+      only ever mean "the current state", and anything that needs a fixed record should copy what it relied on.
+    </p>
+    <p class="muted">
+      This is a suggestion, like all the linkage guidance on this site.
+    </p>
+  </article>
+</Base>
+
+<style>
+  pre {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; }
+  .part-base { color: #9a3412; }
+  .part-type { color: #6b3fa0; }
+  .part-id { color: #1a4a8f; }
+  .part-ver { color: #135c2a; }
+  pre .part-base, pre .part-type, pre .part-id, pre .part-ver { font-weight: 700; }
+  .key {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.45rem;
+    border-radius: 2px;
+    background: currentColor;
+    vertical-align: baseline;
+  }
+  .compare th[scope='row'] { width: 14rem; }
+</style>

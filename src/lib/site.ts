@@ -40,7 +40,7 @@ export function menu(): MenuItem[] {
     { label: 'Home', href: href(''), match: [''] },
     {
       label: 'Guidance',
-      match: ['decision-test/', 'verdicts/'],
+      match: ['decision-test/', 'verdicts/', 'bindings/', 'composition-identity/', 'resource-identity/'],
       items: [
         { label: 'The decision test', href: href('decision-test/') },
         { label: 'The definition rule', href: href('decision-test/#definition-rule') },
@@ -48,7 +48,11 @@ export function menu(): MenuItem[] {
         'divider',
         { label: 'Verdicts explained', href: href('verdicts/') },
         { label: 'Split verdicts', href: href('verdicts/#split') },
-        { label: BINDING_LABEL, href: href('verdicts/#bindings') },
+        { label: BINDING_LABEL, href: href('bindings/') },
+        { label: 'openEHR reference profile', href: href('bindings/profile/') },
+        'divider',
+        { label: 'Composition identity (openEHR)', href: href('composition-identity/') },
+        { label: 'Resource identity (FHIR)', href: href('resource-identity/') },
       ],
     },
     {
@@ -74,12 +78,12 @@ export function menu(): MenuItem[] {
     },
     {
       label: 'Project',
-      match: [],
+      match: ['open-source/'],
       items: [
-        { label: 'GitHub repository', href: REPO_URL, external: true },
+        { label: 'GitHub repository', href: href('open-source/') },
         { label: 'Make a suggestion or comment', href: suggestionHref(), external: true },
         { label: 'Challenge a verdict', href: `${REPO_URL}/issues/new?template=challenge-verdict.yml`, external: true },
-        { label: 'Licence (CC BY 4.0)', href: 'https://creativecommons.org/licenses/by/4.0/', external: true },
+
       ],
     },
     {

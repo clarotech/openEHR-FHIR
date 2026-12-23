@@ -61,17 +61,8 @@ import { BINDING_LABEL } from '../lib/bindings';
 
     <h2 id="bindings">Tag: {BINDING_LABEL}</h2>
     <p>
-      A resource persisted in FHIR can still point at data persisted in openEHR. For example, an
-      <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
-      and Conditions live in openEHR. Each such reference needs a <strong>binding</strong>: a way to resolve the
-      reference to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
-      identifiers.
-    </p>
-    <p>
-      Resources with a FHIR or Split verdict are tagged <BindingBadge /> when at least
-      one of their Reference or canonical elements names a resource with an openEHR verdict as a possible target, or
-      accepts <em>any</em> resource type and so can point at openEHR data. The tag is worked out from the R4 definitions
-      and the current verdicts, so it updates when a verdict changes.
+      Resources with a FHIR or Split verdict can carry the <BindingBadge /> tag when they reference data persisted in
+      openEHR. See <a href={href('bindings/')}>{BINDING_LABEL}</a> for what that means and how to reference openEHR data from FHIR.
     </p>
 
     <h2 id="test-results">Test results on each page</h2>

@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, resourceHref } from '../lib/resources';
+import { BINDING_LABEL } from '../lib/bindings';
+
+const RM_EHR = 'https://specifications.openehr.org/releases/RM/latest/ehr.html';
+const RM_CHANGE_CONTROL = 'https://specifications.openehr.org/releases/RM/latest/common.html#_change_control_package';
+const REST_EHR = 'https://specifications.openehr.org/releases/ITS-REST/latest/ehr.html';
+
+const uid = '8849182c-82ad-4088-a07f-48ead4180515';
+const system = 'hospital.example.org';
+---
+
+<Base title="Composition identity" description="How openEHR identifies clinical data: compositions, the EHR they belong to, their versions, and how to reference them.">
+  <article class="prose">
+    <h1>Composition identity</h1>
+    <p class="muted">How openEHR identifies its data. For the FHIR side, see <a href={href('resource-identity/')}>Resource identity</a>.</p>
+    <p>
+      When data persisted in FHIR points at data persisted in openEHR (see
+      <a href={href('bindings/')}>{BINDING_LABEL}</a>), the reference has to carry an openEHR identifier. This
+      page explains what openEHR identifies, and the choice between referencing a composition by its
+      <strong>uid alone</strong> or by its <strong>full version identity</strong>.
+    </p>
+
+    <h2 id="compositions">Entries live in compositions</h2>
+    <p>
+      openEHR stores clinical data as <strong>compositions</strong>. A composition is the unit that is committed to the
+      record: an encounter note, a laboratory result, a medication order, a problem list update. Each one is built from
+      an openEHR template. The clinical statements inside it (observations, evaluations, instructions, actions) are
+      called <em>entries</em>, and they only exist as part of their composition.
+    </p>
+    <p>
+      So when a FHIR resource refers to a Condition, an Observation or a MedicationRequest held in openEHR, it is really
+      referring to a composition, or to an entry at a path inside one.
+    </p>
+
+    <h2 id="ehr">Compositions belong to an EHR</h2>
+    <p>
+      Each patient has one <strong>EHR</strong>, identified by an <code>ehr_id</code> (a UUID). Every composition
+      belongs to exactly one EHR. The patient's demographic identity is kept outside the EHR and linked to it, so the
+      <code>ehr_id</code> is not a patient identifier such as an NHS or MRN number.
+    </p>
+    <p>
+      The <a href={REST_EHR} target="_blank" rel="noopener noreferrer">openEHR REST API<span class="visually-hidden"> (opens in a new window)</span></a>
+      addresses compositions within their EHR, so a reference needs the <code>ehr_id</code> as well as the
+      composition's own identifier:
+    </p>
+    <pre><code>{'GET /ehr/{ehr_id}/composition/{composition uid, or full version identity}'}</code></pre>
+
+    <h2 id="versions">Compositions are versioned</h2>
+    <p>
+      A composition is never overwritten. A correction or update is committed as a new <strong>version</strong>, and the
+      earlier versions are kept, each with an audit of who committed it, when, and why. Even a deletion is a new version
+      that marks the composition as deleted. This is what makes the record
+      <a href={RM_CHANGE_CONTROL} target="_blank" rel="noopener noreferrer">medico-legally sound<span class="visually-hidden"> (opens in a new window)</span></a>.
+    </p>
+    <p>All the versions of one composition share an identifier, and each version also has its own. A version's identifier has three parts:</p>
+    <pre><code><span class="part-uid">{uid}</span>::<span class="part-ns">{system}</span>::<span class="part-ver">2</span></code></pre>
+    <table>
+      <thead><tr><th>Part</th><th>Example</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="key part-uid"></span>Composition uid</td>
+          <td><code>{uid}</code></td>
+          <td>Identifies the composition across all its versions (in the specification, the <em>versioned object uid</em>). It never changes.</td>
+        </tr>
+        <tr>
+          <td><span class="key part-ns"></span>Namespace</td>
+          <td><code>{system}</code></td>
+          <td>The system that created this version (the <em>creating system id</em>). It makes the identifier unique across organisations, and tells a reader which system to ask.</td>
+        </tr>
+        <tr>
+          <td><span class="key part-ver"></span>Version</td>
+          <td><code>2</code></td>
+          <td>Which version this is: 1 for the first commit, 2 for the first update, and so on.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 id="versions-vs-fhir">Mandatory in openEHR, optional in FHIR</h3>
+    <p>
+      In openEHR the version is <strong>mandatory</strong>. Every committed composition is stored as a version, and
+      that version's identifier (1..1 in the specification) always includes the version number. There is no such thing
+      as an unversioned composition.
+    </p>
+    <p>
+      In FHIR the version is <strong>optional</strong>. A resource's
+      <a href="https://hl7.org/fhir/R4/resource.html#Meta" target="_blank" rel="noopener noreferrer"><code>meta.versionId</code><span class="visually-hidden"> (opens in a new window)</span></a>
+      has cardinality 0..1.
+      The R4 specification says servers <em>should</em> support versions, but some are unable to, and a server can
+      declare <code>no-version</code> for a resource type in its CapabilityStatement. References are optional too: a
+      FHIR reference may point at a specific version (<code>Observation/123/_history/2</code>) or not
+      (<code>Observation/123</code>).
+    </p>
+    <p>
+      So an openEHR reference can always be pinned to an exact version. Whether a FHIR reference can be pinned depends
+      on the server. See <a href={href('resource-identity/')}>Resource identity</a> for how FHIR identifies its data.
+    </p>
+
+    <h2 id="referencing">Two ways to reference a composition</h2>
+
+    <h3>By composition uid alone</h3>
+    <pre><code>{uid}</code></pre>
+    <p>
+      This means "this composition, whatever its current state". The REST API returns the <strong>latest version</strong>.
+      If the composition is corrected after the reference is made, the reference now resolves to the corrected content,
+      and nothing records what the referring system saw at the time. The uid on its own also says nothing about which
+      system holds the data.
+    </p>
+
+    <h3>By full version identity</h3>
+    <pre><code>{uid}::{system}::2</code></pre>
+    <p>
+      This means "exactly this version, created on this system". It always resolves to the same, unchangeable content,
+      however many times the composition is updated afterwards. A reader can still find out whether a newer version
+      exists, because the first part is the composition uid.
+    </p>
+
+    <table class="compare">
+      <thead><tr><th></th><th>Composition uid alone</th><th>Full version identity</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Resolves to</th><td>The latest version</td><td>One specific version</td></tr>
+        <tr><th scope="row">Content can change later</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Says which system created it</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Can derive the other form</th><td>No</td><td>Yes: take the first part</td></tr>
+        <tr><th scope="row">Suits</th><td>Following a living item, such as an ongoing problem</td><td>Recording what a decision, claim or audit was based on</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="recommendation">Which to use</h2>
+    <p>
+      <strong>Store the full version identity, together with the <code>ehr_id</code>.</strong> The full identity can
+      always be shortened to the composition uid when a system wants the latest version, but the uid alone can never be
+      turned back into the version that was actually referenced.
+    </p>
+    <p>
+      For example, an <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> may point at
+      a Condition held in openEHR. A scheduling screen will usually want the patient's current view of that problem, so
+      it resolves the reference by its composition uid. An audit of why the appointment was booked needs the version
+      that was current at booking, which only the full identity can give.
+    </p>
+    <p class="muted">
+      This is a suggestion, like all the linkage guidance on this site. The structure of identifiers is defined by the
+      openEHR <a href={RM_EHR} target="_blank" rel="noopener noreferrer">EHR Information Model<span class="visually-hidden"> (opens in a new window)</span></a>
+      and <a href={RM_CHANGE_CONTROL} target="_blank" rel="noopener noreferrer">change control<span class="visually-hidden"> (opens in a new window)</span></a>
+      specifications.
+    </p>
+  </article>
+</Base>
+
+<style>
+  pre {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; }
+  .part-uid { color: #1a4a8f; }
+  .part-ns { color: #9a3412; }
+  .part-ver { color: #135c2a; }
+  pre .part-uid, pre .part-ns, pre .part-ver { font-weight: 700; }
+  .key {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.45rem;
+    border-radius: 2px;
+    background: currentColor;
+    vertical-align: baseline;
+  }
+  h3 { margin-bottom: 0.25rem; font-size: 1.05rem; }
+  .compare th[scope='row'] { width: 16rem; }
+  .compare td { width: 40%; }
+</style>

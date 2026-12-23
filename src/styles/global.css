@@ -60,7 +60,8 @@ a { color: var(--color-link); }
 code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-surface); padding: 0.05em 0.3em; border-radius: 3px; }
 
 .container { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--space); }
-.prose { max-width: 48rem; }
+/* Text pages use the full content width, the same as the resource index. */
+.prose { max-width: none; }
 
 main.container { padding-block: 1.5rem 3rem; }
 

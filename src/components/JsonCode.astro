@@ -1,0 +1,67 @@
+---
+/**
+ * A JSON example with syntax highlighting, done at build time with no dependencies.
+ *
+ * Keys, strings, numbers, literals and punctuation each get a token class. Optionally, one string value
+ * can be shown in coloured segments (for example an openEHR identifier split into ehr_id, uid, namespace
+ * and version): pass `segments` as [text, class] pairs; a string whose content equals their joined text
+ * is drawn segment by segment. Use class null for a plain separator.
+ */
+interface Props {
+  code: string;
+  segments?: [string, string | null][];
+}
+const { code, segments } = Astro.props;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const span = (cls: string, text: string) => `<span class="${cls}">${esc(text)}</span>`;
+const segmentText = segments?.map(([t]) => t).join('');
+
+const renderString = (raw: string, isKey: boolean) => {
+  const inner = raw.slice(1, -1);
+  if (!isKey && segments && inner === segmentText) {
+    const body = segments.map(([t, cls]) => (cls ? span(`seg ${cls}`, t) : esc(t))).join('');
+    return `<span class="j-str">"${body}"</span>`;
+  }
+  return span(isKey ? 'j-key' : 'j-str', raw);
+};
+
+// Strings (with escapes), numbers, literals, punctuation; anything else (whitespace) passes through.
+const token = /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b|([{}[\],:])/g;
+let html = '';
+let last = 0;
+for (const m of code.matchAll(token)) {
+  html += esc(code.slice(last, m.index));
+  const [, str, colon, num, lit, punct] = m;
+  if (str) html += renderString(str, Boolean(colon)) + (colon ? span('j-punct', colon) : '');
+  else if (num) html += span('j-num', num);
+  else if (lit) html += span('j-lit', lit);
+  else if (punct) html += span('j-punct', punct);
+  last = m.index! + m[0].length;
+}
+html += esc(code.slice(last));
+---
+
+<pre class="json-code"><code set:html={html} /></pre>
+
+<style>
+  .json-code {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    overflow-x: auto;
+  }
+  .json-code code { background: none; padding: 0; }
+  .json-code :global(.j-key) { color: #0550ae; }
+  .json-code :global(.j-str) { color: #116329; }
+  .json-code :global(.j-num) { color: #0550ae; }
+  .json-code :global(.j-lit) { color: #cf222e; }
+  .json-code :global(.j-punct) { color: #57606a; }
+  /* Identifier segments: bold, in the same hues as the identifier keys on the identity pages */
+  .json-code :global(.seg) { font-weight: 700; }
+  .json-code :global(.part-ehr) { color: #6b3fa0; }
+  .json-code :global(.part-uid) { color: #1a4a8f; }
+  .json-code :global(.part-ns) { color: #9a3412; }
+  .json-code :global(.part-ver) { color: #135c2a; }
+</style>

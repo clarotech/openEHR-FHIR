@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import JsonCode from '../../components/JsonCode.astro';
+import FeedbackBox from '../../components/FeedbackBox.astro';
+import { href } from '../../lib/resources';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const ehrId = '7d44b88c-4199-4bad-97dc-d78268e01398';
+const uid = '8849182c-82ad-4088-a07f-48ead4180515';
+const system = 'hospital.example.org';
+
+// The FHIR profile proposal. Canonical URLs are placeholders until the profile is published.
+const profileUrl = 'https://example.org/fhir/StructureDefinition/openehr-composition-reference';
+const appointmentProfileUrl = 'https://example.org/fhir/StructureDefinition/appointment-openehr';
+const UUID = '[0-9a-fA-F-]{36}';
+const inv1 = "identifier.system.endsWith('/id/composition') or identifier.system.endsWith('/id/composition-version')";
+const inv2 = `identifier.system.endsWith('/id/composition') implies identifier.value.matches('^${UUID}/${UUID}$')`;
+const inv3 = `identifier.system.endsWith('/id/composition-version') implies identifier.value.matches('^${UUID}/${UUID}::[^:]+::[0-9]+([.][0-9]+[.][0-9]+)?$')`;
+
+const fshProfile = `Profile: OpenEHRCompositionReference
+Parent: Reference
+Id: openehr-composition-reference
+Title: "openEHR composition reference"
+Description: "A logical reference to a composition persisted in openEHR, by composition uid (latest version) or by full version identity (one exact version)."
+* ^url = "${profileUrl}"
+* reference 0..0
+* type 1..1 MS
+* identifier 1..1 MS
+* identifier.use 0..0
+* identifier.type 0..0
+* identifier.system 1..1 MS
+* identifier.value 1..1 MS
+* identifier.period 0..0
+* identifier.assigner 0..0
+* display MS
+* obeys oehr-1 and oehr-2 and oehr-3
+
+Invariant: oehr-1
+Description: "identifier.system names one of the two forms: .../id/composition or .../id/composition-version"
+Severity: #error
+Expression: "${inv1}"
+
+Invariant: oehr-2
+Description: "Latest-version form: value is {ehr_id}/{composition uid}"
+Severity: #error
+Expression: "${inv2}"
+
+Invariant: oehr-3
+Description: "Exact-version form: value is {ehr_id}/{uid}::{namespace}::{version}"
+Severity: #error
+Expression: "${inv3}"`;
+
+const fshAppointment = `Profile: AppointmentOpenEHR
+Parent: Appointment
+Id: appointment-openehr
+Title: "Appointment with openEHR reasons"
+* ^url = "${appointmentProfileUrl}"
+* reasonReference ^type[0].profile[0] = Canonical(OpenEHRCompositionReference)`;
+---
+
+<Base title="openEHR composition reference profile" description="A proposed FHIR R4 profile on the Reference data type for referencing openEHR compositions.">
+  <article class="prose">
+    <h1>Proposal: openEHR composition reference profile</h1>
+    <p class="muted">
+      Part of <a href={href('bindings/')}>FHIR→openEHR bindings</a>. This is a suggestion, not part of the FHIR or
+      openEHR specifications.
+    </p>
+    <p>
+      The rules in the <a href={href('bindings/#identifier')}>Identifier proposal</a> can be written down as a FHIR <strong>profile on the Reference data type</strong>, so that
+      validators can check them. The profile, <code>OpenEHRCompositionReference</code>, describes a Reference that
+      points at an openEHR composition. It is not tied to any one resource: a resource profile applies it to each element
+      that can point at openEHR data, such as <code>Appointment.reasonReference</code>.
+    </p>
+    <p class="muted">
+      The canonical URL used below (<code>{profileUrl}</code>) is a placeholder until the profile is published.
+    </p>
+
+    <h2 id="constraints">Constraints</h2>
+    <p>Starting from the base R4 Reference, the profile makes these changes:</p>
+    <table>
+      <thead><tr><th>Element</th><th class="card">Base</th><th class="card">Profile</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>Reference.reference</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. The target is not a FHIR resource, so there is no literal URL to give.</td></tr>
+        <tr><td><code>Reference.type</code></td><td class="card">0..1</td><td class="card"><strong>1..1</strong> MS</td><td>Required. It is the only thing that says what kind of data the composition holds.</td></tr>
+        <tr><td><code>Reference.identifier</code></td><td class="card">0..1</td><td class="card"><strong>1..1</strong> MS</td><td>Required. It carries the openEHR identifiers.</td></tr>
+        <tr><td><code>identifier.use</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited, to keep one meaning per form.</td></tr>
+        <tr><td><code>identifier.type</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. The form is given by the system, not by a type code.</td></tr>
+        <tr><td><code>identifier.system</code></td><td class="card">0..1</td><td class="card"><strong>1..1</strong> MS</td><td>Required. Names the openEHR system and the form (invariant oehr-1).</td></tr>
+        <tr><td><code>identifier.value</code></td><td class="card">0..1</td><td class="card"><strong>1..1</strong> MS</td><td>Required. <code>{'{ehr_id}/{composition identifier}'}</code> (invariants oehr-2 and oehr-3).</td></tr>
+        <tr><td><code>identifier.period</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. A composition identifier does not expire; its versions record time.</td></tr>
+        <tr><td><code>identifier.assigner</code></td><td class="card">0..1</td><td class="card"><strong>0..0</strong></td><td>Prohibited. The system URI already says who assigned it.</td></tr>
+        <tr><td><code>Reference.display</code></td><td class="card">0..1</td><td class="card">0..1 MS</td><td>Unchanged, but systems should show it when present.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">MS: Must Support. A system that sends or receives this reference must be able to handle the element.</p>
+
+    <h2 id="invariants">Invariants</h2>
+    <p>
+      Cardinality cannot check the format of a string, so the profile adds three invariants, written in FHIRPath and
+      evaluated on the Reference:
+    </p>
+    <table>
+      <thead><tr><th>Key</th><th>Rule</th><th>Expression</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="card">oehr-1</td>
+          <td>The system names one of the two forms.</td>
+          <td><code>{inv1}</code></td>
+        </tr>
+        <tr>
+          <td class="card">oehr-2</td>
+          <td>For the latest-version form, the value is an <code>ehr_id</code> and a composition uid.</td>
+          <td><code>{inv2}</code></td>
+        </tr>
+        <tr>
+          <td class="card">oehr-3</td>
+          <td>For the exact-version form, the value is an <code>ehr_id</code> and a full version identity.</td>
+          <td><code>{inv3}</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      The patterns assume UUIDs for the <code>ehr_id</code> and the composition uid, as almost every openEHR system
+      uses. The version may be one number (<code>2</code>) or a branch (<code>1.2.1</code>).
+    </p>
+
+    <h2 id="fsh">The profile in FHIR Shorthand</h2>
+    <p>
+      Written in <a href="https://hl7.org/fhir/uv/shorthand/" {...ext}>FHIR Shorthand (FSH)<span class="visually-hidden"> (opens in a new window)</span></a>,
+      the profile and its invariants are:
+    </p>
+    <pre><code>{fshProfile}</code></pre>
+
+    <h2 id="applying">Applying it to a resource</h2>
+    <p>
+      A resource profile names the data-type profile on each element that can point at openEHR data. The Reference's
+      target types stay as they are, and <code>Reference.type</code> says which one is meant. For an Appointment:
+    </p>
+    <pre><code>{fshAppointment}</code></pre>
+
+    <h2 id="example">Example</h2>
+    <p>
+      An Appointment booked for a problem held in openEHR, referencing the exact version of the problem's composition
+      that was current at booking. The <code>reasonReference</code> conforms to <code>OpenEHRCompositionReference</code>:
+    </p>
+    <JsonCode code={`{
+  "resourceType": "Appointment",
+  "id": "example-openehr-reason",
+  "meta": {
+    "profile": [ "${appointmentProfileUrl}" ]
+  },
+  "status": "booked",
+  "start": "2027-01-14T09:30:00Z",
+  "end": "2027-01-14T09:50:00Z",
+  "participant": [{
+    "actor": { "reference": "Patient/example" },
+    "status": "accepted"
+  }],
+  "reasonReference": [{
+    "type": "Condition",
+    "identifier": {
+      "system": "https://openehr.hospital.example.org/id/composition-version",
+      "value": "${ehrId}/${uid}::${system}::2"
+    },
+    "display": "Type 2 diabetes mellitus"
+  }]
+}`} segments={[[ehrId, 'part-ehr'], ['/', null], [uid, 'part-uid'], ['::', null], [system, 'part-ns'], ['::', null], ['2', 'part-ver']]} />
+    <p>
+      A validator checking this instance confirms that <code>reasonReference</code> has no literal
+      <code>reference</code>, has a <code>type</code>, and has an identifier whose system and value pass oehr-1 and
+      oehr-3. A value missing its version, sent with the <code>composition-version</code> system, would fail oehr-3.
+    </p>
+
+    <FeedbackBox anchor="constraints" label="Comment on this profile">
+      <p>
+        <strong>Your feedback is wanted.</strong> This profile is a starting point, not a settled answer. Would you
+        constrain the Reference differently, or can you see a problem with these rules? Please share it.
+      </p>
+    </FeedbackBox>
+  </article>
+</Base>
+
+<style>
+  pre {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; }
+  h2 + p { margin-top: 0; }
+  .card { white-space: nowrap; }
+  td code { overflow-wrap: anywhere; }
+  .part-ehr { color: #6b3fa0; }
+  .part-uid { color: #1a4a8f; }
+  .part-ns { color: #9a3412; }
+  .part-ver { color: #135c2a; }
+  pre .part-ehr, pre .part-uid, pre .part-ns, pre .part-ver { font-weight: 700; }
+</style>

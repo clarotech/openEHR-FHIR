@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import JsonCode from '../components/JsonCode.astro';
+import BindingBadge from '../components/BindingBadge.astro';
+import { getResources, resourceHref, href } from '../lib/resources';
+import { BINDING_LABEL } from '../lib/bindings';
+import FeedbackBox from '../components/FeedbackBox.astro';
+
+const resources = await getResources();
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const ehrId = '7d44b88c-4199-4bad-97dc-d78268e01398';
+const uid = '8849182c-82ad-4088-a07f-48ead4180515';
+const system = 'hospital.example.org';
+
+const optedOut = resources
+  .filter((r) => r.entry.data.no_bindings)
+  .sort((a, b) => a.info.name.localeCompare(b.info.name));
+---
+
+<Base title={BINDING_LABEL} description="When a resource persisted in FHIR needs bindings to resolve references to data persisted in openEHR.">
+  <article class="prose">
+    <h1>{BINDING_LABEL}</h1>
+
+    <h2 id="what">What a binding is</h2>
+    <p>
+      A resource persisted in FHIR can still point at data persisted in openEHR. For example, an
+      <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
+      and Conditions live in openEHR. Each such reference needs a <strong>binding</strong>: a way to resolve the
+      reference to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
+      identifiers.
+    </p>
+    <p>
+      A reference that carries openEHR identifiers needs the <code>ehr_id</code> as well as the composition's identity.
+      See <a href={href('composition-identity/')}>Composition identity</a> for what those identifiers are, and
+      <a href={href('resource-identity/')}>Resource identity</a> for how FHIR identifies its side.
+    </p>
+
+    <h2 id="identifier">Proposal: referencing a composition with an Identifier</h2>
+    <p>
+      This section proposes one way to carry openEHR identifiers in a FHIR
+      <a href="https://hl7.org/fhir/R4/references.html#Reference" {...ext}>Reference<span class="visually-hidden"> (opens in a new window)</span></a>.
+      It is a suggestion, not part of the FHIR or openEHR specifications.
+    </p>
+
+    <h3>Why an Identifier, not a URL</h3>
+    <p>
+      <code>Reference.reference</code> is meant to hold the URL of a FHIR resource. An openEHR REST URL returns a
+      composition, not a FHIR resource, so it does not belong there. A Reference can instead carry a
+      <strong>logical reference</strong> in <code>Reference.identifier</code>, using the
+      <a href="https://hl7.org/fhir/R4/datatypes.html#Identifier" {...ext}>Identifier<span class="visually-hidden"> (opens in a new window)</span></a>
+      data type: a <code>system</code> that says what kind of identifier it is, and a <code>value</code>.
+    </p>
+
+    <h3>The proposal</h3>
+    <table>
+      <thead><tr><th>Element</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>Reference.type</code></td>
+          <td>The FHIR resource type the openEHR data stands for, such as <code>Condition</code>. Always set it: with only an identifier, nothing else tells the reader what kind of data to expect.</td>
+        </tr>
+        <tr>
+          <td><code>identifier.system</code></td>
+          <td>
+            A URI for your openEHR system, with <strong>one URI for each form</strong>, so the form can be told from the
+            system alone:
+            <ul>
+              <li><code>…/id/composition</code>: the composition uid (latest version)</li>
+              <li><code>…/id/composition-version</code>: the full version identity (one exact version)</li>
+            </ul>
+            Each organisation defines its own URIs, under a domain it controls, and keeps them stable.
+          </td>
+        </tr>
+        <tr>
+          <td><code>identifier.value</code></td>
+          <td>The <code>ehr_id</code>, a <code>/</code>, then the composition identifier: <code>{'{ehr_id}/{composition identifier}'}</code>. This mirrors the openEHR REST path, so it resolves directly.</td>
+        </tr>
+        <tr>
+          <td><code>Reference.display</code></td>
+          <td>Optional text for people, such as the problem's name. Never used to resolve the reference.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Without the version: the latest version</h3>
+    <p>
+      Use this when the reference should follow the composition as it is corrected, such as a link to an ongoing
+      problem.
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "type": "Condition",
+  "identifier": {
+    "system": "https://openehr.hospital.example.org/id/composition",
+    "value": "${ehrId}/${uid}"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [uid, 'part-uid']]} />
+
+    <h3>With the version: one exact version</h3>
+    <p>
+      Use this when the reference must show what was actually relied on, such as the basis of a decision, a claim or an
+      audit. This is the form the <a href={href('composition-identity/#recommendation')}>Composition identity</a> page
+      recommends storing.
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "type": "Condition",
+  "identifier": {
+    "system": "https://openehr.hospital.example.org/id/composition-version",
+    "value": "${ehrId}/${uid}::${system}::2"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [uid, 'part-uid'], ['::', null], [system, 'part-ns'], ['::', null], ['2', 'part-ver']]} />
+    <p class="key-line">
+      <span><span class="key part-ehr"></span><code>ehr_id</code></span>
+      <span><span class="key part-uid"></span>Composition uid</span>
+      <span><span class="key part-ns"></span>Namespace</span>
+      <span><span class="key part-ver"></span>Version</span>
+    </p>
+
+    <h3>Resolving it</h3>
+    <ol>
+      <li>Read the system to know which openEHR system holds the data, and whether the reference is to the latest version or an exact one.</li>
+      <li>Split the value at the first <code>/</code>: before it is the <code>ehr_id</code>, after it the composition identifier.</li>
+      <li>Call <code>{'GET /ehr/{ehr_id}/composition/{composition identifier}'}</code> on that openEHR system. With a composition uid it returns the latest version; with a full version identity, that exact version.</li>
+      <li>To move from an exact version to the latest, take the part before the first <code>::</code> as the composition uid.</li>
+    </ol>
+    <p class="muted">
+      If the referring system cannot know the <code>ehr_id</code>, it could carry the composition identifier alone and
+      find the EHR from the patient the resource is about. That adds a lookup, and fails if the patient cannot be
+      matched, so including the <code>ehr_id</code> is preferred.
+    </p>
+
+    <h2 id="profile">A FHIR profile for the reference</h2>
+    <p>
+      The rules above can be checked by a validator if they are written as a FHIR profile on the Reference data type.
+      See <a href={href('bindings/profile/')}>the openEHR composition reference profile</a> for the proposed constraints,
+      invariants, FHIR Shorthand and a worked example.
+    </p>
+
+    <FeedbackBox anchor="identifier" />
+
+    <h2 id="tag">The tag</h2>
+    <p>
+      Resources with a FHIR or Split verdict are tagged <BindingBadge /> when at least
+      one of their Reference or canonical elements names a resource with an openEHR verdict as a possible target, or
+      accepts <em>any</em> resource type and so can point at openEHR data. The tag is worked out from the R4 definitions
+      and the current verdicts, so it updates when a verdict changes.
+    </p>
+    <p>
+      Each tagged resource's page has a bindings section listing the elements concerned and their openEHR targets.
+    </p>
+
+    <p><a href={href('r4/?binding=yes')}>Show the tagged resources in the resource index →</a></p>
+
+    {optedOut.length > 0 && (
+      <>
+        <h2 id="opted-out">Left out on purpose</h2>
+        <p>These resources have references that would earn the tag, but they don't need bindings:</p>
+        <ul>
+          {optedOut.map((r) => (
+            <li><a href={resourceHref(r.info.name)}>{r.info.name}</a>: {r.entry.data.no_bindings}</li>
+          ))}
+        </ul>
+      </>
+    )}
+  </article>
+</Base>
+
+<style>
+  pre {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; }
+  h3 { margin-bottom: 0.25rem; font-size: 1.05rem; }
+  h3 + p { margin-top: 0; }
+  td ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  .part-ehr { color: #6b3fa0; }
+  .part-uid { color: #1a4a8f; }
+  .part-ns { color: #9a3412; }
+  .part-ver { color: #135c2a; }
+  pre .part-ehr, pre .part-uid, pre .part-ns, pre .part-ver { font-weight: 700; }
+  .key-line { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; margin-top: -0.4rem; }
+  .key {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.45rem;
+    border-radius: 2px;
+    background: currentColor;
+  }
+</style>
