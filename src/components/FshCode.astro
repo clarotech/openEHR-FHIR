@@ -1,0 +1,80 @@
+---
+/**
+ * A FHIR Shorthand (FSH) example with syntax highlighting, done at build time with no dependencies.
+ * Covers what the examples on this site use: declarations (Profile:, Parent:, Invariant: ...), rule stars,
+ * cardinalities, flags, rule keywords (obeys, only, from ...), caret paths, strings, codes, functions
+ * such as Canonical(...), and // comments.
+ */
+import { numberLines } from '../lib/code';
+
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const span = (cls: string, text: string) => `<span class="${cls}">${esc(text)}</span>`;
+
+const DECLARATIONS = [
+  'Alias', 'CodeSystem', 'Context', 'Description', 'Expression', 'Extension', 'Id', 'Instance', 'InstanceOf',
+  'Invariant', 'Logical', 'Mapping', 'Parent', 'Profile', 'Resource', 'RuleSet', 'Severity', 'Source', 'Target',
+  'Title', 'Usage', 'ValueSet', 'XPath',
+];
+const KEYWORDS = ['obeys', 'and', 'or', 'only', 'from', 'contains', 'named', 'insert', 'exactly', 'include', 'exclude', 'codes', 'where', 'system', 'valueset'];
+const FLAGS = ['MS', 'SU', 'TU', 'N', 'D'];
+
+// One alternation, tried left to right at each position, so strings and comments win over the words inside them.
+const token = new RegExp(
+  [
+    String.raw`(\/\/[^\n]*)`, // 1 comment
+    String.raw`("(?:[^"\\]|\\.)*")`, // 2 string
+    String.raw`^(${DECLARATIONS.join('|')})(:)`, // 3 declaration, 4 colon
+    String.raw`^(\*)`, // 5 rule star
+    String.raw`(\^[\w.\[\]-]+)`, // 6 caret path
+    String.raw`\b(\d+\.\.(?:\d+|\*))`, // 7 cardinality
+    String.raw`(#[\w.-]+)`, // 8 code
+    String.raw`\b(\w+)(?=\()`, // 9 function, e.g. Canonical(
+    String.raw`(?<![\w.-])(${KEYWORDS.join('|')})(?![\w.-])`, // 10 keyword (not part of a path or name)
+    String.raw`(?<![\w.-])(${FLAGS.join('|')})(?![\w.-])`, // 11 flag
+    String.raw`(?<![\w.-])(\d+)(?![\w.-])`, // 12 number (not inside a name such as oehr-1)
+  ].join('|'),
+  'gm',
+);
+
+let html = '';
+let last = 0;
+for (const m of code.matchAll(token)) {
+  html += esc(code.slice(last, m.index));
+  const [, comment, str, decl, colon, star, caret, card, codeTok, fn, kw, flag, num] = m;
+  if (comment) html += span('f-comment', comment);
+  else if (str) html += span('f-str', str);
+  else if (decl) html += span('f-decl', decl + colon);
+  else if (star) html += span('f-star', star);
+  else if (caret) html += span('f-caret', caret);
+  else if (card) html += span('f-card', card);
+  else if (codeTok) html += span('f-code', codeTok);
+  else if (fn) html += span('f-fn', fn);
+  else if (kw) html += span('f-kw', kw);
+  else if (flag) html += span('f-flag', flag);
+  else if (num) html += span('f-num', num);
+  last = m.index! + m[0].length;
+}
+html += esc(code.slice(last));
+---
+
+<pre class="code-block fsh-code"><code set:html={numberLines(html)} /></pre>
+
+<style>
+  /* Same palette as JsonCode: strings green, numbers and cardinalities blue */
+  .fsh-code :global(.f-decl) { color: #8250df; font-weight: 700; }
+  .fsh-code :global(.f-star) { color: #57606a; }
+  .fsh-code :global(.f-kw) { color: #cf222e; }
+  .fsh-code :global(.f-flag) { color: #cf222e; font-weight: 700; }
+  .fsh-code :global(.f-card) { color: #0550ae; }
+  .fsh-code :global(.f-num) { color: #0550ae; }
+  .fsh-code :global(.f-caret) { color: #953800; }
+  .fsh-code :global(.f-code) { color: #0550ae; }
+  .fsh-code :global(.f-fn) { color: #8250df; }
+  .fsh-code :global(.f-str) { color: #116329; }
+  .fsh-code :global(.f-comment) { color: #6e7781; font-style: italic; }
+</style>

@@ -7,6 +7,8 @@
  * and version): pass `segments` as [text, class] pairs; a string whose content equals their joined text
  * is drawn segment by segment. Use class null for a plain separator.
  */
+import { numberLines } from '../lib/code';
+
 interface Props {
   code: string;
   segments?: [string, string | null][];
@@ -42,17 +44,9 @@ for (const m of code.matchAll(token)) {
 html += esc(code.slice(last));
 ---
 
-<pre class="json-code"><code set:html={html} /></pre>
+<pre class="code-block json-code"><code set:html={numberLines(html)} /></pre>
 
 <style>
-  .json-code {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 0.6rem 0.9rem;
-    overflow-x: auto;
-  }
-  .json-code code { background: none; padding: 0; }
   .json-code :global(.j-key) { color: #0550ae; }
   .json-code :global(.j-str) { color: #116329; }
   .json-code :global(.j-num) { color: #0550ae; }

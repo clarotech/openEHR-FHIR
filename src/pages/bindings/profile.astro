@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import JsonCode from '../../components/JsonCode.astro';
+import FshCode from '../../components/FshCode.astro';
 import FeedbackBox from '../../components/FeedbackBox.astro';
 import { href } from '../../lib/resources';
 
@@ -129,14 +130,14 @@ Title: "Appointment with openEHR reasons"
       Written in <a href="https://hl7.org/fhir/uv/shorthand/" {...ext}>FHIR Shorthand (FSH)<span class="visually-hidden"> (opens in a new window)</span></a>,
       the profile and its invariants are:
     </p>
-    <pre><code>{fshProfile}</code></pre>
+    <FshCode code={fshProfile} />
 
     <h2 id="applying">Applying it to a resource</h2>
     <p>
       A resource profile names the data-type profile on each element that can point at openEHR data. The Reference's
       target types stay as they are, and <code>Reference.type</code> says which one is meant. For an Appointment:
     </p>
-    <pre><code>{fshAppointment}</code></pre>
+    <FshCode code={fshAppointment} />
 
     <h2 id="example">Example</h2>
     <p>
