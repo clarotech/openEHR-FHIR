@@ -114,5 +114,19 @@ every page's footer, which fills in the page's address.
 
 ## Licence
 
-[CC BY 4.0](LICENSE). The treeview icons in `public/fhir-tree/` and the data in `data/` come from the FHIR
-specification, which is published under CC0. FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.
+© 2026 Clarotech.
+
+The project is under two licences:
+
+- **Content** is licensed under [CC BY 4.0](LICENSE). Content means the verdicts and resource pages in
+  `src/content/`, and the written guidance, explanations and examples on the site's pages. You may reuse and
+  adapt it for any purpose, including commercial use, as long as you credit this project and link to it.
+- **Code** is licensed under the [MIT License](LICENSE-CODE). Code means the source that builds the site:
+  components, layouts, page templates, styles, scripts and configuration.
+
+Where a file mixes the two, as an `.astro` page with written guidance does, the written text is content and
+the markup and logic around it are code.
+
+The treeview icons in `public/fhir-tree/` and the data in `data/` come from the FHIR
+specification, which is published under CC0. The GitHub and LinkedIn icons in the footer are from [Font Awesome Free](https://fontawesome.com) 5.15.4, licensed under CC BY 4.0.
+FHIR® is a registered trademark of HL7. openEHR® is a trademark of the openEHR Foundation.

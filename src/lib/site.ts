@@ -5,6 +5,8 @@ import list from '../../data/fhir-r4-resources.json';
 import pkg from '../../package.json';
 
 export const REPO_URL = 'https://github.com/clarotech/openEHR-FHIR';
+/** LinkedIn link in the footer. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/richardkavanagh/';
 
 /** New-issue link for the "Suggestion or comment" form; pass a page URL to fill in its Page field. */
 export const suggestionHref = (page?: string | URL) =>

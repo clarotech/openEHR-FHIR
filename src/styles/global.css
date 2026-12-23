@@ -175,3 +175,10 @@ a.badge.binding:focus-visible .binding-value { text-decoration: underline; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
+
+/* Footer: text on the left, social icons on the right (stacked below on narrow screens). */
+footer.site .footer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer.site .footer-social { display: flex; gap: 0.75rem; }
+footer.site .footer-social a { color: var(--color-muted); display: inline-flex; }
+footer.site .footer-social a:hover, footer.site .footer-social a:focus-visible { color: var(--color-text); }
+footer.site .footer-social svg { width: 1.5rem; height: 1.5rem; }
