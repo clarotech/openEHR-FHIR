@@ -50,6 +50,12 @@ const challengeHref = `${REPO_URL}/issues/new?template=challenge-verdict.yml`;
       <a href={`${REPO_URL}/blob/main/LICENSE-CODE`} target="_blank" rel="noopener noreferrer">MIT License<span class="visually-hidden"> (opens in a new window)</span></a>.
       You may reuse it in your own projects as long as you keep its copyright notice.
     </p>
+    <p>
+      The verdicts are also published as data, for tools and other projects to use directly:
+      <a href={href('r4/verdicts.json')}><code>verdicts.json</code></a> lists every resource with its verdict, test
+      results, split, suggested archetypes and the elements that need bindings. It is rebuilt with the site, and the
+      same CC BY 4.0 terms apply.
+    </p>
 
     <h3>It fills a gap for everyone</h3>
     <p>

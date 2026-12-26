@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import JsonCode from '../../components/JsonCode.astro';
+import FeedbackBox from '../../components/FeedbackBox.astro';
+import { href, resourceHref } from '../../lib/resources';
+import { BINDING_LABEL } from '../../lib/bindings';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const BASE_TYPES = 'https://specifications.openehr.org/releases/BASE/latest/base_types.html';
+const RM_COMMON = 'https://specifications.openehr.org/releases/RM/latest/common.html';
+const RM_EHR = 'https://specifications.openehr.org/releases/RM/latest/ehr.html';
+
+// Fictional example values.
+const fhirBase = 'https://fhir.gp.example.org/R4';
+const nurse = 'Practitioner/nurse-0042';
+const practice = 'Organization/gp-practice-01';
+const room = `${fhirBase}/Location/treatment-room-2`;
+
+const partyTypes: [string, string, string][] = [
+  ['Patient', 'PERSON', 'Via the EHR\u2019s subject (see below)'],
+  ['Practitioner', 'PERSON', ''],
+  ['RelatedPerson', 'PERSON', ''],
+  ['PractitionerRole', 'ROLE', 'A practitioner in a role at an organisation'],
+  ['Organization', 'ORGANISATION', ''],
+  ['CareTeam', 'GROUP', ''],
+  ['Device', 'AGENT', 'For a device acting as a party, such as a monitor that recorded a measurement'],
+];
+---
+
+<Base title="openEHR→FHIR references" description="A proposal for referencing FHIR resources, such as Practitioner, Organization and Location, from openEHR data.">
+  <article class="prose">
+    <h1>Proposal: referencing FHIR resources from openEHR</h1>
+    <p class="muted">
+      The other direction to <a href={href('bindings/')}>{BINDING_LABEL}</a>. This is a suggestion, not part of the
+      FHIR or openEHR specifications.
+    </p>
+    <p>
+      Clinical data persisted in openEHR constantly refers to things that stay in FHIR: who recorded it, which
+      organisation was responsible, where it happened. Practitioners, organisations and locations are operational
+      directory data, so this site persists them in FHIR. This page proposes how openEHR data should point at them.
+    </p>
+
+    <h2 id="where">Where openEHR refers to parties</h2>
+    <p>
+      openEHR does not hold people and organisations inline. It uses a <strong>party proxy</strong>
+      (<a href={`${RM_COMMON}#_party_proxy_class`} {...ext}>PARTY_PROXY<span class="visually-hidden"> (opens in a new window)</span></a>)
+      wherever a party is involved, and the proxy's optional <code>external_ref</code> points at the full details in
+      another system. These are the main places:
+    </p>
+    <table>
+      <thead><tr><th>openEHR attribute</th><th>Holds</th><th>Usual FHIR resource</th></tr></thead>
+      <tbody>
+        <tr><td><code>COMPOSITION.composer</code></td><td>The person chiefly responsible for the composition</td><td><a href={resourceHref('Practitioner')}>Practitioner</a> or <a href={resourceHref('PractitionerRole')}>PractitionerRole</a></td></tr>
+        <tr><td><code>EVENT_CONTEXT.health_care_facility</code></td><td>The unit under whose care the event took place</td><td><a href={resourceHref('Organization')}>Organization</a></td></tr>
+        <tr><td><code>EVENT_CONTEXT.participations</code>, <code>ENTRY.other_participations</code></td><td>Others who took part, each with a function</td><td>Practitioner, PractitionerRole, RelatedPerson</td></tr>
+        <tr><td><code>ENTRY.provider</code></td><td>The source of an entry's information, when it needs to be explicit</td><td>Practitioner, Organization, RelatedPerson</td></tr>
+        <tr><td><code>EHR_STATUS.subject</code></td><td>The patient the EHR is about</td><td><a href={resourceHref('Patient')}>Patient</a></td></tr>
+      </tbody>
+    </table>
+    <p>
+      The external reference is a
+      <a href={`${BASE_TYPES}#_party_ref_class`} {...ext}>PARTY_REF<span class="visually-hidden"> (opens in a new window)</span></a>,
+      with a <code>namespace</code>, a <code>type</code> and an <code>id</code>.
+    </p>
+
+    <h2 id="proposal">The proposal</h2>
+    <table>
+      <thead><tr><th>PARTY_REF element</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>namespace</code></td>
+          <td>The <strong>base URL of the FHIR server</strong> that holds the resource, such as <code>{fhirBase}</code>. openEHR allows a namespace to be a URL-like string, and the base URL says exactly which server to ask.</td>
+        </tr>
+        <tr>
+          <td><code>type</code></td>
+          <td>The <strong>openEHR party class</strong> the resource stands for, from the table below. openEHR requires one of PERSON, ORGANISATION, GROUP, AGENT, ROLE, PARTY or ACTOR here, so the FHIR resource type cannot go in this field.</td>
+        </tr>
+        <tr>
+          <td><code>id</code></td>
+          <td>A <code>GENERIC_ID</code> with <code>scheme</code> <code>fhir</code> and, as its <code>value</code>, the FHIR <strong>relative reference</strong>: <code>{'{resource type}/{logical id}'}</code>, such as <code>{nurse}</code>. The FHIR resource type travels here.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The resource's full URL is the namespace, a <code>/</code>, then the id value:
+      <code>{fhirBase}/{nurse}</code>. Unlike a reference into openEHR, it needs no patient identifier to resolve (see
+      <a href={href('resource-identity/#no-patient-id')}>Resource identity</a>).
+    </p>
+
+    <h3 id="types">Which openEHR party class</h3>
+    <table>
+      <thead><tr><th>FHIR resource</th><th><code>PARTY_REF.type</code></th><th>Note</th></tr></thead>
+      <tbody>
+        {partyTypes.map(([r, t, note]) => (
+          <tr><td><a href={resourceHref(r)}>{r}</a></td><td><code>{t}</code></td><td>{note}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="example">Example</h2>
+    <p>
+      The composition the practice nurse records during the <a href={href('worked-example/')}>diabetes review</a>:
+      the nurse as composer, and the practice as the health care facility. The fragments are openEHR canonical JSON.
+    </p>
+    <JsonCode code={`"composer": {
+  "_type": "PARTY_IDENTIFIED",
+  "name": "Sam Taylor",
+  "external_ref": {
+    "_type": "PARTY_REF",
+    "namespace": "${fhirBase}",
+    "type": "PERSON",
+    "id": {
+      "_type": "GENERIC_ID",
+      "value": "${nurse}",
+      "scheme": "fhir"
+    }
+  }
+}`} highlight={[[fhirBase, 'part-ns'], [nurse, 'part-uid']]} />
+    <JsonCode code={`"health_care_facility": {
+  "_type": "PARTY_IDENTIFIED",
+  "name": "Riverside Medical Practice",
+  "external_ref": {
+    "_type": "PARTY_REF",
+    "namespace": "${fhirBase}",
+    "type": "ORGANISATION",
+    "id": {
+      "_type": "GENERIC_ID",
+      "value": "${practice}",
+      "scheme": "fhir"
+    }
+  }
+}`} highlight={[[fhirBase, 'part-ns'], [practice, 'part-uid']]} />
+    <p class="key-line">
+      <span><span class="key part-ns"></span>FHIR server base URL</span>
+      <span><span class="key part-uid"></span>FHIR relative reference</span>
+    </p>
+
+    <h2 id="rules">Rules</h2>
+    <ul>
+      <li>
+        <strong>Always record the name.</strong> <code>PARTY_IDENTIFIED.name</code> keeps who it was at the time of
+        recording. Directory entries change: a practitioner changes name, an organisation merges. The record must still
+        say who was responsible, whatever the FHIR server says later.
+      </li>
+      <li>
+        <strong>Add business identifiers where they matter.</strong> <code>PARTY_IDENTIFIED.identifiers</code> can hold
+        identifiers such as a professional registration number or an organisation code, as <code>DV_IDENTIFIER</code>s.
+        They outlive a FHIR server: if the server is replaced and logical ids change, the party can still be found.
+      </li>
+      <li>
+        <strong>Reference the current entry, not a version.</strong> Directory data is looked up for its current details,
+        and FHIR servers need not support versions. If a system needs an exact version, the value can be a versioned
+        relative reference, such as <code>{nurse}/_history/3</code>, but the recorded name usually serves better.
+      </li>
+      <li>
+        <strong>Copy nothing else.</strong> Addresses, contact details and roles stay in FHIR. openEHR holds the
+        reference, the name and any identifiers.
+      </li>
+      <li>
+        <strong>Logical ids must be stable.</strong> This only works if the FHIR server never reuses or reassigns a
+        resource's logical id.
+      </li>
+    </ul>
+
+    <h2 id="patient">Linking the EHR to the FHIR Patient</h2>
+    <p>
+      The link between an EHR and its patient is <code>EHR_STATUS.subject</code>, a <code>PARTY_SELF</code> whose
+      <code>external_ref</code> can point at the patient in a demographic or identity service (see the
+      <a href={`${RM_EHR}#_ehr_status_class`} {...ext}>EHR_STATUS class<span class="visually-hidden"> (opens in a new window)</span></a>).
+      With this proposal, that is the FHIR Patient, with <code>type</code> <code>PERSON</code>.
+    </p>
+    <p>
+      The openEHR specification deliberately keeps identifying details apart from the clinical record, and allows the
+      patient link to be held elsewhere for security. It describes setting <code>external_ref</code> nowhere, only in
+      <code>EHR_STATUS.subject</code>, or in every <code>PARTY_SELF</code>. Setting it once, in
+      <code>EHR_STATUS.subject</code>, keeps the clinical compositions free of patient identifiers while still letting a
+      FHIR facade find the <code>ehr_id</code> for a FHIR Patient.
+    </p>
+
+    <h2 id="non-party">Things that are not parties</h2>
+    <p>
+      A <a href={resourceHref('Location')}>Location</a> is not a party, so it cannot be a <code>PARTY_REF</code>.
+      <code>EVENT_CONTEXT.location</code> is plain text: record the location's name there, such as "Treatment room 2".
+      Where a computable link is needed, a template can add an element holding a <code>DV_URI</code> with the
+      Location's full URL, <code>{room}</code>, for example in the composition's <code>other_context</code>.
+    </p>
+    <p>
+      The same applies to other FHIR resources openEHR data may need to point at, such as the FHIR
+      <a href={resourceHref('Encounter')}>Encounter</a> a composition was recorded in: a <code>DV_URI</code> element with
+      the resource's full URL, defined in the template.
+    </p>
+
+    <h2 id="compared">The two directions compared</h2>
+    <table>
+      <thead><tr><th></th><th>FHIR → openEHR</th><th>openEHR → FHIR</th></tr></thead>
+      <tbody>
+        <tr><td>Carried in</td><td><code>Reference.identifier</code></td><td><code>PARTY_PROXY.external_ref</code> (a <code>PARTY_REF</code>), or a <code>DV_URI</code></td></tr>
+        <tr><td>Says which server</td><td><code>identifier.system</code></td><td><code>namespace</code>: the FHIR base URL</td></tr>
+        <tr><td>Says what kind of thing</td><td><code>Reference.type</code></td><td>The resource type in the id value, plus the openEHR party class in <code>type</code></td></tr>
+        <tr><td>Patient id needed to read</td><td>Yes: the <code>ehr_id</code></td><td>No</td></tr>
+        <tr><td>Version</td><td>Latest or exact, by system</td><td>Usually none: the current directory entry</td></tr>
+        <tr><td>Human-readable snapshot</td><td><code>Reference.display</code></td><td><code>PARTY_IDENTIFIED.name</code></td></tr>
+      </tbody>
+    </table>
+
+    <FeedbackBox anchor="proposal" label="Comment on this proposal">
+      <p>
+        <strong>Would this work in your openEHR system?</strong> In particular: would you use the FHIR base URL as the
+        namespace, and does the mapping to openEHR party classes fit how your system handles parties?
+      </p>
+    </FeedbackBox>
+  </article>
+</Base>
+
+<style>
+  h3 { margin-bottom: 0.25rem; font-size: 1.05rem; }
+  td code { overflow-wrap: anywhere; }
+  .part-ns { color: #9a3412; }
+  .part-uid { color: #1a4a8f; }
+  .key-line { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; margin-top: -0.4rem; }
+  .key { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 2px; background: currentColor; }
+</style>

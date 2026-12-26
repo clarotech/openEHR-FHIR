@@ -16,8 +16,20 @@ resources. See `src/pages/decision-test.astro`.
 npm install
 npm run dev              # local preview at http://localhost:4321
 npm run check:resources  # completeness and consistency check
-npm run build            # runs the check, then builds to dist/
+npm run build            # runs the check, builds to dist/, draws preview images, checks internal links
+npm run check:links -- --external  # also checks every external link (slow)
+npm run fetch:ckm        # refreshes archetype names and statuses from the CKM
 ```
+
+After `astro build`, the `postbuild` step runs two scripts:
+
+- `scripts/og-images.mjs` draws a 1200×630 social preview image for every page into `dist/og/`, with the page's
+  title, description and, on resource pages, its verdict. `Base.astro` adds the Open Graph tags that point at it.
+- `scripts/check-links.mjs` checks every internal link and `#anchor` in `dist/`, and fails the build on a broken
+  one.
+
+The build also publishes the verdicts as data at `/r4/verdicts.json` (from `src/pages/r4/verdicts.json.ts`): every
+resource with its verdict, test results, split, suggested archetypes and the elements that need bindings.
 
 ## How the content is organised
 
@@ -114,6 +126,10 @@ Every page starts as `status: draft`, with a proposed verdict. To confirm it, ed
 
 `.github/workflows/deploy.yml` builds on every pull request, which runs the resource check. It also deploys to
 GitHub Pages on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+`.github/workflows/links.yml` checks the external links (HL7, openEHR, CKM) every Monday, and on demand from the
+Actions tab. It runs separately so that a slow or briefly unavailable external site never blocks a deploy. A
+401, 403 or 429 answer is reported as a warning, since some sites refuse automated requests.
 
 ### Analytics
 

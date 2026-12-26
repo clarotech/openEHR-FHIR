@@ -29,7 +29,7 @@ const { Content } = await render(entry);
 const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
 ---
 
-<Base title={d.name} description={d.summary}>
+<Base title={d.name} description={d.summary} previewVerdict={d.verdict}>
   <div class="resource-layout">
   <header class="resource-head">
     <p class="muted"><a href={href('r4/')}>R4 resource index</a> › {info.group} › {info.category}</p>

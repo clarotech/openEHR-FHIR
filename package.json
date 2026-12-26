@@ -11,6 +11,8 @@
     "dev": "astro dev",
     "prebuild": "node scripts/check-resources.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/og-images.mjs && node scripts/check-links.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -18,6 +20,7 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "yaml": "^2.9.1"
   }
 }

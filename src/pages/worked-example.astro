@@ -128,6 +128,11 @@ const landedOpenehr = [
       recorded during the visit carries its own clinical context: when, where, by whom and in what setting. Each can hold
       the FHIR Encounter's identifier in that context, so the administrative and clinical views can be joined.
     </p>
+    <p>
+      The references run the other way too. Each composition's composer (the nurse or GP) and health care facility (the
+      practice) are FHIR Practitioner and Organization resources, referenced from openEHR as proposed in
+      <a href={href('bindings/openehr-to-fhir/')}>referencing FHIR resources from openEHR</a>.
+    </p>
 
     <h2 id="measurements">3. The nurse's measurements</h2>
     <p>
