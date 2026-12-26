@@ -13,7 +13,7 @@ import type { Resource } from './resources';
  * A resource whose front matter sets no_bindings (a reason) is left out: its references don't need bindings.
  */
 
-export const BINDING_LABEL = 'FHIR→openEHR bindings required';
+export const BINDING_LABEL = 'FHIR→openEHR bindings';
 
 export type RefElement = { path: string; kind: string; targets: string[] };
 /** anyType: the element accepts any resource type, so it can point at openEHR data. */
