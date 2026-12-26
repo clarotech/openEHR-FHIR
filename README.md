@@ -25,7 +25,7 @@ npm run build            # runs the check, then builds to dist/
 |---|---|
 | `data/fhir-r4-resources.json` | Frozen copy of the [R4 v4.0.1 resource list](https://hl7.org/fhir/R4/resourcelist.html): name, group, category, description, spec link. Do not edit by hand. |
 | `data/fhir-r4-references.json` | Frozen list of every Reference and canonical element of each R4 resource, with its target types, from the R4 definitions package. Used to work out the FHIR→openEHR binding tags. Do not edit by hand. |
-| `data/fhir-r4-structures.json` | Frozen, trimmed R4 StructureDefinition snapshots for every resource, from the R4 definitions package. Used to draw the Model treeviews. Do not edit by hand. |
+| `data/fhir-r4-structures.json` | Frozen, trimmed R4 StructureDefinition snapshots for every resource, from the R4 definitions package. Used to draw the FHIR Model treeviews. Do not edit by hand. |
 | `public/fhir-tree/` | Treeview icons from the FHIR specification (CC0). |
 | `src/content/r4/resources/<name>.md` | One page per resource. This is where verdicts live. |
 | `scripts/check-resources.mjs` | Build check. Fails if any resource is missing, a page names a non-R4 resource, or fields are invalid or inconsistent. |
@@ -98,10 +98,10 @@ To remove the tag from a resource whose references don't need bindings, add `no_
 with the reason, for example `no_bindings: "Its references point at other definitions, not at patient data."`
 The page shows the reason under **FHIR→openEHR bindings not required**.
 
-### Model tab and treeview
+### FHIR Model tab and treeview
 
 Every resource page has two tabs: **Guidance** (the page content) and **Model**.
-The Model tab shows the resource's R4 structure as a treeview styled after the FHIR specification's structure tables,
+The FHIR Model tab shows the resource's R4 structure as a treeview styled after the FHIR specification's structure tables,
 built by `src/lib/tree.ts` and `src/components/FhirTree.astro`. Reference targets are shown as pills: red for a
 resource persisted in openEHR, amber for any resource type, and green for any other resource.
 

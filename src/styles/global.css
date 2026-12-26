@@ -86,7 +86,7 @@ th { background: var(--color-surface); font-weight: 600; }
 .badge.v-not-applicable { background: var(--verdict-na-bg); color: var(--verdict-na-fg); }
 .badge.draft { background: transparent; color: var(--draft-fg); border: 1px dashed currentColor; font-weight: 500; }
 /* Reference targets: black text on a coloured pill. Red = persisted in openEHR, amber = any resource type,
-   green = any other resource. Used by the Model treeview and the bindings table. */
+   green = any other resource. Used by the FHIR Model treeview and the bindings table. */
 .ref-openehr,
 .ref-any,
 .ref-other {

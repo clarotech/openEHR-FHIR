@@ -88,7 +88,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
   <article class="resource-body">
     <div class="tablist" role="tablist" aria-label={`${d.name} sections`}>
       <button type="button" role="tab" id="tab-guidance" aria-controls="guidance" aria-selected="true">Guidance</button>
-      <button type="button" role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">Model</button>
+      <button type="button" role="tab" id="tab-model" aria-controls="model" aria-selected="false" tabindex="-1">FHIR Model</button>
     </div>
     <section id="guidance" role="tabpanel" aria-labelledby="tab-guidance" tabindex="0">
     <h2>What it is</h2>
@@ -154,7 +154,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     </section>
 
     <section id="model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
-      <h2 class="panel-heading">Model</h2>
+      <h2 class="panel-heading">FHIR Model</h2>
       <FhirTree resource={d.name} />
     </section>
   </article>
