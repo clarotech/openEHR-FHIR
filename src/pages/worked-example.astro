@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import JsonCode from '../components/JsonCode.astro';
+import VerdictBadge from '../components/VerdictBadge.astro';
+import FeedbackBox from '../components/FeedbackBox.astro';
+import { getResources, resourceHref, href } from '../lib/resources';
+import { BINDING_LABEL } from '../lib/bindings';
+
+// Verdicts come from the resource pages, so this example stays in step when a verdict changes.
+const resources = await getResources();
+const verdictOf = new Map(resources.map((r) => [r.info.name, r.entry.data]));
+const R = (name: string) => ({ name, href: resourceHref(name), ...verdictOf.get(name)! });
+
+const ckm = (id: string) => `https://ckm.openehr.org/ckm/archetypes/openEHR-EHR-${id}`;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+// Fictional identifiers for the example.
+const ehrId = '7d44b88c-4199-4bad-97dc-d78268e01398';
+const problemListUid = 'b3f0c2d1-5e8a-4c7b-9d26-1a4e8f73c590';
+const ns = 'gp.example.org';
+const sysBase = 'https://openehr.gp.example.org/id';
+const path = '/content[2]';
+
+type Step = { step: string; anchor: string; resource: string; what: string; archetype?: string };
+const steps: Step[] = [
+  { step: '1', anchor: 'booking', resource: 'Appointment', what: 'The review appointment, in a slot on the nurse\u2019s schedule' },
+  { step: '2', anchor: 'arrival', resource: 'Encounter', what: 'Arrival and the visit\u2019s administration; its clinical context', archetype: 'COMPOSITION.encounter.v1' },
+  { step: '3', anchor: 'measurements', resource: 'Observation', what: 'Blood pressure and weight', archetype: 'OBSERVATION.blood_pressure.v2' },
+  { step: '4', anchor: 'blood-test', resource: 'ServiceRequest', what: 'The HbA1c blood test order', archetype: 'INSTRUCTION.service_request.v1' },
+  { step: '4', anchor: 'blood-test', resource: 'Task', what: 'Tracking the order through the laboratory' },
+  { step: '4', anchor: 'blood-test', resource: 'Specimen', what: 'The blood sample', archetype: 'CLUSTER.specimen.v1' },
+  { step: '4', anchor: 'blood-test', resource: 'DiagnosticReport', what: 'The HbA1c result', archetype: 'OBSERVATION.laboratory_test_result.v1' },
+  { step: '5', anchor: 'review', resource: 'Condition', what: 'The updated diabetes problem', archetype: 'EVALUATION.problem_diagnosis.v1' },
+  { step: '5', anchor: 'review', resource: 'MedicationRequest', what: 'The new prescription', archetype: 'INSTRUCTION.medication_order.v3' },
+  { step: '5', anchor: 'review', resource: 'Medication', what: 'The medicine, from the product catalogue', archetype: 'CLUSTER.medication.v2' },
+  { step: '6', anchor: 'follow-up', resource: 'Appointment', what: 'The follow-up appointment, pointing at the exact problem' },
+];
+
+const landedFhir = [
+  'Patient, Practitioner and Organization: who and where',
+  'Schedule, Slot and both Appointments',
+  'Encounter: arrival, status and the visit\u2019s administration',
+  'Task: the blood test\u2019s progress through the laboratory',
+  'Specimen: container and tracking details',
+  'Medication: the product catalogue entry',
+];
+const landedOpenehr = [
+  'The visit\u2019s clinical context, in every composition from it',
+  'Blood pressure and weight',
+  'The blood test order',
+  'The HbA1c result, with the specimen details that matter to it',
+  'The updated diabetes problem (a new version of the problem list)',
+  'The prescription, with the patient-specific medication details',
+];
+---
+
+<Base title="Worked example: an annual diabetes review" description="One patient's annual diabetes review, followed step by step: which data is persisted in openEHR, which in FHIR, and how the references join them.">
+  <article class="prose">
+    <h1>Worked example: an annual diabetes review</h1>
+    <p>
+      This page follows one patient through an annual type 2 diabetes review at a GP practice. At each step it shows
+      which data is persisted in openEHR and which in FHIR, using this site's verdicts, the
+      <a href={href('decision-test/')}>decision test</a> behind them, the suggested archetypes, and the proposals for
+      <a href={href('bindings/')}>referencing openEHR data from FHIR</a>.
+    </p>
+    <p class="muted">
+      The patient, practice and identifiers are fictional. The verdict badges are read from the resource pages, so they
+      change if a verdict changes.
+    </p>
+
+    <h2 id="overview">The steps at a glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Data</th><th>FHIR resource</th><th>Persisted in</th><th>Suggested archetype</th></tr></thead>
+        <tbody>
+          {steps.map((s) => {
+            const r = R(s.resource);
+            return (
+              <tr>
+                <td class="nowrap"><a href={`#${s.anchor}`}>{s.step}</a></td>
+                <td>{s.what}</td>
+                <td><a href={r.href}>{r.name}</a></td>
+                <td class="nowrap"><VerdictBadge verdict={r.verdict} /></td>
+                <td>{s.archetype ? <code>{s.archetype}</code> : <span class="muted">None: persisted in FHIR</span>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">
+      Archetypes are suggestions, as on the resource pages: a real system would combine them in its own templates.
+    </p>
+
+    <h2 id="booking">1. Booking the review</h2>
+    <p>
+      The practice's booking system finds a free <a href={resourceHref('Slot')}>Slot</a> on the practice nurse's
+      <a href={resourceHref('Schedule')}>Schedule</a> and books an <a href={resourceHref('Appointment')}>Appointment</a>.
+      All of it is scheduling: it is about running the practice, not about the patient's health, so it fails the first
+      criterion of the decision test and is persisted in FHIR, along with the
+      <a href={resourceHref('Patient')}>Patient</a> and <a href={resourceHref('Practitioner')}>Practitioner</a>.
+    </p>
+    <p>
+      The appointment's <code>reasonReference</code> is the patient's diabetes, and problems are persisted in openEHR. So
+      this is the first <a href={href('bindings/')}>{BINDING_LABEL}</a> reference. The booking should follow the
+      problem as it is updated, so it uses the
+      <a href={href('bindings/#identifier')}>latest-version form</a> of the Identifier. Here the diabetes is one entry in
+      the patient's problem list composition:
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "type": "Condition",
+  "identifier": {
+    "system": "${sysBase}/composition",
+    "value": "${ehrId}/${problemListUid}"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [problemListUid, 'part-uid']]} />
+    <p>
+      A latest-version reference cannot carry a <a href={href('bindings/#path')}>path</a>, so it points at the whole
+      problem list. Step 6 shows the alternative.
+    </p>
+
+    <h2 id="arrival">2. Arrival</h2>
+    <p>
+      The patient checks in. The <a href={resourceHref('Encounter')}>Encounter</a> has a
+      <VerdictBadge verdict={R('Encounter').verdict} /> verdict: its administration (status, class, location, the link to
+      the appointment) is persisted in FHIR, while its clinical meaning is captured in openEHR. Every composition
+      recorded during the visit carries its own clinical context: when, where, by whom and in what setting. Each can hold
+      the FHIR Encounter's identifier in that context, so the administrative and clinical views can be joined.
+    </p>
+
+    <h2 id="measurements">3. The nurse's measurements</h2>
+    <p>
+      The practice nurse measures blood pressure and weight. These are <a href={resourceHref('Observation')}>Observations</a>:
+      about this patient, part of the long-term record, and meaningful years later. They pass all three criteria, so they
+      are persisted in openEHR, in an encounter composition using the
+      <a href={ckm('OBSERVATION.blood_pressure.v2')} {...ext}>Blood pressure<span class="visually-hidden"> (opens in a new window)</span></a> and
+      <a href={ckm('OBSERVATION.body_weight.v2')} {...ext}>Body weight<span class="visually-hidden"> (opens in a new window)</span></a> archetypes.
+      No FHIR Observation is stored.
+    </p>
+
+    <h2 id="blood-test">4. The blood test</h2>
+    <p>
+      The nurse orders an HbA1c test. The order is a <a href={resourceHref('ServiceRequest')}>ServiceRequest</a>, a
+      clinical decision that belongs in the record, so it is persisted in openEHR using the
+      <a href={ckm('INSTRUCTION.service_request.v1')} {...ext}>Service request<span class="visually-hidden"> (opens in a new window)</span></a> archetype.
+    </p>
+    <p>
+      Getting the sample to the laboratory and back is workflow. A <a href={resourceHref('Task')}>Task</a> in FHIR tracks
+      it, and its <code>focus</code> points at the order in openEHR: a second binding. The
+      <a href={resourceHref('Specimen')}>Specimen</a> is split: container and tracking details stay in FHIR, while the
+      details that matter to the result are recorded with it in openEHR.
+    </p>
+    <p>
+      The laboratory sends its result as a FHIR <a href={resourceHref('DiagnosticReport')}>DiagnosticReport</a>. That is
+      exchange, and exchange is always FHIR. The practice persists the result in openEHR, using the
+      <a href={ckm('OBSERVATION.laboratory_test_result.v1')} {...ext}>Laboratory test result<span class="visually-hidden"> (opens in a new window)</span></a>
+      archetype, and does not keep the incoming FHIR copy as a second source of truth.
+    </p>
+
+    <h2 id="review">5. The GP's review</h2>
+    <p>
+      The HbA1c is higher than the target, so the GP updates the diabetes problem and changes the medication.
+    </p>
+    <ul>
+      <li>
+        The problem update is a <a href={resourceHref('Condition')}>Condition</a>, persisted in openEHR with the
+        <a href={ckm('EVALUATION.problem_diagnosis.v1')} {...ext}>Problem/Diagnosis<span class="visually-hidden"> (opens in a new window)</span></a> archetype.
+        Saving it creates a new version of the problem list composition, version 4. The booking from step 1 follows it
+        automatically, because it references the latest version.
+      </li>
+      <li>
+        The prescription is a <a href={resourceHref('MedicationRequest')}>MedicationRequest</a>, persisted in openEHR
+        with the <a href={ckm('INSTRUCTION.medication_order.v3')} {...ext}>Medication order<span class="visually-hidden"> (opens in a new window)</span></a> archetype.
+      </li>
+      <li>
+        The medicine itself is a <a href={resourceHref('Medication')}>Medication</a>, which is split: the product
+        catalogue entry stays in FHIR, and the details of what this patient takes are recorded within the order in
+        openEHR.
+      </li>
+    </ul>
+
+    <h2 id="follow-up">6. Booking the follow-up</h2>
+    <p>
+      The GP asks for a follow-up in three months, to check the effect of the new medication. This appointment is
+      persisted in FHIR like the first. But its reason should record exactly what the decision was based on: the
+      diabetes problem as the GP left it, not whatever the problem list says later. So it uses the
+      <a href={href('bindings/#identifier')}>exact-version form</a>, and adds the
+      <a href={href('bindings/#path')}>path extension</a> to point at the diabetes entry rather than the whole list. In
+      this example the diabetes is the second entry in the composition, and the list holds several problem entries with
+      the same archetype, so the path uses a position:
+    </p>
+    <JsonCode code={`"reasonReference": [{
+  "extension": [{
+    "url": "https://example.org/fhir/StructureDefinition/openehr-path",
+    "valueString": "${path}"
+  }],
+  "type": "Condition",
+  "identifier": {
+    "system": "${sysBase}/composition-version",
+    "value": "${ehrId}/${problemListUid}::${ns}::4"
+  },
+  "display": "Type 2 diabetes mellitus"
+}]`} segments={[[ehrId, 'part-ehr'], ['/', null], [problemListUid, 'part-uid'], ['::', null], [ns, 'part-ns'], ['::', null], ['4', 'part-ver']]} highlight={[[path, 'part-path']]} />
+    <p class="key-line">
+      <span><span class="key part-ehr"></span><code>ehr_id</code></span>
+      <span><span class="key part-uid"></span>Composition uid</span>
+      <span><span class="key part-ns"></span>Namespace</span>
+      <span><span class="key part-ver"></span>Version</span>
+      <span><span class="key part-path"></span>Path</span>
+    </p>
+    <p>
+      The two appointments show the trade-off. The first follows the problem as it changes, but can only point at the
+      whole list. The second points at one entry, but only in one version, which is what an audit of the decision needs.
+    </p>
+
+    <h2 id="sharing">7. Sharing with the hospital</h2>
+    <p>
+      The hospital's diabetes clinic asks for the patient's recent results and problems through a FHIR API. The API
+      presents the openEHR data as FHIR <a href={resourceHref('Observation')}>Observation</a> and
+      <a href={resourceHref('Condition')}>Condition</a> resources, derived when they are requested. Nothing is copied
+      into a FHIR store, so there is only ever one source of truth for each piece of clinical data. Behind the API, the
+      server finds the patient's <code>ehr_id</code>, which openEHR needs and a FHIR read does not (see
+      <a href={href('resource-identity/#no-patient-id')}>Resource identity</a>).
+    </p>
+
+    <h2 id="landed">Where everything landed</h2>
+    <div class="landed">
+      <section class="landed-col landed-fhir" aria-labelledby="landed-fhir">
+        <h3 id="landed-fhir">Persisted in FHIR</h3>
+        <p class="muted">Running the practice: identity, scheduling, workflow and catalogues.</p>
+        <ul>{landedFhir.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <section class="landed-col landed-openehr" aria-labelledby="landed-openehr">
+        <h3 id="landed-openehr">Persisted in openEHR</h3>
+        <p class="muted">The patient's clinical record, kept for life.</p>
+        <ul>{landedOpenehr.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+
+    <h2 id="takeaways">What the example shows</h2>
+    <ul>
+      <li><strong>The split follows the data's purpose,</strong> not the system that created it. The booking system and the laboratory both speak FHIR, but only the operational data stays in FHIR.</li>
+      <li><strong>Exchange is always FHIR.</strong> FHIR carries the result in and the problems out, without becoming a second record.</li>
+      <li><strong>References cross the boundary,</strong> and each one needs a binding: here two Appointments and a Task point at openEHR data.</li>
+      <li><strong>The version matters.</strong> Follow the latest version for a live link, and pin the exact version, with a path if needed, for a record of what was relied on.</li>
+    </ul>
+
+    <FeedbackBox anchor="overview" label="Comment on this example">
+      <p>
+        <strong>Does this match how you would split the data?</strong> If your practice or system would put something
+        on the other side, or you would like another worked example, such as a hospital admission, please say so.
+      </p>
+    </FeedbackBox>
+  </article>
+</Base>
+
+<style>
+  .nowrap { white-space: nowrap; }
+  td code { font-size: 0.8rem; overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  .part-ehr { color: #6b3fa0; }
+  .part-uid { color: #1a4a8f; }
+  .part-ns { color: #9a3412; }
+  .part-ver { color: #135c2a; }
+  .part-path { color: #a3246b; }
+  .key-line { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; margin-top: -0.4rem; }
+  .key { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 2px; background: currentColor; }
+  .landed { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .landed-col { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.75rem 1rem; background: var(--color-surface); }
+  .landed-col h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .landed-col p { margin: 0 0 0.5rem; }
+  .landed-col ul { margin: 0; padding-left: 1.2rem; }
+  .landed-fhir { border-top: 4px solid var(--series-fhir, #257de0); }
+  .landed-openehr { border-top: 4px solid var(--series-openehr, #008a17); }
+</style>

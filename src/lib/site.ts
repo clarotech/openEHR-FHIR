@@ -42,7 +42,7 @@ export function menu(): MenuItem[] {
     { label: 'Home', href: href(''), match: [''] },
     {
       label: 'Guidance',
-      match: ['decision-test/', 'verdicts/', 'bindings/', 'composition-identity/', 'resource-identity/'],
+      match: ['decision-test/', 'verdicts/', 'worked-example/', 'bindings/', 'composition-identity/', 'resource-identity/'],
       items: [
         { label: 'The decision test', href: href('decision-test/') },
         { label: 'The definition rule', href: href('decision-test/#definition-rule') },
@@ -50,6 +50,7 @@ export function menu(): MenuItem[] {
         'divider',
         { label: 'Verdicts explained', href: href('verdicts/') },
         { label: 'Split verdicts', href: href('verdicts/#split') },
+        { label: 'Worked example: a diabetes review', href: href('worked-example/') },
         { label: BINDING_LABEL, href: href('bindings/') },
         { label: 'openEHR reference profile', href: href('bindings/profile/') },
         'divider',
