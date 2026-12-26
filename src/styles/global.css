@@ -65,8 +65,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-
 
 main.container { padding-block: 1.5rem 3rem; }
 
-footer.site { border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.875rem; padding-block: 1rem; }
-footer.site .feedback { margin: 0.5rem 0 0; }
+footer.site { background: var(--color-surface); border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.875rem; padding-block: 1rem; }
 
 table { border-collapse: collapse; width: 100%; margin-block: 1rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--color-border); }
@@ -177,8 +176,11 @@ a.badge.binding:focus-visible .binding-value { text-decoration: underline; }
 }
 
 /* Footer: text on the left, social icons on the right (stacked below on narrow screens). */
-footer.site .footer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-footer.site .footer-social { display: flex; gap: 0.75rem; }
+footer.site .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer.site .footer-social { display: flex; align-items: center; gap: 0.75rem; }
+footer.site .footer-social a.comment-pill { color: var(--menu-fg); background: var(--menu-bg); border-radius: 999px; padding: 0.2rem 0.8rem; font-weight: 600; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+footer.site .footer-social a.comment-pill:hover, footer.site .footer-social a.comment-pill:focus-visible { color: #000; background: var(--menu-accent); }
+footer.site .footer-social a.comment-pill:focus-visible { outline: 2px solid var(--menu-bg); outline-offset: 2px; }
 footer.site .footer-social a { color: var(--color-muted); display: inline-flex; }
 footer.site .footer-social a:hover, footer.site .footer-social a:focus-visible { color: var(--color-text); }
 footer.site .footer-social svg { width: 1.5rem; height: 1.5rem; }
