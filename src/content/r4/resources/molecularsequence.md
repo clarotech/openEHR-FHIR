@@ -10,6 +10,11 @@ test:
 split: element
 summary: "Interpreted genomic findings go to openEHR; raw sequence and read data go to FHIR or a genomic store."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.genomic_variant_result.v1
+  - openEHR-EHR-CLUSTER.reference_sequence.v1
+  - openEHR-EHR-CLUSTER.genomic_substitution_variant.v1
+archetypes_note: "Each kind of variant has its own cluster; substitution is one example."
 ---
 
 ## Rationale

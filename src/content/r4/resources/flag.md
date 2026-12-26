@@ -10,6 +10,11 @@ test:
 split: use
 summary: "Clinical alerts go to openEHR; administrative flags go to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.precaution.v1
+  - openEHR-EHR-EVALUATION.health_risk.v1
+  - openEHR-EHR-EVALUATION.adverse_reaction_risk.v2
+archetypes_note: "CKM has no archetype for an alert as such. The alert is usually derived from a record like these."
 ---
 
 ## Rationale

@@ -9,6 +9,14 @@ test:
   meaning: yes
 summary: "Measurements, findings and results. Core clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-OBSERVATION.blood_pressure.v2
+  - openEHR-EHR-OBSERVATION.pulse.v2
+  - openEHR-EHR-OBSERVATION.body_temperature.v2
+  - openEHR-EHR-OBSERVATION.body_weight.v2
+  - openEHR-EHR-OBSERVATION.laboratory_test_result.v1
+  - openEHR-EHR-OBSERVATION.exam.v1
+archetypes_note: "Each kind of observation has its own archetype. These are common examples."
 ---
 
 ## Rationale

@@ -7,12 +7,14 @@
   "license": "(CC-BY-4.0 AND MIT)",
   "scripts": {
     "check:resources": "node scripts/check-resources.mjs",
+    "fetch:ckm": "node scripts/fetch-ckm-archetypes.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/check-resources.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {

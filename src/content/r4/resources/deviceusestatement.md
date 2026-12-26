@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "A statement that the patient uses a device. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.device_summary.v0
+  - openEHR-EHR-CLUSTER.device.v1
 ---
 
 ## Rationale

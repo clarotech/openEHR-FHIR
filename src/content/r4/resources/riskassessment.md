@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "An assessment of the patient's risk. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.health_risk.v1
+archetypes_note: "Scored risk tools, such as stroke or bleeding risk scores, have their own OBSERVATION archetypes in the CKM."
 ---
 
 ## Rationale

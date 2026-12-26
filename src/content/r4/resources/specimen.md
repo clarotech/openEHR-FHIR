@@ -10,6 +10,10 @@ test:
 split: element
 summary: "Specimen details relevant to results go to openEHR; container tracking and processing go to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.specimen.v1
+  - openEHR-EHR-CLUSTER.specimen_container.v1
+  - openEHR-EHR-CLUSTER.specimen_processing.v1
 ---
 
 ## Rationale

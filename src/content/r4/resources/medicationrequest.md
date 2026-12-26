@@ -9,6 +9,11 @@ test:
   meaning: yes
 summary: "Medication orders and prescriptions. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-INSTRUCTION.medication_order.v3
+  - openEHR-EHR-CLUSTER.dosage.v2
+  - openEHR-EHR-CLUSTER.therapeutic_direction.v1
+  - openEHR-EHR-CLUSTER.medication_authorisation.v0
 ---
 
 ## Rationale

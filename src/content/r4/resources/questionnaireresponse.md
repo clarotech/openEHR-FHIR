@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "Answers to a form or questionnaire. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.self_reported_data.v1
+  - openEHR-EHR-OBSERVATION.symptom_sign_screening.v1
 ---
 
 ## Rationale

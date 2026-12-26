@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A recommended immunisation plan for the patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.recommendation.v2
+  - openEHR-EHR-INSTRUCTION.medication_order.v3
+archetypes_note: "A planned vaccination can also be recorded as a medication order."
 ---
 
 ## Rationale

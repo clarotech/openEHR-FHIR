@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "Relatives' health history, as relevant to the patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.family_history.v2
+  - openEHR-EHR-OBSERVATION.family_history_screening_questionnaire.v1
 ---
 
 ## Rationale

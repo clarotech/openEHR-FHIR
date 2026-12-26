@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A clinician's assessment of the patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.clinical_synopsis.v1
+  - openEHR-EHR-EVALUATION.problem_diagnosis.v1
+  - openEHR-EHR-EVALUATION.differential_diagnoses.v1
 ---
 
 ## Rationale

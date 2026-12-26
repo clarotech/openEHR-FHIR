@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A group of related requests for the patient (for example, an order set instance). Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.request.v1
+  - openEHR-EHR-INSTRUCTION.service_request.v1
+  - openEHR-EHR-INSTRUCTION.medication_order.v3
 ---
 
 ## Rationale

@@ -9,6 +9,11 @@ test:
   meaning: yes
 summary: "A prescription for glasses or contact lenses. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.refraction_details.v0
+  - openEHR-EHR-OBSERVATION.refraction.v0
+  - openEHR-EHR-INSTRUCTION.therapeutic_item_order.v1
+archetypes_note: "CKM has no vision prescription archetype. The refraction details cluster can request a new prescription, and the therapeutic item order can order the lenses."
 ---
 
 ## Rationale

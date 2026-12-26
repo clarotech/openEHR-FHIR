@@ -9,6 +9,8 @@ test:
   meaning: yes
 summary: "A clinical goal for the patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.goal.v1
 ---
 
 ## Rationale

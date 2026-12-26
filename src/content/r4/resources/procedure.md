@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "Procedures performed on or for a patient. Core clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-ACTION.procedure.v1
+  - openEHR-EHR-COMPOSITION.report-procedure.v1
 ---
 
 ## Rationale

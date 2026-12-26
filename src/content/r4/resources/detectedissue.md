@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A detected clinical issue (for example, a drug interaction) and how it was managed. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.contraindication.v1
+  - openEHR-EHR-EVALUATION.precaution.v1
+archetypes_note: "A contraindication fits an issue with a planned intervention. CKM has no archetype for decision-support findings such as drug interactions, so those may need a local archetype."
 ---
 
 ## Rationale

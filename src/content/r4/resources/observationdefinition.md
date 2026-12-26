@@ -9,6 +9,9 @@ test:
   meaning: no
 summary: "Defines an observation (units, ranges). The openEHR template and archetypes define this."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-OBSERVATION.blood_pressure.v2
+archetypes_note: "The archetype is itself the definition. For example, the blood pressure archetype defines the structure, units and constraints of a blood pressure."
 ---
 
 ## Rationale

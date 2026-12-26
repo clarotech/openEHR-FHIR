@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A statement of medication use (current or past). Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-OBSERVATION.medication_statement.v0
+  - openEHR-EHR-EVALUATION.medication_summary.v1
+  - openEHR-EHR-COMPOSITION.medication_list.v1
 ---
 
 ## Rationale

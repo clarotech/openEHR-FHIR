@@ -1,0 +1,376 @@
+{
+  "source": "https://ckm.openehr.org/ckm/rest/v1/archetypes?size=5000",
+  "fetched": "2026-12-26",
+  "archetypes": {
+    "openEHR-EHR-ACTION.care_plan.v0": {
+      "name": "Care Plan",
+      "status": "DRAFT",
+      "cid": "1013.1.1655"
+    },
+    "openEHR-EHR-ACTION.informed_consent.v0": {
+      "name": "Informed consent",
+      "status": "DRAFT",
+      "cid": "1013.1.1303"
+    },
+    "openEHR-EHR-ACTION.medication.v1": {
+      "name": "Medication management",
+      "status": "PUBLISHED",
+      "cid": "1013.1.123"
+    },
+    "openEHR-EHR-ACTION.procedure.v1": {
+      "name": "Procedure",
+      "status": "PUBLISHED",
+      "cid": "1013.1.204"
+    },
+    "openEHR-EHR-ACTION.service.v1": {
+      "name": "Service",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2374"
+    },
+    "openEHR-EHR-CLUSTER.adverse_reaction_event.v1": {
+      "name": "Adverse reaction event",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5795"
+    },
+    "openEHR-EHR-CLUSTER.anatomical_location.v1": {
+      "name": "Anatomical location",
+      "status": "PUBLISHED",
+      "cid": "1013.1.587"
+    },
+    "openEHR-EHR-CLUSTER.anatomical_location_precise.v0": {
+      "name": "Precise anatomical location",
+      "status": "DRAFT",
+      "cid": "1013.1.1928"
+    },
+    "openEHR-EHR-CLUSTER.anatomical_location_relative.v2": {
+      "name": "Relative anatomical location",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4863"
+    },
+    "openEHR-EHR-CLUSTER.device.v1": {
+      "name": "Medical device",
+      "status": "PUBLISHED",
+      "cid": "1013.1.17"
+    },
+    "openEHR-EHR-CLUSTER.dosage.v2": {
+      "name": "Dosage",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5948"
+    },
+    "openEHR-EHR-CLUSTER.genomic_substitution_variant.v1": {
+      "name": "Genomic substitution variant",
+      "status": "PUBLISHED",
+      "cid": "1013.1.3757"
+    },
+    "openEHR-EHR-CLUSTER.genomic_variant_result.v1": {
+      "name": "Genomic variant result",
+      "status": "PUBLISHED",
+      "cid": "1013.1.3759"
+    },
+    "openEHR-EHR-CLUSTER.laboratory_test_analyte.v1": {
+      "name": "Laboratory analyte result",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2881"
+    },
+    "openEHR-EHR-CLUSTER.media_file.v1": {
+      "name": "Media file",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1800"
+    },
+    "openEHR-EHR-CLUSTER.medication.v2": {
+      "name": "Medication details",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5947"
+    },
+    "openEHR-EHR-CLUSTER.medication_authorisation.v0": {
+      "name": "Medication authorisation",
+      "status": "DRAFT",
+      "cid": "1013.1.2300"
+    },
+    "openEHR-EHR-CLUSTER.medication_supply_amount.v0": {
+      "name": "Medication supply amount",
+      "status": "DRAFT",
+      "cid": "1013.1.2453"
+    },
+    "openEHR-EHR-CLUSTER.problem_qualifier.v2": {
+      "name": "Problem/Diagnosis qualifier",
+      "status": "PUBLISHED",
+      "cid": "1013.1.6653"
+    },
+    "openEHR-EHR-CLUSTER.reference_sequence.v1": {
+      "name": "Reference sequence",
+      "status": "PUBLISHED",
+      "cid": "1013.1.3762"
+    },
+    "openEHR-EHR-CLUSTER.refraction_details.v0": {
+      "name": "Refraction Details",
+      "status": "REVIEWSUSPENDED",
+      "cid": "1013.1.1292"
+    },
+    "openEHR-EHR-CLUSTER.specimen.v1": {
+      "name": "Specimen",
+      "status": "PUBLISHED",
+      "cid": "1013.1.331"
+    },
+    "openEHR-EHR-CLUSTER.specimen_container.v1": {
+      "name": "Specimen container",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2193"
+    },
+    "openEHR-EHR-CLUSTER.specimen_processing.v1": {
+      "name": "Specimen processing",
+      "status": "PUBLISHED",
+      "cid": "1013.1.358"
+    },
+    "openEHR-EHR-CLUSTER.therapeutic_direction.v1": {
+      "name": "Therapeutic direction",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2753"
+    },
+    "openEHR-EHR-COMPOSITION.adverse_reaction_list.v1": {
+      "name": "Adverse reaction list",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1425"
+    },
+    "openEHR-EHR-COMPOSITION.care_plan.v0": {
+      "name": "Care plan",
+      "status": "DRAFT",
+      "cid": "1013.1.1656"
+    },
+    "openEHR-EHR-COMPOSITION.encounter.v1": {
+      "name": "Encounter",
+      "status": "PUBLISHED",
+      "cid": "1013.1.120"
+    },
+    "openEHR-EHR-COMPOSITION.medication_list.v1": {
+      "name": "Medication list",
+      "status": "PUBLISHED",
+      "cid": "1013.1.286"
+    },
+    "openEHR-EHR-COMPOSITION.problem_list.v2": {
+      "name": "Problem list",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4726"
+    },
+    "openEHR-EHR-COMPOSITION.progress_note.v0": {
+      "name": "Progress Note",
+      "status": "DRAFT",
+      "cid": "1013.1.1640"
+    },
+    "openEHR-EHR-COMPOSITION.report-procedure.v1": {
+      "name": "Procedure report",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1322"
+    },
+    "openEHR-EHR-COMPOSITION.report-result.v1": {
+      "name": "Result report",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1324"
+    },
+    "openEHR-EHR-COMPOSITION.report.v1": {
+      "name": "Report",
+      "status": "PUBLISHED",
+      "cid": "1013.1.677"
+    },
+    "openEHR-EHR-COMPOSITION.request.v1": {
+      "name": "Request for service",
+      "status": "PUBLISHED",
+      "cid": "1013.1.18"
+    },
+    "openEHR-EHR-COMPOSITION.self_reported_data.v1": {
+      "name": "Self-reported data",
+      "status": "PUBLISHED",
+      "cid": "1013.1.6343"
+    },
+    "openEHR-EHR-COMPOSITION.transfer_summary.v1": {
+      "name": "Transfer of care summary",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1970"
+    },
+    "openEHR-EHR-COMPOSITION.vaccination_list.v0": {
+      "name": "Vaccination list",
+      "status": "DRAFT",
+      "cid": "1013.1.1424"
+    },
+    "openEHR-EHR-EVALUATION.advance_care_directive.v2": {
+      "name": "Advance care directive",
+      "status": "PUBLISHED",
+      "cid": "1013.1.6499"
+    },
+    "openEHR-EHR-EVALUATION.advance_intervention_decisions.v1": {
+      "name": "Advance intervention decisions",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4902"
+    },
+    "openEHR-EHR-EVALUATION.adverse_reaction_risk.v2": {
+      "name": "Adverse reaction risk",
+      "status": "PUBLISHED",
+      "cid": "1013.1.7022"
+    },
+    "openEHR-EHR-EVALUATION.clinical_synopsis.v1": {
+      "name": "Clinical synopsis",
+      "status": "PUBLISHED",
+      "cid": "1013.1.409"
+    },
+    "openEHR-EHR-EVALUATION.contraindication.v1": {
+      "name": "Contraindication",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1388"
+    },
+    "openEHR-EHR-EVALUATION.device_summary.v0": {
+      "name": "Medical device summary",
+      "status": "DRAFT",
+      "cid": "1013.1.2381"
+    },
+    "openEHR-EHR-EVALUATION.differential_diagnoses.v1": {
+      "name": "Differential diagnoses",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1670"
+    },
+    "openEHR-EHR-EVALUATION.exclusion_specific.v1": {
+      "name": "Exclusion - specific",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2737"
+    },
+    "openEHR-EHR-EVALUATION.family_history.v2": {
+      "name": "Family history summary",
+      "status": "REASSESS_DRAFT",
+      "cid": "1013.1.2469"
+    },
+    "openEHR-EHR-EVALUATION.food_nutrition_summary.v0": {
+      "name": "Food and nutrition summary",
+      "status": "DRAFT",
+      "cid": "1013.1.2755"
+    },
+    "openEHR-EHR-EVALUATION.goal.v1": {
+      "name": "Goal",
+      "status": "PUBLISHED",
+      "cid": "1013.1.124"
+    },
+    "openEHR-EHR-EVALUATION.health_risk.v1": {
+      "name": "Health risk assessment",
+      "status": "PUBLISHED",
+      "cid": "1013.1.176"
+    },
+    "openEHR-EHR-EVALUATION.medication_summary.v1": {
+      "name": "Medication summary",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2825"
+    },
+    "openEHR-EHR-EVALUATION.precaution.v1": {
+      "name": "Precaution",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2593"
+    },
+    "openEHR-EHR-EVALUATION.problem_diagnosis.v1": {
+      "name": "Problem/Diagnosis",
+      "status": "PUBLISHED",
+      "cid": "1013.1.169"
+    },
+    "openEHR-EHR-EVALUATION.reason_for_encounter.v1": {
+      "name": "Reason for encounter",
+      "status": "PUBLISHED",
+      "cid": "1013.1.290"
+    },
+    "openEHR-EHR-EVALUATION.recommendation.v2": {
+      "name": "Recommendation",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5755"
+    },
+    "openEHR-EHR-EVALUATION.vaccination_summary.v0": {
+      "name": "Vaccination summary",
+      "status": "DRAFT",
+      "cid": "1013.1.1389"
+    },
+    "openEHR-EHR-INSTRUCTION.care_plan_request.v0": {
+      "name": "Care plan request",
+      "status": "DRAFT",
+      "cid": "1013.1.1653"
+    },
+    "openEHR-EHR-INSTRUCTION.informed_consent_request.v0": {
+      "name": "Informed consent request",
+      "status": "DRAFT",
+      "cid": "1013.1.1302"
+    },
+    "openEHR-EHR-INSTRUCTION.medication_order.v3": {
+      "name": "Medication order",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5946"
+    },
+    "openEHR-EHR-INSTRUCTION.notification.v0": {
+      "name": "Notification",
+      "status": "DRAFT",
+      "cid": "1013.1.2431"
+    },
+    "openEHR-EHR-INSTRUCTION.service_request.v1": {
+      "name": "Service request",
+      "status": "REASSESS_DRAFT",
+      "cid": "1013.1.614"
+    },
+    "openEHR-EHR-INSTRUCTION.therapeutic_item_order.v1": {
+      "name": "Therapeutic item order",
+      "status": "PUBLISHED",
+      "cid": "1013.1.6811"
+    },
+    "openEHR-EHR-OBSERVATION.blood_pressure.v2": {
+      "name": "Blood pressure",
+      "status": "PUBLISHED",
+      "cid": "1013.1.3574"
+    },
+    "openEHR-EHR-OBSERVATION.body_temperature.v2": {
+      "name": "Body temperature",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2796"
+    },
+    "openEHR-EHR-OBSERVATION.body_weight.v2": {
+      "name": "Body weight",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2960"
+    },
+    "openEHR-EHR-OBSERVATION.exam.v1": {
+      "name": "Physical examination findings",
+      "status": "PUBLISHED",
+      "cid": "1013.1.271"
+    },
+    "openEHR-EHR-OBSERVATION.family_history_screening_questionnaire.v1": {
+      "name": "Family history screening questionnaire",
+      "status": "PUBLISHED",
+      "cid": "1013.1.5152"
+    },
+    "openEHR-EHR-OBSERVATION.imaging_exam_result.v1": {
+      "name": "Imaging examination result",
+      "status": "PUBLISHED",
+      "cid": "1013.1.1494"
+    },
+    "openEHR-EHR-OBSERVATION.laboratory_test_result.v1": {
+      "name": "Laboratory test result",
+      "status": "PUBLISHED",
+      "cid": "1013.1.2191"
+    },
+    "openEHR-EHR-OBSERVATION.medication_statement.v0": {
+      "name": "Medication use statement",
+      "status": "REVIEWSUSPENDED",
+      "cid": "1013.1.4949"
+    },
+    "openEHR-EHR-OBSERVATION.problem_screening.v1": {
+      "name": "Problem/Diagnosis screening questionnaire",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4442"
+    },
+    "openEHR-EHR-OBSERVATION.pulse.v2": {
+      "name": "Pulse/Heart beat",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4295"
+    },
+    "openEHR-EHR-OBSERVATION.refraction.v0": {
+      "name": "Refraction assessment",
+      "status": "DRAFT",
+      "cid": "1013.1.1399"
+    },
+    "openEHR-EHR-OBSERVATION.symptom_sign_screening.v1": {
+      "name": "Symptom/sign screening questionnaire",
+      "status": "PUBLISHED",
+      "cid": "1013.1.4432"
+    }
+  }
+}

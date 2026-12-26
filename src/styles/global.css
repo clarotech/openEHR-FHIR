@@ -184,3 +184,15 @@ footer.site .footer-social a.comment-pill:focus-visible { outline: 2px solid var
 footer.site .footer-social a { color: var(--color-muted); display: inline-flex; }
 footer.site .footer-social a:hover, footer.site .footer-social a:focus-visible { color: var(--color-text); }
 footer.site .footer-social svg { width: 1.5rem; height: 1.5rem; }
+
+/* Suggested openEHR archetypes, beneath "openEHR equivalent" on resource pages (src/lib/archetype-suggestions.mjs). */
+.archetypes { margin: 0.5rem 0 1rem; padding: 0.75rem 1rem; background: var(--color-surface); border: 1px dashed var(--color-border); border-radius: var(--radius); }
+.archetypes p { margin: 0 0 0.4rem; }
+.archetypes .archetypes-caveat, .archetypes .archetypes-note { color: var(--color-muted); font-size: 0.9rem; }
+.archetypes .archetypes-note { margin: 0.5rem 0 0; }
+.archetypes ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+.archetypes li { margin: 0.2rem 0; }
+.archetypes li code { font-size: 0.8rem; }
+.ckm-status { display: inline-block; padding: 0 0.5rem; border-radius: 999px; font-size: 0.75rem; line-height: 1.5; white-space: nowrap; border: 1px solid; }
+.ckm-published { color: #135c2a; border-color: #8fc79f; background: #eef8f0; }
+.ckm-draft { color: #7a4d00; border-color: #e2c27a; background: #fdf6e3; }

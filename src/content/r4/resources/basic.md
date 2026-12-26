@@ -10,6 +10,7 @@ test:
 split: use
 summary: "Clinical concepts not modelled elsewhere go to openEHR; operational concepts go to FHIR."
 last_reviewed: null
+archetypes_note: "Basic stands in for many different concepts, so no single archetype fits. Search the CKM for the concept the Basic resource represents."
 ---
 
 ## Rationale

@@ -9,6 +9,10 @@ test:
   meaning: no
 summary: "Defines a form. The openEHR template replaces it."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-OBSERVATION.symptom_sign_screening.v1
+  - openEHR-EHR-OBSERVATION.problem_screening.v1
+archetypes_note: "The template is the definition. CKM's screening archetypes model common questionnaire content."
 ---
 
 ## Rationale

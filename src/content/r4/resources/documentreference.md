@@ -10,6 +10,10 @@ test:
 split: use
 summary: "Clinical documents that are part of the patient's record go to openEHR; document-registry indexing goes to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.media_file.v1
+  - openEHR-EHR-COMPOSITION.report.v1
+archetypes_note: "The media file cluster holds the document, or a link to it, with its metadata."
 ---
 
 ## Rationale

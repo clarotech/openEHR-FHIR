@@ -10,6 +10,11 @@ test:
 split: use
 summary: "Curated clinical lists go to openEHR; worklists and operational lists go to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.problem_list.v2
+  - openEHR-EHR-COMPOSITION.medication_list.v1
+  - openEHR-EHR-COMPOSITION.adverse_reaction_list.v1
+  - openEHR-EHR-COMPOSITION.vaccination_list.v0
 ---
 
 ## Rationale

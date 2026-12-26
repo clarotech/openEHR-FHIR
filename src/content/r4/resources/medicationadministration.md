@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "A medication given to the patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-ACTION.medication.v1
+  - openEHR-EHR-CLUSTER.medication.v2
+  - openEHR-EHR-CLUSTER.dosage.v2
 ---
 
 ## Rationale

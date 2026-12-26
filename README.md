@@ -50,6 +50,9 @@ test:                        # yes | no | partial for each criterion
 split: element               # element | use (Split only)
 summary: "One line shown in the index."
 last_reviewed: null          # required (YYYY-MM-DD) once status is reviewed
+archetypes:                  # suggested CKM archetypes (openEHR and Split only)
+  - openEHR-EHR-EVALUATION.reason_for_encounter.v1
+archetypes_note: "Optional note shown with the suggestions, or in place of them when none fits."
 ---
 ```
 
@@ -67,6 +70,23 @@ The check also enforces consistency:
 - An openEHR verdict reached by the test needs all three criteria to be `yes`.
 - A FHIR verdict reached by the test needs at least one `no`.
 - Not applicable always goes with `basis: not-applicable`.
+
+### Suggested archetypes
+
+openEHR and Split pages suggest archetypes from the openEHR Clinical Knowledge Manager (CKM), or give an
+`archetypes_note` saying why none fits. They appear in a box beneath the "openEHR equivalent" heading, inserted by
+the Markdown plugin in `src/lib/archetype-suggestions.mjs`. The box says they are suggestions, not a definitive
+mapping.
+
+Each archetype's name and CKM status (published, draft and so on) come from `data/ckm-archetypes.json`. After
+adding or changing suggestions, refresh that file from the CKM:
+
+```sh
+npm run fetch:ckm
+```
+
+The script warns about any archetype the CKM doesn't know, or that has a newer version. The resource check fails if
+a page suggests an archetype missing from the file. The build itself never calls the CKM.
 
 ### FHIR→openEHR binding tags
 

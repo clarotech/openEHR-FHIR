@@ -9,6 +9,8 @@ test:
   meaning: yes
 summary: "Clinical photos, video and audio. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.media_file.v1
 ---
 
 ## Rationale

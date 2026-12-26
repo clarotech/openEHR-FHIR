@@ -10,6 +10,11 @@ test:
 split: use
 summary: "Clinical correspondence goes to openEHR; system notifications and operational messages go to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.report.v1
+  - openEHR-EHR-COMPOSITION.transfer_summary.v1
+  - openEHR-EHR-COMPOSITION.request.v1
+archetypes_note: "The right archetype depends on the kind of correspondence: a letter or report, a transfer of care, or a referral."
 ---
 
 ## Rationale

@@ -6,6 +6,7 @@
 //   a resource outside that list.
 // - Front-matter fields hold valid values, and the verdict agrees with the test results.
 // - Each page has the sections its verdict requires.
+// - openEHR and Split pages suggest archetypes (or explain why none fits), each known to data/ckm-archetypes.json.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -22,7 +23,11 @@ const STATUSES = ['draft', 'reviewed'];
 const BASES = ['test', 'definition-rule', 'not-applicable'];
 const TEST_ANSWERS = ['yes', 'no', 'partial'];
 const SPLIT_KINDS = ['element', 'use'];
-const ALLOWED_KEYS = ['name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed', 'no_bindings'];
+const ALLOWED_KEYS = [
+  'name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed', 'no_bindings', 'archetypes', 'archetypes_note',
+];
+const ARCHETYPE_ID = /^openEHR-EHR-[A-Z_]+\.[\w-]+\.v\d+$/;
+const ckm = JSON.parse(readFileSync(join(root, 'data', 'ckm-archetypes.json'), 'utf8')).archetypes;
 
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
@@ -71,6 +76,25 @@ for (const file of files) {
     err(file, 'no_bindings must give the reason no bindings are needed');
   }
   if (fm.status === 'reviewed' && !fm.last_reviewed) err(file, 'a reviewed page needs last_reviewed');
+
+  // Suggested archetypes.
+  if (fm.archetypes !== undefined) {
+    if (!Array.isArray(fm.archetypes) || !fm.archetypes.length) err(file, 'archetypes must be a non-empty list of archetype ids');
+    else
+      for (const id of fm.archetypes) {
+        if (!ARCHETYPE_ID.test(id)) err(file, `"${id}" is not an archetype id like openEHR-EHR-OBSERVATION.blood_pressure.v2`);
+        else if (!ckm[id]) err(file, `${id} is not in data/ckm-archetypes.json: run npm run fetch:ckm`);
+      }
+  }
+  if (fm.archetypes_note !== undefined && (typeof fm.archetypes_note !== 'string' || !fm.archetypes_note.trim())) {
+    err(file, 'archetypes_note must be text');
+  }
+  if (['openehr', 'split'].includes(fm.verdict) && !fm.archetypes && !fm.archetypes_note) {
+    err(file, 'an openEHR or Split page needs archetypes, or archetypes_note saying why none fits');
+  }
+  if (!['openehr', 'split'].includes(fm.verdict) && (fm.archetypes || fm.archetypes_note)) {
+    err(file, 'archetypes are only shown for openEHR and Split verdicts');
+  }
 
   const t = fm.test ?? {};
   const answers = ['patient', 'record', 'meaning'].map((k) => t[k]);

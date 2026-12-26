@@ -10,6 +10,7 @@ test:
 split: use
 summary: "openEHR's built-in audit for openEHR data; FHIR Provenance for FHIR data."
 last_reviewed: null
+archetypes_note: "No archetype is needed: audit details and attestations are part of the openEHR reference model."
 ---
 
 ## Rationale

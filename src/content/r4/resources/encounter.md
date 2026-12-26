@@ -10,6 +10,11 @@ test:
 split: element
 summary: "Administrative encounter management in FHIR; the clinical context of what was recorded in openEHR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.encounter.v1
+  - openEHR-EHR-EVALUATION.reason_for_encounter.v1
+  - openEHR-EHR-COMPOSITION.transfer_summary.v1
+archetypes_note: "The clinical context (time, setting, facility, participants) is part of every composition, not an archetype."
 ---
 
 ## Rationale

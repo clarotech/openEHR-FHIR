@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "An adverse event affecting a patient. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.adverse_reaction_event.v1
+  - openEHR-EHR-EVALUATION.adverse_reaction_risk.v2
+archetypes_note: "These cover reactions to a substance. CKM has no archetype for adverse events in general, such as patient-safety incidents, so those may need a local archetype."
 ---
 
 ## Rationale

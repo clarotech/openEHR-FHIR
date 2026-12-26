@@ -9,6 +9,12 @@ test:
   meaning: yes
 summary: "Allergies and intolerances. Core clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.adverse_reaction_risk.v2
+  - openEHR-EHR-CLUSTER.adverse_reaction_event.v1
+  - openEHR-EHR-EVALUATION.exclusion_specific.v1
+  - openEHR-EHR-COMPOSITION.adverse_reaction_list.v1
+archetypes_note: "Use the exclusion archetype for statements such as \"no known allergies\"."
 ---
 
 ## Rationale

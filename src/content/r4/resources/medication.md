@@ -10,6 +10,8 @@ test:
 split: use
 summary: "Product catalogue entries go to FHIR; patient-specific medication details go to openEHR, within the order."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-CLUSTER.medication.v2
 ---
 
 ## Rationale

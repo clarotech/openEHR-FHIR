@@ -9,6 +9,11 @@ test:
   meaning: yes
 summary: "Results and interpretation of diagnostic tests. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-OBSERVATION.laboratory_test_result.v1
+  - openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  - openEHR-EHR-COMPOSITION.report-result.v1
+  - openEHR-EHR-CLUSTER.laboratory_test_analyte.v1
 ---
 
 ## Rationale

@@ -10,6 +10,9 @@ test:
 split: use
 summary: "Subscriptions to openEHR-persisted clinical data go with openEHR; subscriptions to FHIR-persisted data stay in FHIR."
 last_reviewed: 2026-12-19
+archetypes:
+  - openEHR-EHR-INSTRUCTION.notification.v0
+archetypes_note: "An early-stage archetype for a notice triggered at a time or by an event."
 ---
 
 ## Rationale

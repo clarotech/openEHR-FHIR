@@ -10,6 +10,11 @@ test:
 split: use
 summary: "Consent to treatment, advance directives and research consent go to openEHR; record-sharing consent goes to FHIR."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-INSTRUCTION.informed_consent_request.v0
+  - openEHR-EHR-ACTION.informed_consent.v0
+  - openEHR-EHR-EVALUATION.advance_care_directive.v2
+  - openEHR-EHR-EVALUATION.advance_intervention_decisions.v1
 ---
 
 ## Rationale

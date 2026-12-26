@@ -9,6 +9,9 @@ test:
   meaning: yes
 summary: "An evaluation of whether doses count towards protection. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-EVALUATION.vaccination_summary.v0
+archetypes_note: "The vaccination summary records status for each disease. CKM has no archetype for evaluating a single dose against a schedule."
 ---
 
 ## Rationale

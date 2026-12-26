@@ -9,6 +9,11 @@ test:
   meaning: yes
 summary: "A clinical document. openEHR compositions are the native equivalent."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-COMPOSITION.encounter.v1
+  - openEHR-EHR-COMPOSITION.report.v1
+  - openEHR-EHR-COMPOSITION.progress_note.v0
+archetypes_note: "Any COMPOSITION archetype can be used, chosen by the kind of document. These are among the most general."
 ---
 
 ## Rationale

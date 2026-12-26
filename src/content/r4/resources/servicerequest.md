@@ -9,6 +9,10 @@ test:
   meaning: yes
 summary: "Orders and referrals for services. Clinical record."
 last_reviewed: null
+archetypes:
+  - openEHR-EHR-INSTRUCTION.service_request.v1
+  - openEHR-EHR-ACTION.service.v1
+  - openEHR-EHR-COMPOSITION.request.v1
 ---
 
 ## Rationale
