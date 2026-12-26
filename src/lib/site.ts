@@ -1,6 +1,6 @@
 import { href } from './resources';
 import { VERDICTS, VERDICT_LABEL } from './verdicts';
-import { BINDING_LABEL } from './bindings';
+import { REFERENCES_LABEL } from './openehr-references';
 import list from '../../data/fhir-r4-resources.json';
 import pkg from '../../package.json';
 
@@ -42,7 +42,7 @@ export function menu(): MenuItem[] {
     { label: 'Home', href: href(''), match: [''] },
     {
       label: 'Guidance',
-      match: ['decision-test/', 'verdicts/', 'worked-example/', 'bindings/', 'composition-identity/', 'resource-identity/'],
+      match: ['decision-test/', 'verdicts/', 'worked-example/', 'references/', 'composition-identity/', 'resource-identity/'],
       items: [
         { label: 'The decision test', href: href('decision-test/') },
         { label: 'The definition rule', href: href('decision-test/#definition-rule') },
@@ -50,10 +50,11 @@ export function menu(): MenuItem[] {
         'divider',
         { label: 'Verdicts explained', href: href('verdicts/') },
         { label: 'Split verdicts', href: href('verdicts/#split') },
+        'divider',
+        { label: REFERENCES_LABEL, href: href('references/') },
+        { label: 'openEHR→FHIR references', href: href('references/openehr-to-fhir/') },
+        { label: 'openEHR reference profile', href: href('references/profile/') },
         { label: 'Worked example: a diabetes review', href: href('worked-example/') },
-        { label: BINDING_LABEL, href: href('bindings/') },
-        { label: 'openEHR reference profile', href: href('bindings/profile/') },
-        { label: 'openEHR→FHIR references', href: href('bindings/openehr-to-fhir/') },
         'divider',
         { label: 'Composition identity (openEHR)', href: href('composition-identity/') },
         { label: 'Resource identity (FHIR)', href: href('resource-identity/') },
@@ -77,7 +78,7 @@ export function menu(): MenuItem[] {
       items: [
         ...VERDICTS.map((v) => ({ label: VERDICT_LABEL[v], href: href(`r4/?verdict=${v}`) })),
         'divider',
-        { label: BINDING_LABEL, href: href('r4/?binding=yes') },
+        { label: REFERENCES_LABEL, href: href('r4/?references=yes') },
         { label: 'Still draft', href: href('r4/?status=draft') },
       ],
     },

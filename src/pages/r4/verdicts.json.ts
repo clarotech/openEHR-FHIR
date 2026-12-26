@@ -1,11 +1,11 @@
 /**
  * The verdicts as data: /r4/verdicts.json, built from the resource pages on every build.
  * One entry per FHIR R4 resource, with its verdict, test results, split kind, suggested archetypes and the
- * elements that need FHIR->openEHR bindings. Licensed CC BY 4.0, like the rest of the content.
+ * elements with FHIR->openEHR references. Licensed CC BY 4.0, like the rest of the content.
  */
 import type { APIRoute } from 'astro';
 import { getResources, resourceHref, href, fhirList } from '../../lib/resources';
-import { computeBindings } from '../../lib/bindings';
+import { computeOpenehrReferences } from '../../lib/openehr-references';
 import { REPO_URL, SITE_VERSION } from '../../lib/site';
 import ckmData from '../../../data/ckm-archetypes.json';
 
@@ -13,7 +13,7 @@ const ckm = ckmData.archetypes as Record<string, { name: string; status: string;
 
 export const GET: APIRoute = async ({ site }) => {
   const resources = await getResources();
-  const bindings = computeBindings(resources);
+  const openehrRefs = computeOpenehrReferences(resources);
   const abs = (path: string) => (site ? new URL(path, site).href : path);
 
   const body = {
@@ -55,12 +55,12 @@ export const GET: APIRoute = async ({ site }) => {
           url: `https://ckm.openehr.org/ckm/archetypes/${id}`,
         })),
         archetypesNote: d.archetypes_note ?? null,
-        bindings: (bindings.get(d.name)?.required ?? []).map((b) => ({
+        openehrReferences: (openehrRefs.get(d.name)?.required ?? []).map((b) => ({
           element: b.path,
           openehrTargets: b.openehrTargets,
           anyType: b.anyType,
         })),
-        noBindings: d.no_bindings ?? null,
+        noOpenehrReferences: d.no_openehr_references ?? null,
       };
     }),
   };

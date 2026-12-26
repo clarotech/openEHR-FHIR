@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import JsonCode from '../../components/JsonCode.astro';
 import FeedbackBox from '../../components/FeedbackBox.astro';
 import { href, resourceHref } from '../../lib/resources';
-import { BINDING_LABEL } from '../../lib/bindings';
+import { REFERENCES_LABEL } from '../../lib/openehr-references';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const BASE_TYPES = 'https://specifications.openehr.org/releases/BASE/latest/base_types.html';
@@ -31,7 +31,7 @@ const partyTypes: [string, string, string][] = [
   <article class="prose">
     <h1>Proposal: referencing FHIR resources from openEHR</h1>
     <p class="muted">
-      The other direction to <a href={href('bindings/')}>{BINDING_LABEL}</a>. This is a suggestion, not part of the
+      The other direction to <a href={href('references/')}>{REFERENCES_LABEL}</a>. This is a suggestion, not part of the
       FHIR or openEHR specifications.
     </p>
     <p>

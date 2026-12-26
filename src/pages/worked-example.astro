@@ -4,7 +4,7 @@ import JsonCode from '../components/JsonCode.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
 import FeedbackBox from '../components/FeedbackBox.astro';
 import { getResources, resourceHref, href } from '../lib/resources';
-import { BINDING_LABEL } from '../lib/bindings';
+import { REFERENCES_LABEL } from '../lib/openehr-references';
 
 // Verdicts come from the resource pages, so this example stays in step when a verdict changes.
 const resources = await getResources();
@@ -61,7 +61,7 @@ const landedOpenehr = [
       This page follows one patient through an annual type 2 diabetes review at a GP practice. At each step it shows
       which data is persisted in openEHR and which in FHIR, using this site's verdicts, the
       <a href={href('decision-test/')}>decision test</a> behind them, the suggested archetypes, and the proposals for
-      <a href={href('bindings/')}>referencing openEHR data from FHIR</a>.
+      <a href={href('references/')}>referencing openEHR data from FHIR</a>.
     </p>
     <p class="muted">
       The patient, practice and identifiers are fictional. The verdict badges are read from the resource pages, so they
@@ -102,9 +102,9 @@ const landedOpenehr = [
     </p>
     <p>
       The appointment's <code>reasonReference</code> is the patient's diabetes, and problems are persisted in openEHR. So
-      this is the first <a href={href('bindings/')}>{BINDING_LABEL}</a> reference. The booking should follow the
+      this is the first <a href={href('references/')}>{REFERENCES_LABEL}</a> reference. The booking should follow the
       problem as it is updated, so it uses the
-      <a href={href('bindings/#identifier')}>latest-version form</a> of the Identifier. Here the diabetes is one entry in
+      <a href={href('references/#identifier')}>latest-version form</a> of the Identifier. Here the diabetes is one entry in
       the patient's problem list composition:
     </p>
     <JsonCode code={`"reasonReference": [{
@@ -116,7 +116,7 @@ const landedOpenehr = [
   "display": "Type 2 diabetes mellitus"
 }]`} segments={[[ehrId, 'part-ehr'], ['/', null], [problemListUid, 'part-uid']]} />
     <p>
-      A latest-version reference cannot carry a <a href={href('bindings/#path')}>path</a>, so it points at the whole
+      A latest-version reference cannot carry a <a href={href('references/#path')}>path</a>, so it points at the whole
       problem list. Step 6 shows the alternative.
     </p>
 
@@ -131,7 +131,7 @@ const landedOpenehr = [
     <p>
       The references run the other way too. Each composition's composer (the nurse or GP) and health care facility (the
       practice) are FHIR Practitioner and Organization resources, referenced from openEHR as proposed in
-      <a href={href('bindings/openehr-to-fhir/')}>referencing FHIR resources from openEHR</a>.
+      <a href={href('references/openehr-to-fhir/')}>referencing FHIR resources from openEHR</a>.
     </p>
 
     <h2 id="measurements">3. The nurse's measurements</h2>
@@ -152,7 +152,7 @@ const landedOpenehr = [
     </p>
     <p>
       Getting the sample to the laboratory and back is workflow. A <a href={resourceHref('Task')}>Task</a> in FHIR tracks
-      it, and its <code>focus</code> points at the order in openEHR: a second binding. The
+      it, and its <code>focus</code> points at the order in openEHR: a second FHIR→openEHR reference. The
       <a href={resourceHref('Specimen')}>Specimen</a> is split: container and tracking details stay in FHIR, while the
       details that matter to the result are recorded with it in openEHR.
     </p>
@@ -190,8 +190,8 @@ const landedOpenehr = [
       The GP asks for a follow-up in three months, to check the effect of the new medication. This appointment is
       persisted in FHIR like the first. But its reason should record exactly what the decision was based on: the
       diabetes problem as the GP left it, not whatever the problem list says later. So it uses the
-      <a href={href('bindings/#identifier')}>exact-version form</a>, and adds the
-      <a href={href('bindings/#path')}>path extension</a> to point at the diabetes entry rather than the whole list. In
+      <a href={href('references/#identifier')}>exact-version form</a>, and adds the
+      <a href={href('references/#path')}>path extension</a> to point at the diabetes entry rather than the whole list. In
       this example the diabetes is the second entry in the composition, and the list holds several problem entries with
       the same archetype, so the path uses a position:
     </p>
@@ -247,7 +247,7 @@ const landedOpenehr = [
     <ul>
       <li><strong>The split follows the data's purpose,</strong> not the system that created it. The booking system and the laboratory both speak FHIR, but only the operational data stays in FHIR.</li>
       <li><strong>Exchange is always FHIR.</strong> FHIR carries the result in and the problems out, without becoming a second record.</li>
-      <li><strong>References cross the boundary,</strong> and each one needs a binding: here two Appointments and a Task point at openEHR data.</li>
+      <li><strong>References cross the boundary,</strong> and each one must be resolvable: here two Appointments and a Task point at openEHR data.</li>
       <li><strong>The version matters.</strong> Follow the latest version for a live link, and pin the exact version, with a path if needed, for a record of what was relied on.</li>
     </ul>
 

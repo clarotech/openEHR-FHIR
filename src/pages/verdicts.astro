@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
-import BindingBadge from '../components/BindingBadge.astro';
+import OpenehrReferenceBadge from '../components/OpenehrReferenceBadge.astro';
 import { href, resourceHref } from '../lib/resources';
 import { VERDICT_MEANING, ANSWER_SYMBOL } from '../lib/verdicts';
-import { BINDING_LABEL } from '../lib/bindings';
+import { REFERENCES_LABEL } from '../lib/openehr-references';
 ---
 
 <Base title="Verdicts explained">
@@ -59,10 +59,10 @@ import { BINDING_LABEL } from '../lib/bindings';
       still shows its proposed verdict.
     </p>
 
-    <h2 id="bindings">Tag: {BINDING_LABEL}</h2>
+    <h2 id="openehr-references">Tag: {REFERENCES_LABEL}</h2>
     <p>
-      Resources with a FHIR or Split verdict can carry the <BindingBadge /> tag when they reference data persisted in
-      openEHR. See <a href={href('bindings/')}>{BINDING_LABEL}</a> for what that means and how to reference openEHR data from FHIR.
+      Resources with a FHIR or Split verdict can carry the <OpenehrReferenceBadge /> tag when they reference data persisted in
+      openEHR. See <a href={href('references/')}>{REFERENCES_LABEL}</a> for what that means and how to reference openEHR data from FHIR.
     </p>
 
     <h2 id="test-results">Test results on each page</h2>

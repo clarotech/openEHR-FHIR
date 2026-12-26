@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import BindingBadge from '../../../components/BindingBadge.astro';
+import OpenehrReferenceBadge from '../../../components/OpenehrReferenceBadge.astro';
 import VerdictBadge from '../../../components/VerdictBadge.astro';
 import FhirTree from '../../../components/FhirTree.astro';
 import { getResources, slugFor, href, resourceHref, type Resource } from '../../../lib/resources';
@@ -11,18 +11,18 @@ import {
   TEST_CRITERIA,
   ANSWER_SYMBOL,
 } from '../../../lib/verdicts';
-import { computeBindings, elementName, BINDING_LABEL, type Bindings } from '../../../lib/bindings';
+import { computeOpenehrReferences, elementName, REFERENCES_LABEL, type OpenehrReferences } from '../../../lib/openehr-references';
 
 export async function getStaticPaths() {
   const resources = await getResources();
-  const bindings = computeBindings(resources);
+  const openehrRefs = computeOpenehrReferences(resources);
   return resources.map((r) => ({
     params: { slug: slugFor(r.info.name) },
-    props: { resource: r, bindings: bindings.get(r.info.name)! },
+    props: { resource: r, refs: openehrRefs.get(r.info.name)! },
   }));
 }
 
-const { resource, bindings } = Astro.props as { resource: Resource; bindings: Bindings };
+const { resource, refs } = Astro.props as { resource: Resource; refs: OpenehrReferences };
 const { info, entry } = resource;
 const d = entry.data;
 const { Content } = await render(entry);
@@ -38,7 +38,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
     <div class="callout" class:list={[{ draft: d.status === 'draft' }]}>
       <p style="margin-top:0">
         <VerdictBadge verdict={d.verdict} status={d.status} />
-        {bindings.required.length > 0 && <BindingBadge href="#bindings" />}
+        {refs.required.length > 0 && <OpenehrReferenceBadge href="#openehr-references" />}
         <span class="muted"> · {BASIS_LABEL[d.basis]}</span>
       </p>
       <p><strong>{d.summary}</strong></p>
@@ -96,25 +96,25 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
 
     <Content />
 
-    {bindings.required.length > 0 && (
+    {refs.required.length > 0 && (
       <>
-        <h2 id="bindings">{BINDING_LABEL}</h2>
+        <h2 id="openehr-references">{REFERENCES_LABEL}</h2>
         <p>
           {d.verdict === 'split' ? `The parts of ${d.name} persisted in FHIR` : `${d.name} is persisted in FHIR, but it`}
-          {' '}has references that point to data persisted in openEHR. The implementation needs a binding for each one: a
+          {' '}has references that point to data persisted in openEHR. The implementation must be able to resolve each one: a
           way to resolve the reference to the openEHR data. For example, a FHIR API over openEHR that exposes the data as
           the referenced resource, or a reference that carries the openEHR identifiers.
         </p>
         <table aria-label="References to openEHR data">
           <thead><tr><th>Element</th><th>Type</th><th>openEHR targets</th></tr></thead>
           <tbody>
-            {bindings.required.map((el) => (
+            {refs.required.map((el) => (
               <tr>
                 <td><code>{elementName(el.path)}</code></td>
                 <td>{el.kind}</td>
                 <td>
                   {el.anyType
-                    ? <span class="ref-any" title="Any resource type: needs a binding when it points at openEHR data">Any resource type</span>
+                    ? <span class="ref-any" title="Any resource type: must be resolvable when it points at openEHR data">Any resource type</span>
                     : el.openehrTargets.map((t, i) => (
                         <>{i > 0 && ' '}<a class="ref-openehr" href={resourceHref(t)} title={`${t} is persisted in openEHR`}>{t}</a></>
                       ))}
@@ -123,19 +123,19 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
             ))}
           </tbody>
         </table>
-        {bindings.required.some((el) => el.anyType) && (
-          <p class="muted">"Any resource type" elements can point at openEHR data, so they need a binding for those references.</p>
+        {refs.required.some((el) => el.anyType) && (
+          <p class="muted">"Any resource type" elements can point at openEHR data, so those references must be resolvable there.</p>
         )}
         {d.verdict === 'split' && (
-          <p class="muted">Check each element against the split: elements persisted in openEHR don't need a binding.</p>
+          <p class="muted">Check each element against the split: elements persisted in openEHR have no FHIR→openEHR references.</p>
         )}
       </>
     )}
 
-    {d.no_bindings && (
+    {d.no_openehr_references && (
       <>
-        <h2 id="bindings">FHIR→openEHR bindings not required</h2>
-        <p>{d.no_bindings}</p>
+        <h2 id="openehr-references">No FHIR→openEHR references</h2>
+        <p>{d.no_openehr_references}</p>
       </>
     )}
 
@@ -163,7 +163,7 @@ const answerText = { yes: 'Yes', no: 'No', partial: 'Partly' } as const;
 
 <script>
   // Accessible tabs: click or arrow keys switch panels; the URL hash (#model, #guidance, or any id inside a
-  // panel such as #bindings) selects the panel on load and on hash change.
+  // panel such as #openehr-references) selects the panel on load and on hash change.
   const tablist = document.querySelector<HTMLElement>('[role="tablist"]');
   if (tablist) {
     const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];

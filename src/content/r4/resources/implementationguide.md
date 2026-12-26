@@ -9,7 +9,7 @@ test:
   meaning: no
 summary: "Packages a set of FHIR conformance rules. FHIR infrastructure."
 last_reviewed: 2026-12-19
-no_bindings: "Its references point at the conformance resources and examples packaged in the guide, not at patient data persisted in openEHR."
+no_openehr_references: "Its references point at the conformance resources and examples packaged in the guide, not at patient data persisted in openEHR."
 ---
 
 ## Rationale

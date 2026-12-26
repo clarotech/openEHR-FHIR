@@ -1,0 +1,18 @@
+---
+/**
+ * The "FHIR→openEHR references" tag as a two-part pill:
+ * "References" (white on the tag colour) | "FHIR → openEHR" (tag colour, no background).
+ * With href it is a link, for example to the page's FHIR→openEHR references section.
+ */
+import { REFERENCES_LABEL } from '../lib/openehr-references';
+
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class="badge oref" href={href} title={REFERENCES_LABEL}>
+  <span class="oref-key">References</span><span class="oref-value">FHIR → openEHR</span>
+</Tag>

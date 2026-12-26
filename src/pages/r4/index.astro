@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
-import BindingBadge from '../../components/BindingBadge.astro';
+import OpenehrReferenceBadge from '../../components/OpenehrReferenceBadge.astro';
 import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
 import { VERDICTS, VERDICT_LABEL } from '../../lib/verdicts';
-import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
+import { computeOpenehrReferences, REFERENCES_LABEL } from '../../lib/openehr-references';
 import { groupAnchor } from '../../lib/site';
 
 const resources = await getResources();
@@ -13,9 +13,9 @@ const alphabetical = [...resources].sort((a, b) => a.info.name.localeCompare(b.i
 
 const count = (pred: (r: Resource) => boolean) => resources.filter(pred).length;
 const drafts = count((r) => r.entry.data.status === 'draft');
-const bindings = computeBindings(resources);
-const needsBinding = (r: Resource) => bindings.get(r.info.name)!.required.length > 0;
-const bindingCount = count(needsBinding);
+const openehrRefs = computeOpenehrReferences(resources);
+const refsOpenehr = (r: Resource) => openehrRefs.get(r.info.name)!.required.length > 0;
+const refCount = count(refsOpenehr);
 const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toLowerCase();
 ---
 
@@ -33,7 +33,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       <span><VerdictBadge verdict={v} /> {count((r) => r.entry.data.verdict === v)}</span>
     ))}
     <span><span class="badge draft">draft</span> {drafts} still draft</span>
-    <span><BindingBadge /> {bindingCount}</span>
+    <span><OpenehrReferenceBadge /> {refCount}</span>
   </section>
 
   <form class="filters" id="filters" hidden aria-label="Filter resources" onsubmit="return false">
@@ -50,11 +50,11 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
         <option value="reviewed">Reviewed</option>
       </select>
     </label>
-    <label>Model Bindings
-      <select name="binding">
+    <label>openEHR references
+      <select name="references">
         <option value="">All</option>
-        <option value="yes">{BINDING_LABEL}</option>
-        <option value="no">No bindings required</option>
+        <option value="yes">{REFERENCES_LABEL}</option>
+        <option value="no">No FHIR→openEHR references</option>
       </select>
     </label>
     <label class="grow">Search
@@ -79,10 +79,10 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
               <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Summary</th></tr></thead>
               <tbody>
                 {c.resources.map((r) => (
-                  <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-binding={needsBinding(r) ? 'yes' : 'no'} data-search={searchText(r)}>
+                  <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-references={refsOpenehr(r) ? 'yes' : 'no'} data-search={searchText(r)}>
                     <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
                     <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
-                    <td>{r.entry.data.summary}{needsBinding(r) && <> <BindingBadge href={`${resourceHref(r.info.name)}#bindings`} /></>}</td>
+                    <td>{r.entry.data.summary}{refsOpenehr(r) && <> <OpenehrReferenceBadge href={`${resourceHref(r.info.name)}#openehr-references`} /></>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -99,11 +99,11 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       <thead><tr><th class="col-name">Resource</th><th class="col-verdict">Verdict</th><th>Category</th><th>Summary</th></tr></thead>
       <tbody>
         {alphabetical.map((r) => (
-          <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-binding={needsBinding(r) ? 'yes' : 'no'} data-search={searchText(r)}>
+          <tr data-row data-verdict={r.entry.data.verdict} data-status={r.entry.data.status} data-references={refsOpenehr(r) ? 'yes' : 'no'} data-search={searchText(r)}>
             <td><a href={resourceHref(r.info.name)}>{r.info.name}</a></td>
             <td><VerdictBadge verdict={r.entry.data.verdict} status={r.entry.data.status} /></td>
             <td class="muted">{r.info.group} › {r.info.category}</td>
-            <td>{r.entry.data.summary}{needsBinding(r) && <> <BindingBadge href={`${resourceHref(r.info.name)}#bindings`} /></>}</td>
+            <td>{r.entry.data.summary}{refsOpenehr(r) && <> <OpenehrReferenceBadge href={`${resourceHref(r.info.name)}#openehr-references`} /></>}</td>
           </tr>
         ))}
       </tbody>
@@ -153,7 +153,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
       const data = new FormData(form);
       const verdict = String(data.get('verdict') ?? '');
       const status = String(data.get('status') ?? '');
-      const binding = String(data.get('binding') ?? '');
+      const references = String(data.get('references') ?? '');
       const q = String(data.get('q') ?? '').trim().toLowerCase();
       const view = String(data.get('view') ?? 'grouped');
 
@@ -166,7 +166,7 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
         const match =
           (!verdict || row.dataset.verdict === verdict) &&
           (!status || row.dataset.status === status) &&
-          (!binding || row.dataset.binding === binding) &&
+          (!references || row.dataset.references === references) &&
           (!q || (row.dataset.search ?? '').includes(q));
         row.hidden = !match;
         if (match) visible++;
@@ -184,7 +184,9 @@ const searchText = (r: Resource) => `${r.info.name} ${r.entry.data.summary}`.toL
 
     // Pre-set filters from the URL, e.g. ?verdict=fhir or ?view=alphabetical (used by the menu bar).
     const params = new URLSearchParams(location.search);
-    for (const name of ['verdict', 'status', 'binding', 'q']) {
+    // Older links used ?binding=yes for this filter.
+    if (params.has('binding') && !params.has('references')) params.set('references', params.get('binding')!);
+    for (const name of ['verdict', 'status', 'references', 'q']) {
       const value = params.get(name);
       const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
       if (value && field) field.value = value;

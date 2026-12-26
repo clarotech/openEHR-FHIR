@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { getResources, groupResources, resourceHref, href, fhirList, type Resource } from '../../lib/resources';
 import { VERDICT_LABEL, type Verdict } from '../../lib/verdicts';
-import { computeBindings, BINDING_LABEL } from '../../lib/bindings';
+import { computeOpenehrReferences, REFERENCES_LABEL } from '../../lib/openehr-references';
 import { groupAnchor } from '../../lib/site';
 
 const resources = await getResources();
 const groups = groupResources(resources);
-const bindings = computeBindings(resources);
+const openehrRefs = computeOpenehrReferences(resources);
 
 /** Display order for every chart: openEHR and FHIR at the two ends, Split between them, Not applicable last. */
 const ORDER: Verdict[] = ['openehr', 'split', 'fhir', 'not-applicable'];
@@ -24,7 +24,7 @@ const overall = tally(resources);
 const pct = (n: number, of = total) => (of ? Math.round((n / of) * 100) : 0);
 
 const reviewed = resources.filter((r) => r.entry.data.status === 'reviewed').length;
-const bindingCount = resources.filter((r) => bindings.get(r.info.name)!.required.length > 0).length;
+const refCount = resources.filter((r) => openehrRefs.get(r.info.name)!.required.length > 0).length;
 
 const groupRows = groups.map((g) => {
   const list = g.categories.flatMap((c) => c.resources);
@@ -67,9 +67,9 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
         <span class="tile-value">{reviewed}<span class="tile-of"> / {total}</span></span>
         <span class="tile-note">{total - reviewed} still draft</span>
       </a>
-      <a class="tile neutral" href={href('r4/?binding=yes')}>
-        <span class="tile-label">Bindings required</span>
-        <span class="tile-value">{bindingCount}</span>
+      <a class="tile neutral" href={href('r4/?references=yes')}>
+        <span class="tile-label">Reference openEHR data</span>
+        <span class="tile-value">{refCount}</span>
         <span class="tile-note">FHIR resources that reference openEHR data</span>
       </a>
     </section>
@@ -179,7 +179,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
           <tr><th>All resources</th>{ORDER.map((v) => <th class="num">{overall[v]} ({pct(overall[v])}%)</th>)}<th class="num">{total}</th></tr>
         </tfoot>
       </table>
-      <p class="muted">{BINDING_LABEL}: {bindingCount}. Reviewed: {reviewed} of {total}.</p>
+      <p class="muted">{REFERENCES_LABEL}: {refCount}. Reviewed: {reviewed} of {total}.</p>
     </details>
 
     <div class="tooltip" role="tooltip" hidden></div>

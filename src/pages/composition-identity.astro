@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { href, resourceHref } from '../lib/resources';
-import { BINDING_LABEL } from '../lib/bindings';
+import { REFERENCES_LABEL } from '../lib/openehr-references';
 
 const RM_EHR = 'https://specifications.openehr.org/releases/RM/latest/ehr.html';
 const RM_CHANGE_CONTROL = 'https://specifications.openehr.org/releases/RM/latest/common.html#_change_control_package';
@@ -17,7 +17,7 @@ const system = 'hospital.example.org';
     <p class="muted">How openEHR identifies its data. For the FHIR side, see <a href={href('resource-identity/')}>Resource identity</a>.</p>
     <p>
       When data persisted in FHIR points at data persisted in openEHR (see
-      <a href={href('bindings/')}>{BINDING_LABEL}</a>), the reference has to carry an openEHR identifier. This
+      <a href={href('references/')}>{REFERENCES_LABEL}</a>), the reference has to carry an openEHR identifier. This
       page explains what openEHR identifies, and the choice between referencing a composition by its
       <strong>uid alone</strong> or by its <strong>full version identity</strong>.
     </p>

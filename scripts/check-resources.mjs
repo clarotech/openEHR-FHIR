@@ -24,7 +24,7 @@ const BASES = ['test', 'definition-rule', 'not-applicable'];
 const TEST_ANSWERS = ['yes', 'no', 'partial'];
 const SPLIT_KINDS = ['element', 'use'];
 const ALLOWED_KEYS = [
-  'name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed', 'no_bindings', 'archetypes', 'archetypes_note',
+  'name', 'verdict', 'status', 'basis', 'test', 'split', 'summary', 'last_reviewed', 'no_openehr_references', 'archetypes', 'archetypes_note',
 ];
 const ARCHETYPE_ID = /^openEHR-EHR-[A-Z_]+\.[\w-]+\.v\d+$/;
 const ckm = JSON.parse(readFileSync(join(root, 'data', 'ckm-archetypes.json'), 'utf8')).archetypes;
@@ -72,8 +72,8 @@ for (const file of files) {
   if (!STATUSES.includes(fm.status)) err(file, `status must be one of ${STATUSES.join(' | ')}, found "${fm.status}"`);
   if (!BASES.includes(fm.basis)) err(file, `basis must be one of ${BASES.join(' | ')}, found "${fm.basis}"`);
   if (typeof fm.summary !== 'string' || !fm.summary.trim()) err(file, 'summary is required');
-  if (fm.no_bindings !== undefined && (typeof fm.no_bindings !== 'string' || !fm.no_bindings.trim())) {
-    err(file, 'no_bindings must give the reason no bindings are needed');
+  if (fm.no_openehr_references !== undefined && (typeof fm.no_openehr_references !== 'string' || !fm.no_openehr_references.trim())) {
+    err(file, 'no_openehr_references must give the reason its references never point at openEHR data');
   }
   if (fm.status === 'reviewed' && !fm.last_reviewed) err(file, 'a reviewed page needs last_reviewed');
 
@@ -131,7 +131,7 @@ for (const [file, name] of expected) {
   if (!files.includes(file)) err(file, `no page for FHIR resource ${name}`);
 }
 
-// --- Reference data used for FHIR->openEHR binding tags --------------------
+// --- Reference data used for FHIR->openEHR references tags -----------------
 const refs = JSON.parse(readFileSync(join(root, 'data', 'fhir-r4-references.json'), 'utf8')).resources;
 for (const n of names) if (!(n in refs)) err('fhir-r4-references.json', `no reference data for ${n}`);
 for (const n of Object.keys(refs)) if (!names.includes(n)) err('fhir-r4-references.json', `${n} is not in the resource list`);

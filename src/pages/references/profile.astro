@@ -88,11 +88,11 @@ Title: "Appointment with openEHR reasons"
   <article class="prose">
     <h1>Proposal: openEHR composition reference profile</h1>
     <p class="muted">
-      Part of <a href={href('bindings/')}>FHIR→openEHR bindings</a>. This is a suggestion, not part of the FHIR or
+      Part of <a href={href('references/')}>FHIR→openEHR references</a>. This is a suggestion, not part of the FHIR or
       openEHR specifications.
     </p>
     <p>
-      The rules in the <a href={href('bindings/#identifier')}>Identifier proposal</a> can be written down as a FHIR <strong>profile on the Reference data type</strong>, so that
+      The rules in the <a href={href('references/#identifier')}>Identifier proposal</a> can be written down as a FHIR <strong>profile on the Reference data type</strong>, so that
       validators can check them. The profile, <code>OpenEHRCompositionReference</code>, describes a Reference that
       points at an openEHR composition. It is not tied to any one resource: a resource profile applies it to each element
       that can point at openEHR data, such as <code>Appointment.reasonReference</code>.
@@ -172,7 +172,7 @@ Title: "Appointment with openEHR reasons"
     <h3 id="path-extension">The path extension</h3>
     <p>
       The <code>openehr-path</code> extension carries the openEHR path to one node inside the composition, as proposed in
-      <a href={href('bindings/#path')}>pointing inside a composition</a>. It can be placed on any Reference, and the
+      <a href={href('references/#path')}>pointing inside a composition</a>. It can be placed on any Reference, and the
       profile allows it at most once:
     </p>
     <FshCode code={fshExtension} />

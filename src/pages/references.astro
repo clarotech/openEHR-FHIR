@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import JsonCode from '../components/JsonCode.astro';
-import BindingBadge from '../components/BindingBadge.astro';
+import OpenehrReferenceBadge from '../components/OpenehrReferenceBadge.astro';
 import { getResources, resourceHref, href } from '../lib/resources';
-import { BINDING_LABEL } from '../lib/bindings';
+import { REFERENCES_LABEL } from '../lib/openehr-references';
 import FeedbackBox from '../components/FeedbackBox.astro';
 
 const resources = await getResources();
@@ -18,20 +18,19 @@ const archPaths = 'https://specifications.openehr.org/releases/BASE/latest/archi
 const locatableRef = 'https://specifications.openehr.org/releases/BASE/latest/base_types.html#_locatable_ref_class';
 
 const optedOut = resources
-  .filter((r) => r.entry.data.no_bindings)
+  .filter((r) => r.entry.data.no_openehr_references)
   .sort((a, b) => a.info.name.localeCompare(b.info.name));
 ---
 
-<Base title={BINDING_LABEL} description="When a resource persisted in FHIR needs bindings to resolve references to data persisted in openEHR.">
+<Base title={REFERENCES_LABEL} description="When a resource persisted in FHIR references data persisted in openEHR, and how such a reference can be resolved.">
   <article class="prose">
-    <h1>{BINDING_LABEL}</h1>
+    <h1>{REFERENCES_LABEL}</h1>
 
-    <h2 id="what">What a binding is</h2>
+    <h2 id="what">What a FHIR→openEHR reference is</h2>
     <p>
       A resource persisted in FHIR can still point at data persisted in openEHR. For example, an
       <a href={resourceHref('Appointment')}>Appointment</a>'s <code>reasonReference</code> can reference a Condition,
-      and Conditions live in openEHR. Each such reference needs a <strong>binding</strong>: a way to resolve the
-      reference to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
+      and Conditions live in openEHR. Each such reference must be <strong>resolvable</strong> to the openEHR data, for example through a FHIR API over openEHR, or a reference that carries the openEHR
       identifiers.
     </p>
     <p>
@@ -41,7 +40,7 @@ const optedOut = resources
     </p>
     <p>
       For the other direction, openEHR data that points at FHIR resources such as Practitioner or Organization, see
-      <a href={href('bindings/openehr-to-fhir/')}>referencing FHIR resources from openEHR</a>.
+      <a href={href('references/openehr-to-fhir/')}>referencing FHIR resources from openEHR</a>.
     </p>
 
     <h2 id="identifier">Proposal: referencing a composition with an Identifier</h2>
@@ -243,30 +242,30 @@ const optedOut = resources
     <h2 id="profile">A FHIR profile for the reference</h2>
     <p>
       The rules above can be checked by a validator if they are written as a FHIR profile on the Reference data type.
-      See <a href={href('bindings/profile/')}>the openEHR composition reference profile</a> for the proposed constraints,
+      See <a href={href('references/profile/')}>the openEHR composition reference profile</a> for the proposed constraints,
       invariants, FHIR Shorthand and worked examples, including the path extension.
     </p>
 
     <h2 id="tag">The tag</h2>
     <p>
-      Resources with a FHIR or Split verdict are tagged <BindingBadge /> when at least
+      Resources with a FHIR or Split verdict are tagged <OpenehrReferenceBadge /> when at least
       one of their Reference or canonical elements names a resource with an openEHR verdict as a possible target, or
       accepts <em>any</em> resource type and so can point at openEHR data. The tag is worked out from the R4 definitions
       and the current verdicts, so it updates when a verdict changes.
     </p>
     <p>
-      Each tagged resource's page has a bindings section listing the elements concerned and their openEHR targets.
+      Each tagged resource's page has a FHIR→openEHR references section listing the elements concerned and their openEHR targets.
     </p>
 
-    <p><a href={href('r4/?binding=yes')}>Show the tagged resources in the resource index →</a></p>
+    <p><a href={href('r4/?references=yes')}>Show the tagged resources in the resource index →</a></p>
 
     {optedOut.length > 0 && (
       <>
         <h2 id="opted-out">Left out on purpose</h2>
-        <p>These resources have references that would earn the tag, but they don't need bindings:</p>
+        <p>These resources have references that would earn the tag, but they never point at openEHR data:</p>
         <ul>
           {optedOut.map((r) => (
-            <li><a href={resourceHref(r.info.name)}>{r.info.name}</a>: {r.entry.data.no_bindings}</li>
+            <li><a href={resourceHref(r.info.name)}>{r.info.name}</a>: {r.entry.data.no_openehr_references}</li>
           ))}
         </ul>
       </>

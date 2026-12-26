@@ -23,9 +23,9 @@
   --verdict-na-bg: #e9ebef;
   --verdict-na-fg: #474f5e;
   --draft-fg: #6b3fa0;
-  --binding-fg: #9a3412;
+  --oref-fg: #9a3412;
 
-  /* Reference pills (treeview and bindings table) */
+  /* Reference pills (treeview and FHIR→openEHR references table) */
   --ref-openehr-bg: #f6b9b9;
   --ref-any-bg: #fbd99a;
   --ref-other-bg: #b9e4c4;
@@ -90,7 +90,7 @@ th { background: var(--color-surface); font-weight: 600; }
 .badge.v-not-applicable { background: var(--verdict-na-bg); color: var(--verdict-na-fg); }
 .badge.draft { background: transparent; color: var(--draft-fg); border: 1px dashed currentColor; font-weight: 500; }
 /* Reference targets: black text on a coloured pill. Red = persisted in openEHR, amber = any resource type,
-   green = any other resource. Used by the FHIR Model treeview and the bindings table. */
+   green = any other resource. Used by the FHIR Model treeview and the FHIR→openEHR references table. */
 .ref-openehr,
 .ref-any,
 .ref-other {
@@ -108,22 +108,22 @@ th { background: var(--color-surface); font-weight: 600; }
 a.ref-openehr, a.ref-any, a.ref-other { text-decoration: none; }
 a.ref-openehr:hover, a.ref-any:hover, a.ref-other:hover { text-decoration: underline; }
 
-/* Bindings tag: a two-part pill, "Binding" filled with the tag colour, "FHIR → openEHR" in the tag colour. */
-.badge.binding {
+/* FHIR→openEHR references tag: a two-part pill, "References" filled with the tag colour, "FHIR → openEHR" in the tag colour. */
+.badge.oref {
   display: inline-flex;
   padding: 0;
   overflow: hidden;
   vertical-align: baseline;
   background: transparent;
-  border: 1px solid var(--binding-fg);
-  color: var(--binding-fg);
+  border: 1px solid var(--oref-fg);
+  color: var(--oref-fg);
   font-weight: 500;
   text-decoration: none;
 }
-.badge.binding .binding-key { background: var(--binding-fg); color: #fff; padding: 0.1rem 0.5rem; }
-.badge.binding .binding-value { padding: 0.1rem 0.55rem 0.1rem 0.45rem; }
-a.badge.binding:hover .binding-value,
-a.badge.binding:focus-visible .binding-value { text-decoration: underline; }
+.badge.oref .oref-key { background: var(--oref-fg); color: #fff; padding: 0.1rem 0.5rem; }
+.badge.oref .oref-value { padding: 0.1rem 0.55rem 0.1rem 0.45rem; }
+a.badge.oref:hover .oref-value,
+a.badge.oref:focus-visible .oref-value { text-decoration: underline; }
 
 /* Highlighted code examples (JsonCode, FshCode), with line numbers in a gutter on the left.
    The numbers come from a CSS counter, so they are not copied with the code. */

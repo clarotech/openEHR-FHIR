@@ -26,8 +26,8 @@ const r4Resources = defineCollection({
       split: z.enum(SPLIT_KINDS).optional(),
       summary: z.string().min(1),
       last_reviewed: z.coerce.date().nullable().optional(),
-      /** Opt out of the FHIR->openEHR bindings tag, with the reason shown on the page. */
-      no_bindings: z.string().min(1).optional(),
+      /** Opt out of the FHIR->openEHR references tag, with the reason shown on the page. */
+      no_openehr_references: z.string().min(1).optional(),
       /** Suggested openEHR archetypes (CKM ids), shown beneath "openEHR equivalent". Details in data/ckm-archetypes.json. */
       archetypes: z.array(z.string().regex(/^openEHR-EHR-[A-Z_]+\.[\w-]+\.v\d+$/)).min(1).optional(),
       /** A note shown with the suggested archetypes, or in place of them when none fits. */

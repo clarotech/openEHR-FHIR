@@ -29,14 +29,14 @@ After `astro build`, the `postbuild` step runs two scripts:
   one.
 
 The build also publishes the verdicts as data at `/r4/verdicts.json` (from `src/pages/r4/verdicts.json.ts`): every
-resource with its verdict, test results, split, suggested archetypes and the elements that need bindings.
+resource with its verdict, test results, split, suggested archetypes and the elements that reference openEHR data.
 
 ## How the content is organised
 
 | Path | What it is |
 |---|---|
 | `data/fhir-r4-resources.json` | Frozen copy of the [R4 v4.0.1 resource list](https://hl7.org/fhir/R4/resourcelist.html): name, group, category, description, spec link. Do not edit by hand. |
-| `data/fhir-r4-references.json` | Frozen list of every Reference and canonical element of each R4 resource, with its target types, from the R4 definitions package. Used to work out the FHIR→openEHR binding tags. Do not edit by hand. |
+| `data/fhir-r4-references.json` | Frozen list of every Reference and canonical element of each R4 resource, with its target types, from the R4 definitions package. Used to work out the FHIR→openEHR references tags. Do not edit by hand. |
 | `data/fhir-r4-structures.json` | Frozen, trimmed R4 StructureDefinition snapshots for every resource, from the R4 definitions package. Used to draw the FHIR Model treeviews. Do not edit by hand. |
 | `public/fhir-tree/` | Treeview icons from the FHIR specification (CC0). |
 | `src/content/r4/resources/<name>.md` | One page per resource. This is where verdicts live. |
@@ -100,15 +100,15 @@ npm run fetch:ckm
 The script warns about any archetype the CKM doesn't know, or that has a newer version. The resource check fails if
 a page suggests an archetype missing from the file. The build itself never calls the CKM.
 
-### FHIR→openEHR binding tags
+### FHIR→openEHR references tags
 
-Resources with a FHIR or Split verdict are tagged **FHIR→openEHR bindings required** when one of their Reference
+Resources with a FHIR or Split verdict are tagged **FHIR→openEHR references** when one of their Reference
 or canonical elements names a resource with an openEHR verdict as a target, or accepts any resource type. The tag is worked out at build time in
-`src/lib/bindings.ts`, so there is nothing to edit by hand. It updates when a verdict changes.
+`src/lib/openehr-references.ts`, so there is nothing to edit by hand. It updates when a verdict changes.
 
-To remove the tag from a resource whose references don't need bindings, add `no_bindings` to its front matter
-with the reason, for example `no_bindings: "Its references point at other definitions, not at patient data."`
-The page shows the reason under **FHIR→openEHR bindings not required**.
+To remove the tag from a resource whose references never point at openEHR data, add `no_openehr_references` to its front matter
+with the reason, for example `no_openehr_references: "Its references point at other definitions, not at patient data."`
+The page shows the reason under **No FHIR→openEHR references**.
 
 ### FHIR Model tab and treeview
 
